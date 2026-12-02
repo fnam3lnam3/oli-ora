@@ -20,6 +20,17 @@ Never emit message bodies, tool arguments, task titles, client names, or finding
 
 The Sursea deployment's exporter is a Django management command in its private backend (`export_eam_telemetry --start YYYY-MM-DD --end YYYY-MM-DD --out eam.jsonl`). It maps projects, held actions, and usage records, and its unit tests assert that no content fields appear. Its output is validated against this repository's schema before pseudonymization.
 
+## Put the governor in front of a private runtime
+
+Most runtimes call one chat-completions endpoint. Make that endpoint configurable in your private code (one line, kept private) and point it at `eam-proxy`:
+
+```bash
+eam-proxy --config governor.yaml --port 8787            # public tool, runs beside the runtime
+export <YOUR_RUNTIME>_LLM_URL=http://127.0.0.1:8787/a/<agent-id>/v1/chat/completions
+```
+
+The proxy enforces organization, agent, and task budgets, routes by task class and risk, and writes the ledger; `eam ledger` turns that ledger into `llm_call` telemetry. The Sursea deployment does this with a private environment variable in its licensed runtime; nothing of the runtime crosses into this repository.
+
 ## Validate before sharing
 
 ```bash

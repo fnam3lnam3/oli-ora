@@ -1,6 +1,6 @@
 [project]
 name = "eam"
-version = "1.0.0"
+version = "1.1.0"
 description = "Ethical Agent Management: org charts, budget governance, and performance metrics for human-agent teams"
 readme = "README.md"
 license = { text = "MIT" }
@@ -20,6 +20,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 packages = ["eam"]
+
+[tool.setuptools.package-data]
+eam = ["templates/*.md", "templates/agents/*/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

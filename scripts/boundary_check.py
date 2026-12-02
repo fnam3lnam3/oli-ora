@@ -4,7 +4,7 @@ Fails (exit 1) if any tracked text file:
   * imports or names licensed private code (the Ora harness, the Bedrock API,
     Orin Labs packages, Django models from the private backend), or
   * contains patterns that look like personal or financial identifiers
-    (US SSNs, bank account or routing numbers next to banking words,
+    (US SSNs, email addresses, phone numbers, bank account or routing numbers next to banking words,
     private keys, API tokens).
 
 Run locally before every push and in CI: python scripts/boundary_check.py
@@ -31,6 +31,9 @@ PRIVACY_PATTERNS = [
     (re.compile(r"(?i)\b(acct|account|aba|routing|iolta)\b[^\n]{0,24}\b\d{8,17}\b"),
      "looks like a bank account or routing number"),
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]+@(?!(?:example\.(?:com|org|net)|anthropic\.com|users\.noreply\.github\.com)\b)[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b"),
+     "real-looking email address (use example.org)"),
+    (re.compile(r"(?<![\d.])\+?1?[ .-]?\(?[2-9]\d{2}\)?[ .-]\d{3}[ .-]\d{4}\b"), "looks like a phone number"),
     (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|xox[abp]-[A-Za-z0-9-]{20,})\b"),
      "API token"),
 ]

@@ -1,0 +1,34 @@
+name: Join the EAM multi-site cohort
+description: Register interest as an adopting team (two to four teams per cohort).
+title: "Adopter: <pseudonym>"
+labels: [adopter]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include names of clients, people, or confidential systems. A pseudonym is enough; we will follow up privately."
+  - type: input
+    id: pseudonym
+    attributes: {label: Organization pseudonym, placeholder: "org-7f3a"}
+    validations: {required: true}
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Current EAM stage
+      options: ["0 Copilot", "1 Single persistent agent", "2 Orchestrator plus assurance", "3 Specialist team", "4 Swarm"]
+    validations: {required: true}
+  - type: dropdown
+    id: harness
+    attributes:
+      label: Harness
+      options: ["Headlong", "Private or licensed runtime (exporter)", "Other open-source framework", "Not yet chosen"]
+  - type: input
+    id: sector
+    attributes: {label: Sector, placeholder: "legal, accounting, software, nonprofit"}
+  - type: checkboxes
+    id: commitments
+    attributes:
+      label: Commitments
+      options:
+        - label: "Two weeks of baseline telemetry before adopting controls"
+        - label: "Monthly pseudonymized, metadata-only data pull request"
+        - label: "A named human Principal who approves data sharing"

@@ -1,4 +1,4 @@
-"""Command line: eam validate | report | pseudonymize | ledger | route."""
+"""Command line: eam init | validate | report | pseudonymize | ledger | route."""
 
 from __future__ import annotations
 
@@ -15,6 +15,16 @@ from eam.telemetry import ledger_to_events, pseudonymize, read_jsonl, write_json
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="eam", description="Ethical Agent Management toolkit")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    i = sub.add_parser("init", help="scaffold a new organization (charter, prompts, org chart, governor)")
+    i.add_argument("dest")
+    i.add_argument("--org", required=True, help="organization name")
+    i.add_argument("--principal", required=True, help="accountable human's role, e.g. 'Managing Partner'")
+    i.add_argument("--assurance", default="Assurance", help="assurance agent name")
+    i.add_argument("--orchestrator", default="Orchestrator", help="orchestrator agent name")
+    i.add_argument("--specialist", action="append", default=[], metavar='NAME="duties"')
+    i.add_argument("--budget", type=float, default=300.0, help="organization monthly budget, USD")
+    i.add_argument("--force", action="store_true")
 
     v = sub.add_parser("validate", help="validate an org chart and print its summary")
     v.add_argument("org")
@@ -42,6 +52,14 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--risk", default="normal")
 
     a = ap.parse_args(argv)
+    if a.cmd == "init":
+        from eam.init import parse_specialists, scaffold
+
+        files = scaffold(a.dest, a.org, a.principal, a.assurance, a.orchestrator,
+                         parse_specialists(a.specialist), a.budget, a.force)
+        s = OrgChart.load(f"{a.dest}/orgchart.yaml").summary()
+        print(f"wrote {len(files)} files to {a.dest}; org chart violations: {len(s['violations'])}")
+        return 1 if s["violations"] else 0
     if a.cmd == "validate":
         s = OrgChart.load(a.org).summary()
         print(json.dumps(s, indent=2))

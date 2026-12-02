@@ -6,7 +6,8 @@ This repository is the public, duplicable layer of Ethical Agent Management (EAM
 
 - `eam/`: original, clean-room Python (stdlib plus PyYAML). Org-chart validation, staffing math, scorecard, budget governor, OpenAI-compatible proxy, telemetry allowlist, pseudonymization, reporting.
 - `protocols/`, `charter/`, `playbook/`, `paper/`, `blog/`: governance text.
-- `schemas/`: JSON Schemas generated from the code.
+- `eam/templates/`: charter and agent role templates (Assurance, Orchestrator, Specialist), written by Sursea Holdings as generalizations of its own agents' roles. They contain no runtime code, no production configuration, and no operational records.
+- `schemas/`: JSON Schemas for telemetry and org charts (generated from the code) and for assurance findings and approval reviews.
 - `integrations/`: wiring guides for public harnesses (Headlong).
 - `data/`: pseudonymized, metadata-only performance data contributed by adopters.
 
@@ -25,9 +26,13 @@ private repo (licensed runtime)            public repo (this one)
   exporter  ---- telemetry.jsonl ---->        data/<org>/<month>/ (pseudonymized)
 ```
 
+## How a private runtime is governed without being shared
+
+The budget governor runs as a separate public process (`eam-proxy`). A private runtime needs only a configurable model endpoint, which stays in the private repository, to send every model call through it. Governance flows in; telemetry flows out; code does not cross in either direction.
+
 ## Enforcement
 
-`scripts/boundary_check.py` runs in CI on every push and pull request. It fails the build if a file imports or links licensed private code or contains strings that look like SSNs, bank account or routing numbers, private keys, or API tokens. Run it locally before every push.
+`scripts/boundary_check.py` runs in CI on every push and pull request. It fails the build if a file imports or links licensed private code or contains strings that look like SSNs, real email addresses, phone numbers, bank account or routing numbers, private keys, or API tokens. Run it locally before every push.
 
 ## Third-party components referenced
 

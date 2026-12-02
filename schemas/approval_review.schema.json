@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fnam3lnam3/oli-ora/schemas/approval_review.schema.json",
+  "title": "EAM approval review",
+  "description": "The assurance agent's written review of a new tool, integration, model, or agent proposal. A recommendation only; the Principal's sign-off is required (two-person rule).",
+  "type": "object",
+  "required": ["id", "ts", "request", "entity", "data_touched", "risks", "controls", "recommendation"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^AR-[0-9]{4}-[0-9]{2}-[0-9]{3,}$"},
+    "ts": {"type": "string", "format": "date-time"},
+    "request": {"type": "string"},
+    "kind": {"enum": ["software", "integration", "integration_update", "model", "agent", "agent_business_plan"]},
+    "entity": {"type": "string"},
+    "data_touched": {
+      "type": "array",
+      "items": {"enum": ["none", "public", "internal", "confidential", "privileged", "client", "trust", "personal", "financial", "credentials"]}
+    },
+    "inference": {"enum": ["self_hosted", "zdr_contract", "none", "other"], "description": "Charter pt 8: confidential data only to self-hosted or zero-data-retention inference."},
+    "risks": {"type": "array", "items": {"type": "string"}},
+    "controls": {"type": "array", "items": {"type": "string"}},
+    "recommendation": {"enum": ["approve", "approve_with_conditions", "reject"]},
+    "conditions": {"type": "array", "items": {"type": "string"}},
+    "principal_decision": {"enum": ["pending", "approved", "rejected"], "default": "pending"}
+  }
+}

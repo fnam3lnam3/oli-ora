@@ -1,0 +1,14 @@
+{
+  "id": "AR-2026-11-004",
+  "ts": "2026-11-20T14:00:00Z",
+  "request": "Add a research specialist agent for public-source legal research memos.",
+  "kind": "agent",
+  "entity": "example-org",
+  "data_touched": ["public", "internal"],
+  "inference": "zdr_contract",
+  "risks": ["hallucinated citations", "scope creep into client matters"],
+  "controls": ["citation-check red-team pass", "no client data in sandbox until vetted", "governor lease 50 USD/month"],
+  "recommendation": "approve_with_conditions",
+  "conditions": ["30-day sandbox with public data only", "hold precision and false-completion rate reviewed at day 30"],
+  "principal_decision": "pending"
+}

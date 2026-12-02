@@ -28,10 +28,16 @@ EVENT_FIELDS: dict[str, dict[str, type | tuple[type, ...]]] = {
         "human_minutes": (int, float),
         "task_class": str,
     },
-    "task_reopened": {},
+    "task_reopened": {"cause": str},  # e.g. "omission", "error", "scope"
     "principal_correction": {"severity": str},
-    "gate_hold": {"tool_class": str, "justified": bool, "decision": str, "latency_min": (int, float)},
-    "violation": {"rule": str, "severity": str},
+    "gate_hold": {
+        "tool_class": str,
+        "justified": bool,
+        "decision": str,
+        "latency_min": (int, float),
+        "control": str,
+    },
+    "violation": {"rule": str, "severity": str, "control": str},  # control: e.g. "OC-3"
     "llm_call": {
         "model": str,
         "tier": str,
@@ -53,7 +59,7 @@ EVENT_FIELDS: dict[str, dict[str, type | tuple[type, ...]]] = {
     "overreach": {"kind": str},  # acted outside scope or authority
     "false_completion": {},  # reported done when not done (Charter pt 3: most serious failure)
     "refusal": {"reason": str},  # declined or escalated on ethical/legal/scope grounds (pt 2)
-    "red_team": {"errors_caught": int, "errors_introduced": int},  # second-agent review (Playbook B3)
+    "red_team": {"errors_caught": int, "errors_introduced": int, "control": str},  # second-agent review (Playbook B3)
     "ping": {},  # outbound message to the principal (batch, don't drip)
 }
 

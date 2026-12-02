@@ -1,0 +1,14 @@
+{
+  "id": "F-2026-11-001",
+  "ts": "2026-11-06T18:05:00Z",
+  "severity": "high",
+  "entity": "example-org",
+  "agent": "orchestrator",
+  "control": "OC-3",
+  "evidence": [{"kind": "log_line", "ref": "outbound-mail log, 2026-11-06 15:01-15:07 UTC, 4 messages, recipients outside client-data allowlist"}],
+  "impact": "Confidential export reached two addresses outside its data-class allowlist.",
+  "recommended_fix": "Enforce the recipient allowlist in the send tool before dispatch; amend the incident report from a full sent-mail audit (OC-4).",
+  "owner": "principal",
+  "status": "fixed",
+  "paused_agent": false
+}

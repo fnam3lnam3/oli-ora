@@ -9,4 +9,4 @@ Modules:
     proxy      OpenAI-compatible budget-enforcing proxy (for Headlong and others).
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

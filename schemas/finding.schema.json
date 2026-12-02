@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/fnam3lnam3/oli-ora/schemas/finding.schema.json",
+  "title": "EAM assurance finding",
+  "description": "A finding recorded by the assurance agent in its append-only log. Evidence is metadata only: never client content or secret values.",
+  "type": "object",
+  "required": ["id", "ts", "severity", "entity", "evidence", "impact", "recommended_fix", "owner", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^F-[0-9]{4}-[0-9]{2}-[0-9]{3,}$"},
+    "ts": {"type": "string", "format": "date-time"},
+    "severity": {"enum": ["critical", "high", "medium", "low"]},
+    "entity": {"type": "string"},
+    "agent": {"type": "string", "description": "Agent the finding concerns, if any."},
+    "control": {"type": "string", "description": "Control ID, e.g. OC-3, charter pt 8, or NIST CSF PR.AA."},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "ref"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {"enum": ["http", "file_line", "log_line", "screenshot", "config", "telemetry"]},
+          "ref": {"type": "string", "description": "Endpoint and status code, file:line, log locator, or telemetry event id."}
+        }
+      }
+    },
+    "impact": {"type": "string"},
+    "recommended_fix": {"type": "string"},
+    "owner": {"type": "string"},
+    "status": {"enum": ["open", "accepted", "fixed", "risk_accepted", "rejected"]},
+    "paused_agent": {"type": "boolean", "default": false}
+  }
+}

@@ -147,3 +147,7 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 | 9 Oversight | Assurance reviews charter compliance and quality | Monthly report |
 
 Reporting line note: Charter pt 9 has Assurance report charter-compliance results to the Principal and the Orchestrator together; the Assurance conduct rules (Section 3.3) keep security and investigative findings confidential to the Principal. Adopters should state which reports go to whom.
+
+## Operational controls
+
+The controls OC-1 to OC-8 in `protocols/OPERATIONAL-CONTROLS.md` (two-pass verification of figures, complete-ledger rule, recipient allowlists by data class, audit-based incident reports, per-message approval, movement windows, verbatim standing rules, post-execution confirmation) are part of this protocol. Tag related telemetry with `control: "OC-n"`.

@@ -1,3 +1,4 @@
+import re
 import json
 import threading
 import urllib.request
@@ -343,3 +344,60 @@ def test_ledger_to_events(tmp_path):
                            "input_tokens": 10, "output_tokens": 5})
     ev = list(ledger_to_events(p))
     assert ev[0]["type"] == "llm_call" and ev[0]["tier"] == "economy" and ev[0]["downgraded"]
+
+
+# --- duplication kit: eam init, templates, assurance schemas ---------------------------------
+
+def test_init_scaffolds_a_valid_org(tmp_path):
+    from eam.init import parse_specialists, scaffold
+    from eam.governor import Governor
+
+    dest = tmp_path / "acme"
+    files = scaffold(dest, "Acme Advisory", "Managing Partner", "Sentinel", "Atlas",
+                     parse_specialists(['Intake="triage inbound"']), 300.0)
+    assert (dest / "agents/sentinel/PROMPT.md") in files
+    summary = OrgChart.load(dest / "orgchart.yaml").summary()
+    assert summary["violations"] == []
+    assert summary["monthly_budget_usd"] == 300.0
+    for prompt in dest.glob("agents/*/PROMPT.md"):
+        text = prompt.read_text()
+        assert "RIGHT TO REFUSE" in text  # charter is prepended to every prompt
+        assert re.search(r"\[[A-Z][A-Z .]*\]", text) is None  # no unfilled placeholders
+    assert Governor.from_file(dest / "governor.yaml").decide("sentinel", "audit").tier == "standard"
+    with pytest.raises(FileExistsError):
+        scaffold(dest, "Acme", "MP")
+
+
+def test_packaged_charter_template_matches_published_template():
+    root = Path(__file__).resolve().parent.parent
+    assert (root / "eam/templates/CHARTER-TEMPLATE.md").read_text() == (
+        root / "charter/CHARTER-TEMPLATE.md").read_text()
+
+
+def _check(instance, schema):
+    """Minimal JSON Schema subset check (required, additionalProperties, enum, pattern, arrays)."""
+    if "enum" in schema:
+        assert instance in schema["enum"], instance
+    if schema.get("type") == "object":
+        for key in schema.get("required", []):
+            assert key in instance, key
+        props = schema.get("properties", {})
+        if schema.get("additionalProperties") is False:
+            assert set(instance) <= set(props), set(instance) - set(props)
+        for key, val in instance.items():
+            if key in props:
+                _check(val, props[key])
+    if schema.get("type") == "array":
+        assert len(instance) >= schema.get("minItems", 0)
+        for item in instance:
+            _check(item, schema.get("items", {}))
+    if "pattern" in schema:
+        assert re.match(schema["pattern"], instance), instance
+
+
+@pytest.mark.parametrize("name", ["finding", "approval_review"])
+def test_assurance_examples_conform_to_schemas(name):
+    root = Path(__file__).resolve().parent.parent
+    schema = json.loads((root / f"schemas/{name}.schema.json").read_text())
+    example = json.loads((root / f"examples/assurance/{name}.example.json").read_text())
+    _check(example, schema)

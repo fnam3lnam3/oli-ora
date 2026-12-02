@@ -115,6 +115,9 @@
         },
         "verified_by": {
           "type": "string"
+        },
+        "cause": {
+          "type": "string"
         }
       },
       "required": [
@@ -196,6 +199,9 @@
         },
         "latency_min": {
           "type": "number"
+        },
+        "control": {
+          "type": "string"
         }
       },
       "required": [
@@ -234,6 +240,9 @@
           "type": "string"
         },
         "severity": {
+          "type": "string"
+        },
+        "control": {
           "type": "string"
         }
       },
@@ -727,6 +736,9 @@
         },
         "errors_introduced": {
           "type": "integer"
+        },
+        "control": {
+          "type": "string"
         }
       },
       "required": [
