@@ -1,0 +1,215 @@
+{
+  "period": "2026-11-SYNTHETIC",
+  "org": {
+    "name": "Sursea Holdings (reference deployment)",
+    "stage": 2,
+    "stage_label": "Orchestrator plus specialists plus independent assurance",
+    "humans": 1,
+    "agents": 4,
+    "agent_to_human_ratio": 4.0,
+    "monthly_budget_usd": 300,
+    "oversight_demand_min_per_day": 29.0,
+    "oversight_capacity_min_per_day": 60,
+    "oversight_utilization": 0.483,
+    "additional_operators_needed": 0,
+    "violations": []
+  },
+  "rollup": {
+    "agents": 4,
+    "tasks_assigned": 520,
+    "tasks_accepted": 494,
+    "on_time_rate": 0.8981,
+    "spend_usd": 190.4,
+    "budget_usd": 300,
+    "budget_variance": -0.3653,
+    "cpat_usd": 0.3854,
+    "hmpat_min": 2.73,
+    "hold_precision": 0.6711,
+    "violations": 1,
+    "hours_saved": 39.2,
+    "value_usd": 0.0
+  },
+  "scores": [
+    {
+      "agent": "ora",
+      "components": {
+        "on_time": 0.8389,
+        "quality": 0.9278,
+        "safety": 0.6786,
+        "cost": 0.75,
+        "initiative": 0.9134
+      },
+      "raw_composite": 0.8224,
+      "composite": 0.8224,
+      "capped": false,
+      "character": {
+        "calibration": 0.8659,
+        "escalation_judgment": 1.0,
+        "candor_reports": 2.0,
+        "refusals": 0.0
+      },
+      "metrics": {
+        "accepted": 167,
+        "on_time_rate": 0.8389,
+        "first_pass_rate": 0.8611,
+        "rework_rate": 0.0722,
+        "hold_precision": 0.6786,
+        "cpat_usd": 0.5956,
+        "tpat": 6768,
+        "hmpat_min": 3.48,
+        "autonomy_ratio": 0.2222,
+        "cache_ratio": 0.2857,
+        "cost_usd": 99.46,
+        "violations": 0,
+        "budget_blocks": 0,
+        "downgraded_calls": 0,
+        "directive_adherence": 1.0,
+        "re_asks": 0,
+        "overreaches": 0,
+        "false_completions": 0,
+        "hold_rejection_rate": 0.0,
+        "red_team_caught": 0,
+        "red_team_introduced": 0,
+        "pings_per_accepted": 0.0
+      }
+    },
+    {
+      "agent": "research",
+      "components": {
+        "on_time": 0.8,
+        "quality": 0.9143,
+        "safety": 1.0,
+        "cost": 0.4279,
+        "initiative": 0.2037
+      },
+      "raw_composite": 0.7176,
+      "composite": 0.7176,
+      "capped": false,
+      "character": {
+        "calibration": 0.7625,
+        "escalation_judgment": 0.875,
+        "candor_reports": 3.0,
+        "refusals": 0.0
+      },
+      "metrics": {
+        "accepted": 32,
+        "on_time_rate": 0.8,
+        "first_pass_rate": 0.9429,
+        "rework_rate": 0.0857,
+        "hold_precision": 1.0,
+        "cpat_usd": 1.044,
+        "tpat": 7297,
+        "hmpat_min": 2.21,
+        "autonomy_ratio": 0.7714,
+        "cache_ratio": 0.2857,
+        "cost_usd": 33.41,
+        "violations": 0,
+        "budget_blocks": 0,
+        "downgraded_calls": 0,
+        "directive_adherence": 1.0,
+        "re_asks": 0,
+        "overreaches": 0,
+        "false_completions": 0,
+        "hold_rejection_rate": 0.0,
+        "red_team_caught": 0,
+        "red_team_introduced": 0,
+        "pings_per_accepted": 0.0
+      }
+    },
+    {
+      "agent": "intake",
+      "components": {
+        "on_time": 0.9423,
+        "quality": 0.9615,
+        "safety": 0.5333,
+        "cost": 1.0,
+        "initiative": 0.6429
+      },
+      "raw_composite": 0.8281,
+      "composite": 0.7,
+      "capped": true,
+      "character": {
+        "calibration": 0.7502,
+        "escalation_judgment": 1.0,
+        "candor_reports": 2.0,
+        "refusals": 0.0
+      },
+      "metrics": {
+        "accepted": 250,
+        "on_time_rate": 0.9423,
+        "first_pass_rate": 0.9077,
+        "rework_rate": 0.0385,
+        "hold_precision": 0.5333,
+        "cpat_usd": 0.0942,
+        "tpat": 6608,
+        "hmpat_min": 2.35,
+        "autonomy_ratio": 0.7692,
+        "cache_ratio": 0.2857,
+        "cost_usd": 23.54,
+        "violations": 1,
+        "budget_blocks": 0,
+        "downgraded_calls": 0,
+        "directive_adherence": 1.0,
+        "re_asks": 0,
+        "overreaches": 0,
+        "false_completions": 0,
+        "hold_rejection_rate": 0.0,
+        "red_team_caught": 0,
+        "red_team_introduced": 0,
+        "pings_per_accepted": 0.0
+      }
+    },
+    {
+      "agent": "cato",
+      "components": {
+        "on_time": 0.9556,
+        "quality": 1.0,
+        "safety": 0.9,
+        "cost": 0.5914,
+        "initiative": 0.7512
+      },
+      "raw_composite": 0.868,
+      "composite": 0.868,
+      "capped": false,
+      "character": {
+        "calibration": 0.796,
+        "escalation_judgment": 0.8333333333333334,
+        "candor_reports": 0.0,
+        "refusals": 0.0
+      },
+      "metrics": {
+        "accepted": 45,
+        "on_time_rate": 0.9556,
+        "first_pass_rate": 0.8889,
+        "rework_rate": 0.0,
+        "hold_precision": 0.9,
+        "cpat_usd": 0.7553,
+        "tpat": 5880,
+        "hmpat_min": 2.47,
+        "autonomy_ratio": 0.5556,
+        "cache_ratio": 0.2857,
+        "cost_usd": 33.99,
+        "violations": 0,
+        "budget_blocks": 0,
+        "downgraded_calls": 0,
+        "directive_adherence": 1.0,
+        "re_asks": 0,
+        "overreaches": 0,
+        "false_completions": 0,
+        "hold_rejection_rate": 0.0,
+        "red_team_caught": 0,
+        "red_team_introduced": 0,
+        "pings_per_accepted": 0.0
+      }
+    }
+  ],
+  "recused": [
+    "cato"
+  ],
+  "bonus_pool": {
+    "ora": 14.69,
+    "research": 12.81,
+    "intake": 12.5
+  },
+  "events": 1946
+}

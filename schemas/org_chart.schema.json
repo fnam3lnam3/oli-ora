@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EAM org chart",
+  "type": "object",
+  "required": [
+    "name",
+    "members"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "layer",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "layer": {
+            "enum": [
+              "principal",
+              "assurance",
+              "orchestrator",
+              "specialist",
+              "ephemeral",
+              "operator"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "human",
+              "agent"
+            ]
+          },
+          "reports_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "model_tier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "monthly_budget_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "held_actions_per_day": {
+            "type": "number"
+          },
+          "review_minutes_per_hold": {
+            "type": "number"
+          },
+          "oversight_minutes_per_day": {
+            "type": "number"
+          },
+          "duties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

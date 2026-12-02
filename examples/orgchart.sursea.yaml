@@ -1,0 +1,57 @@
+# Reference deployment: Sursea Holdings family of companies (Stage 2).
+# Ora and Cato are live. Specialist rows marked "planned" show the next build-up step.
+# Budget and hold-rate figures are planning parameters, not measured results.
+name: Sursea Holdings (reference deployment)
+members:
+  - id: principal
+    name: Managing Member (licensed attorney, MD and GA)
+    layer: principal
+    kind: human
+    oversight_minutes_per_day: 60
+    entities: [neelbauer-law, sursea, enki, sursea-holdings]
+    duties: [final approval, two-person sign-off, quarterly audit of the assurance agent]
+
+  - id: cato
+    name: Cato (CISO and internal auditor)
+    layer: assurance
+    kind: agent
+    reports_to: principal
+    model_tier: standard
+    monthly_budget_usd: 60
+    held_actions_per_day: 2
+    review_minutes_per_hold: 2
+    duties: [security probes, internal audit, monthly rankings proposal, compliance, approval reviews]
+
+  - id: ora
+    name: Ora 2 PMO (orchestrator)
+    layer: orchestrator
+    kind: agent
+    reports_to: principal
+    model_tier: standard
+    monthly_budget_usd: 150
+    held_actions_per_day: 8
+    review_minutes_per_hold: 2
+    entities: [sursea, enki, sursea-holdings]
+    duties: [project management, scheduling, email and SMS, bank monitoring via read-only feeds]
+
+  - id: intake            # planned
+    name: Intake specialist (planned)
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    model_tier: economy
+    monthly_budget_usd: 40
+    held_actions_per_day: 4
+    review_minutes_per_hold: 1.5
+    duties: [triage inbound, conflicts pre-check metadata, routing]
+
+  - id: research          # planned
+    name: Research specialist (planned)
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    model_tier: standard
+    monthly_budget_usd: 50
+    held_actions_per_day: 1
+    review_minutes_per_hold: 3
+    duties: [public-source research memos, citation checking]

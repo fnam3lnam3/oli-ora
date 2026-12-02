@@ -1,0 +1,68 @@
+"""License and privacy boundary check for the public EAM repository.
+
+Fails (exit 1) if any tracked text file:
+  * imports or names licensed private code (the Ora harness, the Bedrock API,
+    Orin Labs packages, Django models from the private backend), or
+  * contains patterns that look like personal or financial identifiers
+    (US SSNs, bank account or routing numbers next to banking words,
+    private keys, API tokens).
+
+Run locally before every push and in CI: python scripts/boundary_check.py
+"""
+
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SELF = Path(__file__).resolve()
+
+CODE_PATTERNS = [
+    (re.compile(r"^\s*(from|import)\s+(harness|bedrock|cloud|defaults|tracing|orinlabs)\b", re.M),
+     "imports licensed private code"),
+    (re.compile(r"\bdjango\b", re.I), "references the private Django backend"),
+    (re.compile(r"github\.com/orinlabs/(harness|bedrock)", re.I), "links licensed private source"),
+]
+PRIVACY_PATTERNS = [
+    (re.compile(r"\b(?!000|666|9\d\d)\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b"), "looks like an SSN"),
+    (re.compile(r"(?i)\b(acct|account|aba|routing|iolta)\b[^\n]{0,24}\b\d{8,17}\b"),
+     "looks like a bank account or routing number"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
+    (re.compile(r"\b(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|xox[abp]-[A-Za-z0-9-]{20,})\b"),
+     "API token"),
+]
+TEXT_SUFFIXES = {".py", ".md", ".yaml", ".yml", ".json", ".jsonl", ".toml", ".txt", ".cff", ".cfg"}
+
+
+def tracked_files() -> list[Path]:
+    try:
+        out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True)
+        files = [ROOT / p for p in out.stdout.splitlines()]
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        files = [p for p in ROOT.rglob("*") if ".git" not in p.parts]
+    return [p for p in files if p.is_file() and p.suffix in TEXT_SUFFIXES and p.resolve() != SELF]
+
+
+def main() -> int:
+    problems = []
+    for path in tracked_files():
+        text = path.read_text(errors="ignore")
+        rel = path.relative_to(ROOT)
+        patterns = PRIVACY_PATTERNS + (CODE_PATTERNS if path.suffix == ".py" else CODE_PATTERNS[2:])
+        for rx, why in patterns:
+            for m in rx.finditer(text):
+                line = text.count("\n", 0, m.start()) + 1
+                problems.append(f"{rel}:{line}: {why}")
+    if problems:
+        print("Boundary check FAILED:")
+        print("\n".join(problems))
+        return 1
+    print(f"Boundary check passed ({len(tracked_files())} files).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

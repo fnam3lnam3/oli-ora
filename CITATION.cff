@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this framework or data, please cite it."
+title: "Ethical Agent Management (EAM): An Actionable Organizational Architecture, Budget Governance, and Performance Measurement for Human-Agent Teams"
+authors:
+  - family-names: Neelbauer
+    given-names: Juliana
+    affiliation: "Sursea Holdings LLC"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/fnam3lnam3/oli-ora"
+keywords: [AI agents, multi-agent systems, organizational design, AI governance, budget governance, performance metrics]

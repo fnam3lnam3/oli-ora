@@ -1,0 +1,13 @@
+# Template: mid-market professional-services firm at Stage 3 (agent department).
+# Copy and edit. All figures are planning parameters.
+name: Mid-market template (Stage 3)
+members:
+  - {id: principal, name: COO, layer: principal, kind: human, oversight_minutes_per_day: 45}
+  - {id: ops-lead, name: Operations lead, layer: operator, kind: human, reports_to: principal, oversight_minutes_per_day: 120}
+  - {id: auditor, name: Assurance agent, layer: assurance, kind: agent, reports_to: principal, model_tier: standard, monthly_budget_usd: 80, held_actions_per_day: 2}
+  - {id: chief, name: Orchestrator, layer: orchestrator, kind: agent, reports_to: principal, model_tier: standard, monthly_budget_usd: 200, held_actions_per_day: 10}
+  - {id: sales, name: Sales development, layer: specialist, kind: agent, reports_to: chief, model_tier: economy, monthly_budget_usd: 120, held_actions_per_day: 25, review_minutes_per_hold: 1}
+  - {id: support, name: Customer support, layer: specialist, kind: agent, reports_to: chief, model_tier: economy, monthly_budget_usd: 150, held_actions_per_day: 20, review_minutes_per_hold: 1}
+  - {id: finance, name: AP and AR clerk, layer: specialist, kind: agent, reports_to: chief, model_tier: standard, monthly_budget_usd: 90, held_actions_per_day: 12, review_minutes_per_hold: 3}
+  - {id: content, name: Marketing content, layer: specialist, kind: agent, reports_to: chief, model_tier: standard, monthly_budget_usd: 100, held_actions_per_day: 6, review_minutes_per_hold: 4}
+  - {id: research, name: Research analyst, layer: specialist, kind: agent, reports_to: chief, model_tier: standard, monthly_budget_usd: 110, held_actions_per_day: 2, review_minutes_per_hold: 5}

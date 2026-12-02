@@ -1,0 +1,30 @@
+# EAM governor configuration. Prices are per million tokens and must be set from
+# your provider's current price list; the values below are placeholders.
+org_monthly_usd: 400
+agent_budgets:
+  ora: 150
+  cato: 60
+  intake: 40
+  research: 50
+task_ceiling_usd: 2.0
+period_days: 30
+base_think_interval_s: 60
+ledger_path: eam-ledger.jsonl
+protected_recipients: [principal, assurance]
+default_task_class:
+  cato: audit
+  intake: triage
+tiers:
+  frontier: {model: anthropic/claude-opus, in: 15.0, out: 75.0}
+  standard: {model: anthropic/claude-sonnet, in: 3.0, out: 15.0}
+  economy:  {model: anthropic/claude-haiku, in: 1.0, out: 5.0}
+rules:
+  - ["*", high, frontier]
+  - [legal, "*", frontier]
+  - [audit, "*", standard]
+  - [draft, "*", standard]
+  - [plan, "*", standard]
+  - [triage, "*", economy]
+  - [summarize, "*", economy]
+  - [heartbeat, "*", economy]
+  - ["*", "*", economy]
