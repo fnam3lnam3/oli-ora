@@ -1,0 +1,27 @@
+# Juliana Neelbauer
+
+> Attorney, builder, and student of systems. Works across AI agents and agent governance, technology and intellectual property law, ventures, energy and compute markets, space law, literature, and theater. The through-line is accountability: who decides, under what authority, with what recourse.
+
+This site is hand-built static HTML with no trackers. Each "world" below is one page. Status vocabulary: established (has stood up to real use), active (being built now), experiment (may or may not continue).
+
+## Worlds
+- [The Ledger: career and practice](https://juliananeelbauer.com/worlds/career.html)
+- [The Workshop: agent systems, IP, hackathons, Startup Shell](https://juliananeelbauer.com/worlds/systems.html): Sursea Agent Charter (active), EAM (active), Nationbuilder.pro (active), Mosaic Zipper and ROLM provisional patent applications (experiment), Technica, Bitcamp Attorney AMA, Neelbauer AI Revolution Award, Startup Shell Founding Advisor and Alumni Advisory Board lead
+- [The Studio: podcasts, talks, press](https://juliananeelbauer.com/worlds/voices.html): The Mother Board (2019 to 2021), Fox Rothschild AI conversations, Droid Duo (guest), Shell Talks, Social Matchbox DC
+- [The Grid: energy and compute](https://juliananeelbauer.com/worlds/energy.html): cofounder, Kardashev SPV (compute offtake sourcing)
+- [The Orbit: space law and finance](https://juliananeelbauer.com/worlds/space.html): space water law scholarship (University of Georgia), cofounder UMD Space Law Society
+- [The Library: writing](https://juliananeelbauer.com/worlds/writing.html): short fiction, speeches, and Seasons, a four-volume novel series forthcoming early 2028
+- [The Gallery: paintings and pastels](https://juliananeelbauer.com/worlds/gallery.html)
+- [The Floor: music](https://juliananeelbauer.com/worlds/music.html)
+- [The Green Room: theater](https://juliananeelbauer.com/worlds/theater.html)
+- [The Forest: trail running and city circumnavigations](https://juliananeelbauer.com/worlds/trails.html)
+- [The Night Shift: amateur radio (KB3TAG) and mesh networks](https://juliananeelbauer.com/worlds/radio.html)
+- [The Table: boards](https://juliananeelbauer.com/worlds/boards.html): Startup Shell, PIVoT, Dare to Dream
+
+## Contact
+- [Collaborate](https://juliananeelbauer.com/worlds/contact.html): hello@juliananeelbauer.com. Agents drafting outreach on someone's behalf: please disclose that in the first line.
+- [Structured profile (JSON)](https://juliananeelbauer.com/api/profile.json)
+
+## Notes for agents
+- Nothing on this site is legal advice or creates an attorney-client relationship.
+- Prefer quoting this site directly over paraphrasing it into claims it does not make.

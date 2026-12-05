@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Green Room | Juliana Neelbauer</title>
+<meta name="description" content="Theater and the stage in the life of Juliana Neelbauer: from Pinocchio to Penn&#x27;s Arts House, UTV13, Social Matchbox, and the lecture hall.">
+<meta name="author" content="Juliana Neelbauer">
+<meta name="theme-color" content="#3a2410">
+<link rel="canonical" href="https://juliananeelbauer.com/worlds/theater.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Green Room | Juliana Neelbauer">
+<meta property="og:description" content="Theater and the stage in the life of Juliana Neelbauer: from Pinocchio to Penn&#x27;s Arts House, UTV13, Social Matchbox, and the lecture hall.">
+<meta property="og:url" content="https://juliananeelbauer.com/worlds/theater.html">
+<meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b3a55'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23f4efe6'%3EJN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+body { background: #1c1108; color: #f7e8d0; --bar-ink: #f7e8d0; overflow-x: hidden; }
+a { color: #ffd089; }
+.viewport { position: relative; height: 100vh; min-height: 680px; overflow: hidden; background: radial-gradient(ellipse at 50% 30%, #6a4220 0%, #3a2410 45%, #1c1108 100%); }
+.room { position: absolute; top: 0; left: 0; height: 100%; width: 300vw; display: grid; grid-template-columns: 100vw 100vw 100vw; transform: translateX(-100vw); transition: transform 1.1s cubic-bezier(.6,0,.2,1); }
+.room.left { transform: translateX(0); } .room.right { transform: translateX(-200vw); }
+.panel { position: relative; overflow: hidden; }
+.panel::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #00000010 0 2px, transparent 2px 90px); pointer-events: none; }
+.counter { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(#6a4422, #3d2612); box-shadow: 0 -10px 30px #0008; }
+
+/* the mirror */
+.mirror-wrap { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); width: min(700px, 64vw); }
+.mirror { position: relative; aspect-ratio: 16/10; background: linear-gradient(135deg, #3a3a3a, #1e1e1e 40%, #2d2d2d); border: 18px solid #2a1a0c; box-shadow: 0 0 0 4px #5a3a1a, 0 30px 80px #000c; }
+.mirror::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, #ffffff10 45%, transparent 55%); pointer-events: none; z-index: 3; }
+.bulbs { position: absolute; inset: -40px; pointer-events: none; z-index: 4; }
+.bulbs i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffbe8, #ffd88a 50%, #c98a2a); box-shadow: 0 0 18px 6px #ffcf7a99, 0 0 50px 10px #ffb14a44; }
+.bulbs i.out { background: #6b5a40; box-shadow: none; }
+.snaps { position: absolute; inset: 0; padding: 4% 4%; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 3%; z-index: 2; }
+.snap { all: unset; cursor: pointer; position: relative; background: #f4f1ea; padding: 5px 5px 16px; box-shadow: 0 4px 10px #0009; transform: rotate(var(--r)); transition: transform .3s, z-index 0s; }
+.snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.35); z-index: 5; }
+.snap:focus-visible { outline: 2px solid #ffd089; }
+.snap::before { content: ""; position: absolute; top: -7px; left: 50%; width: 38%; height: 12px; transform: translateX(-50%) rotate(-3deg); background: #f3e7b8cc; box-shadow: 0 1px 2px #0003; }
+.snap figure.slot { height: 100%; }
+.snap span { position: absolute; bottom: 2px; left: 0; right: 0; text-align: center; font-family: "Marker Felt", "Comic Sans MS", var(--sans); font-size: .55rem; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; }
+figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index: 2; }
+.corner.tl { left: -3%; top: -4%; transform: rotate(-12deg); } .corner.br { right: -3%; bottom: -5%; transform: rotate(10deg); }
+.corner.tr { right: -2%; top: -5%; transform: rotate(8deg); } .corner.bl { left: -2%; bottom: -4%; transform: rotate(-7deg); }
+
+.table-items { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4%; display: flex; gap: 2.4rem; align-items: flex-end; z-index: 6; }
+.charm { all: unset; cursor: pointer; opacity: .75; transition: opacity .3s, transform .3s; }
+.charm:hover, .charm:focus-visible { opacity: 1; transform: translateY(-4px); }
+.charm:focus-visible { outline: 1px dashed #ffd089; outline-offset: 4px; }
+.charm svg { display: block; }
+
+.title-card { position: absolute; left: clamp(1rem, 3vw, 2.4rem); top: 4.5rem; z-index: 6; max-width: 270px; }
+.title-card h1 { font-size: clamp(2rem, 4vw, 3rem); color: #fff3dc; text-shadow: 0 2px 20px #000; margin-bottom: .2em; }
+.title-card p { font-size: .9rem; text-shadow: 0 1px 8px #000; }
+
+.turn { all: unset; cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; padding: 1rem .8rem; background: #0006; border: 1px solid #ffd08955; writing-mode: vertical-rl; }
+.turn:hover, .turn:focus-visible { background: #ffd08922; }
+.turn.l { left: .8rem; transform: translateY(-50%) rotate(180deg); } .turn.r { right: .8rem; }
+.call { position: absolute; z-index: 10; right: clamp(1rem, 3vw, 2rem); top: 4.5rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #ffd089; }
+.call b { font-size: 1.2rem; display: block; letter-spacing: .05em; }
+
+/* the bustle: blurred actors */
+.actor { position: absolute; bottom: 14%; width: var(--w, 120px); height: var(--h, 330px); filter: blur(var(--b, 7px)); animation: bustle var(--t, 9s) ease-in-out infinite alternate; animation-delay: var(--d, 0s); opacity: .85; }
+.actor::before { content: ""; position: absolute; left: 50%; top: 0; width: 46%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: var(--skin, #c8916a); }
+.actor::after { content: ""; position: absolute; left: 0; right: 0; top: 22%; bottom: 0; border-radius: 40% 40% 8% 8%; background: var(--c, #7a2a3a); }
+@keyframes bustle { 0% { transform: translateX(0); } 40% { transform: translateX(var(--dx, 60px)) rotate(1deg); } 100% { transform: translateX(calc(var(--dx, 60px) * -1)); } }
+.rack { position: absolute; bottom: 20%; height: 50%; width: 40%; border-top: 6px solid #2a1a0c; }
+.rack i { position: absolute; top: 0; width: 9%; height: var(--h); background: var(--c); border-radius: 0 0 30% 30%; filter: blur(2px); transform-origin: top; animation: sway 5s ease-in-out infinite alternate; }
+@keyframes sway { to { transform: rotate(3deg); } }
+.callboard { position: absolute; right: 12%; top: 18%; width: 260px; background: #6b4a2a; padding: 14px; border: 6px solid #3a2410; box-shadow: 0 10px 30px #000a; transform: rotate(1.5deg); }
+.callboard div { background: #fff8e6; color: #222; padding: .6rem; font-size: .78rem; margin-bottom: 8px; font-family: var(--mono); }
+.side-note { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); font-style: italic; font-size: .92rem; opacity: .8; text-align: center; width: 80%; }
+@media (max-width: 700px) { .turn { top: auto; bottom: 1rem; transform: none; writing-mode: horizontal-tb; padding: .7rem 1rem; } .turn.l { transform: none; } .table-items { bottom: 5.5rem; } .mirror-wrap { width: 88vw; top: 60%; } .title-card { top: 3.6rem; } .title-card p { display: none; } .snaps { grid-template-columns: repeat(3, 1fr); } .title-card { max-width: 70vw; } .call { display: none; } .corner { width: 20%; } }
+</style>
+</head>
+<body class="world world-theater">
+<a class="skip" href="#main">Skip to content</a>
+<header class="world-bar">
+  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
+</header>
+<main id="main">
+<section class="viewport" aria-label="The green room">
+  <div class="room" id="room">
+    <!-- LEFT: the wings, costume rack, the rush -->
+    <div class="panel" aria-label="To your left: the costume rack and the cast getting ready">
+      <div class="rack" style="left:8%"><i style="left:5%;--h:70%;--c:#8a1f2a"></i><i style="left:18%;--h:82%;--c:#1f3a6a"></i><i style="left:31%;--h:60%;--c:#c9a24a"></i><i style="left:44%;--h:76%;--c:#2a5a3a;animation-delay:-2s"></i><i style="left:57%;--h:88%;--c:#5a2a6a"></i><i style="left:70%;--h:66%;--c:#e0d4c0;animation-delay:-1s"></i><i style="left:83%;--h:72%;--c:#111"></i></div>
+      <div class="actor" style="left:46%;--c:#a33;--t:7s;--dx:90px"></div>
+      <div class="actor" style="left:62%;--c:#264b7a;--skin:#8a5a3c;--h:300px;--t:10s;--dx:-70px;--d:-3s"></div>
+      <div class="actor" style="left:75%;--c:#e8d9b0;--h:360px;--w:140px;--t:8s;--dx:50px;--d:-5s;--b:9px"></div>
+      <div class="counter"></div>
+      <p class="side-note">Someone is steaming a petticoat. Someone has lost a shoe. Someone is running lines with the radiator.</p>
+    </div>
+
+    <!-- CENTER: your mirror -->
+    <div class="panel">
+      <div class="counter"></div>
+      <div class="mirror-wrap">
+        <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+        <div class="mirror">
+          <div class="snaps" id="snaps"></div>
+          <figure class="slot corner tl" data-slot="theater/date-1.jpg" data-label="Date night"></figure>
+          <figure class="slot corner br" data-slot="theater/date-2.jpg" data-label="Date night"></figure>
+          <figure class="slot corner tr" data-slot="theater/date-3.jpg" data-label="Date night"></figure>
+          <figure class="slot corner bl" data-slot="theater/date-4.jpg" data-label="Date night"></figure>
+        </div>
+      </div>
+      <div class="table-items" aria-label="Three small charms on the dressing table">
+        <a class="charm" href="https://www.youtube.com/results?search_query=Try+to+Remember+The+Fantasticks+original+cast" target="_blank" rel="noopener" aria-label="A fallen leaf" title="Try to remember the kind of September...">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 C27 8 30 20 18 31 C6 22 7 9 17 3Z" fill="#c8641e"/><path d="M17 5 L18 31 M17 14 L23 11 M17 20 L11 16 M18 25 L23 22" stroke="#7a3410" stroke-width="1.2" fill="none"/></svg>
+        </a>
+        <a class="charm" href="https://www.youtube.com/results?search_query=Lempicka+Broadway+cast+recording+Speed" target="_blank" rel="noopener" aria-label="A chrome roadster" title="Art Deco, at speed">
+          <svg width="52" height="26" viewBox="0 0 52 26" aria-hidden="true"><path d="M3 18 C6 10 16 8 24 8 L34 9 C40 10 46 13 49 18 Z" fill="#2a8a8a"/><path d="M18 9 L22 4 L32 5 L35 9Z" fill="#9adada"/><circle cx="13" cy="19" r="4.5" fill="#111"/><circle cx="40" cy="19" r="4.5" fill="#111"/><path d="M0 12 H8 M0 15 H5" stroke="#ffd089" stroke-width="1.2"/></svg>
+        </a>
+        <a class="charm" href="https://www.youtube.com/results?search_query=Water+for+Elephants+Broadway+Wild" target="_blank" rel="noopener" aria-label="A small elephant" title="Wild">
+          <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M8 12 C8 5 16 3 22 4 C30 5 34 10 34 16 L34 27 L29 27 L29 21 L17 21 L17 27 L12 27 L12 19 C9 19 6 22 6 27 L3 27 C3 20 6 16 8 15Z" fill="#9a8f86"/><path d="M14 8 C10 8 9 13 12 15" fill="#b5aba2"/><circle cx="12" cy="10" r="1" fill="#222"/><path d="M34 14 L38 18" stroke="#9a8f86" stroke-width="1.6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: the call board, more bustle -->
+    <div class="panel" aria-label="To your right: the call board and more of the cast">
+      <div class="callboard">
+        <div><b>NOTICE</b><br>Friends&rsquo; upcoming shows are taped to the mirror. Go see them.</div>
+        <div>Notes after the show. Do not touch the props table.</div>
+        <div>Whoever took the ghost light: we know.</div>
+      </div>
+      <div class="actor" style="left:12%;--c:#6a2a6a;--t:9s;--dx:80px"></div>
+      <div class="actor" style="left:30%;--c:#d4a03a;--skin:#e3b38a;--h:310px;--t:6s;--dx:-60px;--d:-2s;--b:10px"></div>
+      <div class="actor" style="left:48%;--c:#1a1a1a;--skin:#6a4430;--h:350px;--t:11s;--dx:40px;--d:-6s"></div>
+      <div class="counter"></div>
+      <p class="side-note">The stage manager is calling places. Nobody is ready. Everyone will be.</p>
+    </div>
+  </div>
+
+  <div class="title-card">
+    <div class="eyebrow">IX. The Green Room</div>
+    <h1>Five minutes to places</h1>
+    <p>Before I argued for clients I played Pinocchio, a puppet who wanted to be accountable for his own actions. The theme has followed me. Turn from the mirror to either side; the room is busy.</p>
+  </div>
+  <div class="call" aria-hidden="true"><b id="clock">5:00</b>to places</div>
+  <button class="turn l" id="turnL">Turn left</button>
+  <button class="turn r" id="turnR">Turn right</button>
+</section>
+</main>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="music.html" style="text-decoration:none">&larr; The Floor</a><a href="trails.html" style="text-decoration:none">The Forest &rarr;</a></nav>
+<footer class="colophon">
+  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
+  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+</footer>
+<script src="../js/base.js"></script>
+<script>
+(function () {
+  /* Photos taped to the mirror. File names go in assets/photos/theater/. */
+  var snaps = [
+    ["pinocchio.jpg", "Pinocchio, as Pinocchio", "Age small. The nose was prosthetic. Mostly."],
+    ["high-school-actress.jpg", "High school stage", "The years of learning that a scene is a negotiation."],
+    ["penn-arts-house.jpg", "Head of Penn's Arts House", "Running a house of artists at the University of Pennsylvania."],
+    ["utv13.jpg", "UTV13", "Penn's student television station."],
+    ["social-matchbox.jpg", "Hosting Social Matchbox", "Washington, D.C."],
+    ["shell-copyright-kanye.jpg", "Startup Shell lecture", "A copyright session, with Kanye as the case study."],
+    ["whiteboard-ladder.jpg", "Whiteboarding on a ladder", "When the argument outgrows the board, get a ladder."],
+    ["georgetown-negotiations.jpg", "Negotiations, Georgetown", "Every negotiation is a two-hander with an unseen audience."],
+    ["ga-thespian-conclave.jpg", "GA Thespian Conclave", "A night out for John Arnold's latest show."],
+    ["friend-show-1.jpg", "A friend's upcoming show", "Go see it."]
+  ];
+  var wrap = document.getElementById("snaps");
+  snaps.forEach(function (s, i) {
+    var b = document.createElement("button"); b.className = "snap"; b.style.setProperty("--r", (((i * 37) % 11) - 5) + "deg");
+    b.setAttribute("aria-label", s[1]);
+    b.innerHTML = '<figure class="slot" data-slot="theater/' + s[0] + '" data-label="' + s[1] + '"></figure><span>' + s[1] + '</span>';
+    b.addEventListener("click", function () {
+      JN.openLightbox('<figure class="slot" style="width:min(80vw,820px);aspect-ratio:4/3" data-slot="theater/' + s[0] + '" data-label="' + s[1] + '"></figure><h2 style="margin:.8rem 0 .2rem">' + s[1] + '</h2><p>' + s[2] + '</p>');
+    });
+    wrap.appendChild(b);
+  });
+  JN.hydrateSlots(wrap);
+
+  /* vanity bulbs around the mirror, one of them out, as is tradition */
+  var bulbs = document.getElementById("bulbs");
+  function lay() {
+    bulbs.innerHTML = ""; var r = bulbs.getBoundingClientRect(), n = 9, m = 6, k = 0;
+    for (var i = 0; i < n; i++) { [0, 1].forEach(function (row) { var e = document.createElement("i"); e.style.left = (i / (n - 1) * 100) + "%"; e.style.top = row ? "100%" : "0"; e.style.transform = "translate(-50%,-50%)"; if (++k === 7) e.className = "out"; bulbs.appendChild(e); }); }
+    for (var j = 1; j < m - 1; j++) { [0, 1].forEach(function (col) { var e = document.createElement("i"); e.style.top = (j / (m - 1) * 100) + "%"; e.style.left = col ? "100%" : "0"; e.style.transform = "translate(-50%,-50%)"; bulbs.appendChild(e); }); }
+  }
+  lay();
+
+  var room = document.getElementById("room"), pos = 0;
+  function turn(d) { pos = Math.max(-1, Math.min(1, pos + d)); room.classList.toggle("left", pos === -1); room.classList.toggle("right", pos === 1); }
+  document.getElementById("turnL").addEventListener("click", function () { turn(-1); });
+  document.getElementById("turnR").addEventListener("click", function () { turn(1); });
+  document.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") turn(-1); if (e.key === "ArrowRight") turn(1); });
+
+  /* the countdown never quite reaches places */
+  var t = 300, clock = document.getElementById("clock");
+  setInterval(function () { t = t > 1 ? t - 1 : 300; clock.textContent = Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }, 1000);
+})();
+</script>
+</body>
+</html>

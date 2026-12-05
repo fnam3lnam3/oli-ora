@@ -1,0 +1,141 @@
+/* ==========================================================================
+   juliananeelbauer.com :: shared foundation
+   No external fonts, no trackers, no frameworks. Every byte is owned.
+   ========================================================================== */
+
+@view-transition { navigation: auto; }
+
+:root {
+  --parchment: #f4efe6;
+  --parchment-2: #ebe3d4;
+  --ink: #1b1a17;
+  --ink-soft: #4a463e;
+  --olive: #5b6b3a;
+  --terracotta: #b5532f;
+  --dusk: #2b3a55;
+  --gold: #c9a24a;
+  --rule: rgba(27, 26, 23, 0.18);
+
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", Times, serif;
+  --display: "Didot", "Bodoni 72", "Bodoni MT", "Iowan Old Style", "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --measure: 64ch;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.05vw + 12px, 20px);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--parchment);
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern", "liga", "onum";
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; letter-spacing: 0.005em; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); margin: 0 0 .4em; }
+h2 { font-size: clamp(1.5rem, 2.6vw, 2.2rem); margin: 2em 0 .5em; }
+h3 { font-size: 1.25rem; margin: 1.6em 0 .4em; }
+p { margin: 0 0 1em; }
+small, .small { font-size: .82em; }
+.mono { font-family: var(--mono); font-size: .86em; letter-spacing: 0; }
+.smallcaps { font-variant: small-caps; letter-spacing: .06em; }
+.eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; opacity: .7; }
+.measure { max-width: var(--measure); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip { position: absolute; left: -9999px; top: 0; z-index: 1000; background: var(--ink); color: var(--parchment); padding: .5em 1em; }
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- world chrome (shared header on every subpage) ---------- */
+.world-bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .8rem clamp(1rem, 3vw, 2rem);
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--bar-ink, currentColor);
+  mix-blend-mode: var(--bar-blend, normal);
+  pointer-events: none;
+}
+.world-bar a { pointer-events: auto; text-decoration: none; opacity: .85; }
+.world-bar a:hover { opacity: 1; text-decoration: underline; }
+.world-bar .return::before { content: "\2190\00a0"; }
+.world-bar nav { display: flex; gap: 1.2rem; pointer-events: auto; }
+@media (max-width: 640px) { .world-bar nav { display: none; } }
+
+/* ---------- status vocabulary: established / active / experiment ---------- */
+.status {
+  display: inline-flex; align-items: center; gap: .4em;
+  font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase;
+  padding: .2em .6em; border: 1px solid currentColor; border-radius: 99px; white-space: nowrap;
+  vertical-align: middle;
+}
+.status::before { content: ""; width: .5em; height: .5em; border-radius: 50%; background: currentColor; }
+.status.established { color: #3f6b3a; }
+.status.active { color: #b5532f; }
+.status.active::before { animation: pulse 2.4s infinite; }
+.status.experiment { color: #6a4fb3; }
+.status.experiment::before { background: transparent; border: 1px solid currentColor; }
+.status.forthcoming { color: #8a6d1d; }
+@keyframes pulse { 50% { opacity: .25; } }
+
+/* ---------- photo slots: drop a file at assets/photos/<slot> and it appears ---------- */
+figure.slot { margin: 0; position: relative; overflow: hidden; background: rgba(0,0,0,.06); }
+figure.slot img { width: 100%; height: 100%; object-fit: cover; }
+figure.slot.missing img { display: none; }
+figure.slot.missing::after {
+  content: attr(data-label);
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  padding: 1em; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; line-height: 1.5;
+  color: rgba(255,255,255,.75);
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 8px, transparent 8px 16px),
+    linear-gradient(160deg, #3b3a36, #24231f);
+}
+figure.slot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: .5em .7em; font-size: .72rem; font-family: var(--mono); color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+
+/* ---------- lightbox ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; background: rgba(10,10,10,.88); backdrop-filter: blur(6px); padding: 4vmin; }
+.lightbox.open { display: grid; }
+.lightbox .lb-inner { max-width: min(1100px, 92vw); max-height: 88vh; overflow: auto; color: #f4efe6; }
+.lightbox .lb-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: 0; color: #fff; font: 400 2rem/1 var(--serif); cursor: pointer; }
+.lightbox .lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.lightbox .lb-grid figure.slot { aspect-ratio: 4/3; }
+
+/* ---------- footnotes & sidenotes (for the academics) ---------- */
+.fn-ref { font-size: .7em; vertical-align: super; line-height: 0; text-decoration: none; font-family: var(--mono); }
+.footnotes { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .82em; color: var(--ink-soft); }
+.footnotes ol { padding-left: 1.2em; }
+
+/* ---------- embed frames with graceful fallback ---------- */
+.embed { position: relative; border: 1px solid var(--rule); background: #111; }
+.embed iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.embed .embed-fallback { position: absolute; right: .6rem; bottom: .6rem; font-family: var(--mono); font-size: .7rem; background: rgba(0,0,0,.75); color: #fff; padding: .35em .7em; text-decoration: none; border-radius: 3px; }
+
+/* ---------- footer ---------- */
+.colophon { padding: 3rem clamp(1rem, 4vw, 3rem) 2rem; font-size: .78rem; font-family: var(--mono); letter-spacing: .04em; opacity: .7; display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+.colophon a { text-decoration: none; }
+.colophon a:hover { text-decoration: underline; }
+
+/* ---------- easter egg toast ---------- */
+.toast { position: fixed; left: 50%; bottom: 2rem; transform: translateX(-50%) translateY(150%); z-index: 300; max-width: min(560px, 90vw); padding: 1rem 1.3rem; background: #111; color: #f4efe6; font-size: .95rem; border-left: 3px solid var(--gold); box-shadow: 0 10px 40px rgba(0,0,0,.4); transition: transform .5s var(--ease); }
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast cite { display: block; margin-top: .4em; font-size: .8em; opacity: .65; font-style: normal; font-family: var(--mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .world-bar, .colophon, .toast, .lightbox { display: none !important; }
+  body { background: #fff; color: #000; font-family: "Times New Roman", Times, serif; font-size: 11pt; }
+}

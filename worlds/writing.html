@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Library | Juliana Neelbauer</title>
+<meta name="description" content="Writing by Juliana Neelbauer: short fiction, speeches, a personal statement, working notes, and Seasons, a four-volume novel series arriving in early 2028.">
+<meta name="author" content="Juliana Neelbauer">
+<meta name="theme-color" content="#22180f">
+<link rel="canonical" href="https://juliananeelbauer.com/worlds/writing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Library | Juliana Neelbauer">
+<meta property="og:description" content="Writing by Juliana Neelbauer: short fiction, speeches, a personal statement, working notes, and Seasons, a four-volume novel series arriving in early 2028.">
+<meta property="og:url" content="https://juliananeelbauer.com/worlds/writing.html">
+<meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b3a55'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23f4efe6'%3EJN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+html { background: #120c07; }
+body {
+  background: radial-gradient(ellipse at 50% 0%, #4a3220 0%, #22180f 55%, #120c07 100%) fixed;
+  color: #efe3cf; --bar-ink: #efe3cf;
+}
+a { color: #f0c987; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+.hero { padding: 8rem 0 1rem; max-width: 720px; }
+.hero h1 { color: #fff3dc; }
+.candle { display: inline-block; width: 8px; height: 14px; background: radial-gradient(ellipse at 50% 70%, #fff7c2, #ffb347 60%, transparent 70%); border-radius: 50% 50% 40% 40%; animation: flick 3s infinite; vertical-align: baseline; margin-left: .3em; box-shadow: 0 0 22px 6px #ffb34755; }
+@keyframes flick { 25% { transform: scaleY(1.15) skewX(3deg); } 50% { transform: scaleY(.9); } 75% { transform: scaleY(1.08) skewX(-3deg); } }
+
+/* the shelf */
+.shelf-wrap { margin: 2.5rem 0 1rem; scroll-margin-top: 5rem; }
+.shelf { display: flex; align-items: flex-end; gap: 6px; padding: 0 1.2rem; min-height: 300px; border-bottom: 18px solid #3a2617; box-shadow: 0 14px 0 -6px #1a110a, 0 24px 40px #0008; position: relative; }
+.spine { all: unset; cursor: pointer; width: 64px; border-radius: 3px 3px 0 0; position: relative; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--display); font-size: 1.1rem; letter-spacing: .12em; color: #fff; transition: transform .35s var(--ease), box-shadow .35s; box-shadow: inset -6px 0 10px #0004, inset 4px 0 6px #fff2; }
+.spine small { font-family: var(--mono); font-size: .58rem; letter-spacing: .2em; margin-top: 1em; opacity: .8; }
+.spine:hover, .spine:focus-visible, .spine[aria-expanded="true"] { transform: rotate(180deg) translateY(18px); }
+.spine:focus-visible { outline: 2px solid #f0c987; }
+.spine.fall { height: 270px; background: linear-gradient(90deg, #7a2e14, #b24a1e 40%, #7a2e14); }
+.spine.winter { height: 286px; background: linear-gradient(90deg, #2c3c55, #4f6a8f 40%, #2c3c55); }
+.spine.spring { height: 262px; background: linear-gradient(90deg, #3d5a2a, #6a8f3f 40%, #3d5a2a); }
+.spine.summer { height: 292px; background: linear-gradient(90deg, #8a6a12, #c99a26 40%, #8a6a12); }
+.bookend { width: 18px; height: 120px; background: #2a1b10; margin-left: 10px; border-radius: 2px; }
+.shelf-label { font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin-top: 1.8rem; }
+
+.volume { display: none; margin-top: 2rem; padding: 2rem; background: #f4ead6; color: #2a1d12; box-shadow: 0 30px 60px #0008; position: relative; }
+.volume.open { display: block; animation: rise .5s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.volume h3 { font-size: 2rem; margin: .1em 0 .3em; }
+.volume .meta { font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: #7a5a3a; }
+.volume p { max-width: 62ch; font-size: 1.05em; }
+.volume::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--vc); }
+
+.stacks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin: 3rem 0; }
+.ms { background: #f4ead6; color: #2a1d12; padding: 1.4rem 1.4rem 1.2rem; box-shadow: 4px 4px 0 #d9c9a8, 8px 8px 0 #bfae8a, 0 20px 40px #0007; transform: rotate(var(--r, 0deg)); transition: transform .3s; }
+.ms:hover { transform: rotate(0) translateY(-4px); }
+.ms h3 { margin-top: .2em; }
+.ms a { color: #7a2e14; }
+.ms ul { padding-left: 1.1em; margin: 0; }
+.ms li { margin: .35em 0; }
+.notes { max-width: 68ch; margin: 1rem 0 3rem; }
+.notes article { border-top: 1px solid #efe3cf33; padding: 1.4rem 0; }
+.notes time { font-family: var(--mono); font-size: .74rem; opacity: .7; }
+.notes h3 { margin: .2em 0 .4em; color: #fff3dc; }
+.burn { font-style: italic; opacity: .55; text-align: center; margin: 3rem 0 1rem; font-size: .9em; }
+</style>
+</head>
+<body class="world world-writing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="world-bar">
+  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
+</header>
+<main id="main">
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">VI. The Library</div>
+    <h1>The rules of a story are called character<span class="candle" aria-hidden="true"></span></h1>
+    <p>Fiction is the oldest simulation environment we have. Put people under pressure inside a system, run it forward, and see what they do. Here are the stories, the speeches, and the long project: four novels, four seasons, one family of questions about justice.</p>
+  </header>
+
+  <section class="shelf-wrap" id="seasons" aria-labelledby="seasons-h">
+    <h2 id="seasons-h" style="margin-bottom:.2em">Seasons</h2>
+    <p style="max-width:62ch;opacity:.9">A novel quartet arriving in early 2028. Tchaikovsky needed twelve months for <cite>The Seasons</cite>; Vivaldi needed four concertos. I needed four volumes, ninety years, and one question: what does a system owe the people it breaks? <span class="status forthcoming">Forthcoming 2028</span></p>
+    <div class="shelf" role="group" aria-label="The four volumes of Seasons. Select a spine to open it.">
+      <button class="spine fall" aria-expanded="false" aria-controls="vol-fall">Fall<small>VOL. I</small></button>
+      <button class="spine winter" aria-expanded="false" aria-controls="vol-winter">Winter<small>VOL. II</small></button>
+      <button class="spine spring" aria-expanded="false" aria-controls="vol-spring">Spring<small>VOL. III</small></button>
+      <button class="spine summer" aria-expanded="false" aria-controls="vol-summer">Summer<small>VOL. IV</small></button>
+      <div class="bookend" aria-hidden="true"></div>
+    </div>
+    <div class="shelf-label">Pull a volume from the shelf</div>
+
+    <article class="volume" id="vol-fall" style="--vc:#b24a1e">
+      <div class="meta">Volume I &middot; Fall &middot; New York, the present</div>
+      <h3>Fall</h3>
+      <p>A tragic death in Manhattan becomes a lens. Following its consequences, the novel opens onto the interlocking machinery of the city: the finance floors, the startup lofts, the theaters, and the courts, each convinced it runs on its own rules and each discovering that it does not.</p>
+    </article>
+    <article class="volume" id="vol-winter" style="--vc:#4f6a8f">
+      <div class="meta">Volume II &middot; Winter &middot; The Bay Area, the 2040s</div>
+      <h3>Winter</h3>
+      <p>Fraternal twins take divergent paths through the technology industry of the 2040s. As their careers pull them apart, a buried family shame pulls them back, and uncovering the injustice behind it forces each to decide what the other is owed.</p>
+    </article>
+    <article class="volume" id="vol-spring" style="--vc:#6a8f3f">
+      <div class="meta">Volume III &middot; Spring &middot; The Appalachian Trail, the 1990s</div>
+      <h3>Spring</h3>
+      <p>Four fathers in the grip of midlife crisis set out on the Appalachian Trail. They cannot outwalk the turmoil they left at home, and the mountains, it turns out, keep their own ledger. Nature renders its karmic judgment on its own schedule.</p>
+    </article>
+    <article class="volume" id="vol-summer" style="--vc:#c99a26">
+      <div class="meta">Volume IV &middot; Summer &middot; San Gregorio, California, 2082</div>
+      <h3>Summer</h3>
+      <p>In 2082, engineered realities and new economics are remaking human society faster than families can adapt. Over eight days at a palatial home on the cliffs of the San Gregorio coast, one family gathers for its patriarch&rsquo;s eightieth birthday, and finds unlikely adversaries and unlikely friends among its own.</p>
+    </article>
+  </section>
+
+  <div class="stacks">
+    <div class="ms" style="--r:-1.2deg">
+      <div class="eyebrow" style="color:#7a5a3a">Short fiction</div>
+      <h3>Selected stories</h3>
+      <ul>
+        <li><a href="../assets/docs/story-1.pdf">Story title one</a></li>
+        <li><a href="../assets/docs/story-2.pdf">Story title two</a></li>
+        <li><a href="../assets/docs/story-3.pdf">Story title three</a></li>
+      </ul>
+    </div>
+    <div class="ms" style="--r:.8deg">
+      <div class="eyebrow" style="color:#7a5a3a">Speeches</div>
+      <h3>Two commencements, decades apart</h3>
+      <ul>
+        <li><a href="../assets/docs/speech-high-school-graduation.pdf">High school graduation address</a></li>
+        <li><a href="../assets/docs/speech-graduation-at-40.pdf">Graduation address, at forty</a></li>
+      </ul>
+      <p class="small" style="margin-top:.8em">Read them back to back: the same person, two vantage points, one long conversation with herself.</p>
+    </div>
+    <div class="ms" style="--r:-.4deg">
+      <div class="eyebrow" style="color:#7a5a3a">Juvenilia</div>
+      <h3>College personal statement</h3>
+      <ul><li><a href="../assets/docs/college-personal-statement.pdf">The essay that got me in</a></li></ul>
+      <p class="small" style="margin-top:.8em">Preserved here as a specimen. Every builder should keep the first draft of who they meant to become.</p>
+    </div>
+  </div>
+
+  <section class="notes" id="notes">
+    <h2>Working notes</h2>
+    <article>
+      <time datetime="2026-12">December 2026</time>
+      <h3>On building a website as a hill</h3>
+      <p>Most personal sites are r&eacute;sum&eacute;s with better fonts. I wanted something closer to the opening of the <cite>Phaedrus</cite>: Socrates, who never leaves the city, is coaxed outside the walls, and the conversation changes because the setting did. Every path down this hill is a different setting. The conversation should change accordingly.</p>
+    </article>
+  </section>
+
+  <p class="burn">&ldquo;Manuscripts don&rsquo;t burn.&rdquo;</p>
+</div>
+</main>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="space.html" style="text-decoration:none">&larr; The Orbit</a><a href="gallery.html" style="text-decoration:none">The Gallery &rarr;</a></nav>
+<footer class="colophon">
+  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
+  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+</footer>
+<script src="../js/base.js"></script>
+<script>
+(function () {
+  var spines = document.querySelectorAll(".spine");
+  spines.forEach(function (s) {
+    s.addEventListener("click", function () {
+      var id = s.getAttribute("aria-controls"), open = s.getAttribute("aria-expanded") === "true";
+      spines.forEach(function (o) { o.setAttribute("aria-expanded", "false"); document.getElementById(o.getAttribute("aria-controls")).classList.remove("open"); });
+      if (!open) { s.setAttribute("aria-expanded", "true"); var v = document.getElementById(id); v.classList.add("open"); v.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

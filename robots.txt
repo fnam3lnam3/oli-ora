@@ -1,0 +1,6 @@
+# Humans, crawlers, and agents are all welcome.
+# A plain-language summary for language models lives at /llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://juliananeelbauer.com/sitemap.xml

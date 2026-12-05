@@ -1,0 +1,14 @@
+/* TEAM */
+Author: Juliana Neelbauer
+Site: https://juliananeelbauer.com
+Callsign: KB3TAG
+
+/* SITE */
+Standards: HTML, CSS, JavaScript. Nothing else.
+Frameworks: None.
+Trackers, cookies, analytics: None.
+Fonts: Whatever your system already owns.
+Hosting: Static files. Portable to any host on earth.
+
+/* THANKS */
+Socrates, for leaving the city walls. Gogol, for the nose. Every Startup Shell founder.
