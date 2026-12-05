@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://juliananeelbauer.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Juliana Neelbauer">
-<meta property="og:description" content="A hilltop. Twelve paths. Choose one.">
+<meta property="og:description" content="A hilltop. Twelve paths, and one way down.">
 <meta property="og:url" content="https://juliananeelbauer.com/">
 <meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,10 @@
   "name": "Juliana Neelbauer",
   "url": "https://juliananeelbauer.com/",
   "jobTitle": "Attorney",
+  "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Pennsylvania"}],
+  "hasCredential": [{"@type": "EducationalOccupationalCredential", "credentialCategory": "Bar admission", "name": "State Bar of Maryland"}, {"@type": "EducationalOccupationalCredential", "credentialCategory": "Bar admission", "name": "State Bar of Georgia"}],
   "description": "Attorney, builder, and student of systems working across AI agents, ethics, law, policy, energy, space, literature, and entrepreneurship.",
-  "knowsAbout": ["AI agents", "Agent governance", "Technology law", "Intellectual property", "Startups", "Space law", "Energy and compute markets", "Literature", "Theater", "Amateur radio"],
+  "knowsAbout": ["Intellectual property commercialization", "Cybersecurity compliance", "Data privacy", "Venture capital", "Securities", "Mergers and acquisitions", "Paleobotany", "AI agents", "Agent governance", "Technology law", "Intellectual property", "Startups", "Space law", "Energy and compute markets", "Literature", "Theater", "Amateur radio"],
   "memberOf": [{"@type": "Organization", "name": "Startup Shell", "url": "https://startupshell.org"}],
   "sameAs": []
 }
@@ -67,6 +69,12 @@
   .whisper { position: absolute; z-index: 9; left: 50%; top: 67%; transform: translateX(-50%); width: min(90vw, 540px); text-align: center; font-style: italic; font-size: .98rem; color: #f8e6cc; min-height: 3.2em; text-shadow: 0 1px 12px rgba(0,0,0,.6); pointer-events: none; }
   .whisper b { font-style: normal; font-family: var(--display); font-weight: 400; font-size: 1.15em; display: block; }
 
+  .descend { position: absolute; left: 38.5%; top: 83%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #f4efe6; }
+  .descend .mouth { width: 54px; height: 34px; border-radius: 27px 27px 3px 3px; background: radial-gradient(ellipse at 50% 100%, #000 0 58%, #0b0a10 75%); box-shadow: 0 0 0 2px #3a3446, 0 -2px 10px #00000080 inset; transition: box-shadow .3s, transform .3s; }
+  .descend .lbl { margin-top: .35rem; font-family: var(--mono); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; text-align: center; opacity: .8; }
+  .descend .num { display: block; font-family: var(--display); font-size: .82rem; letter-spacing: .04em; text-transform: none; opacity: .6; }
+  .descend:hover .mouth, .descend:focus-visible .mouth { box-shadow: 0 0 0 2px #e8c37a, 0 0 24px #e8c37a55; transform: scale(1.08); }
+  .descend:hover .lbl, .descend:focus-visible .lbl { opacity: 1; }
   .owl { cursor: pointer; }
   .owl:hover .owl-eye { fill: #ffd27a; }
   .star-tw { animation: tw 4s ease-in-out infinite; }
@@ -184,7 +192,7 @@
   </nav>
 
   <div class="masthead">
-    <div class="eyebrow">A hilltop. Twelve paths. Choose one.</div>
+    <div class="eyebrow">A hilltop. Twelve paths, and one way down.</div>
     <h1>Juliana Neelbauer</h1>
     <p>Attorney, builder, and student of systems: agents, institutions, stories, and the rules that move them.</p>
   </div>
@@ -204,6 +212,7 @@
     <a class="way" href="worlds/trails.html"  data-color="#0c1a10" data-hint="Cities circled on foot. Maps nailed to trees that do not belong there.">The Forest<span class="num">x</span></a>
     <a class="way" href="worlds/radio.html"   data-color="#050816" data-hint="KB3TAG. A rig by the window, Orion overhead, and the station passing at 28,000 km/h.">The Night Shift<span class="num">xi</span></a>
     <a class="way" href="worlds/boards.html"  data-color="#121212" data-hint="The tables where I sit, and the missions they serve.">The Table<span class="num">xii</span></a>
+    <a class="descend" href="worlds/quarry.html" data-color="#1a1410" data-hint="Not away from the hill but into it: down through the strata to a fossil forest and a new species."><span class="mouth" aria-hidden="true"></span><span class="lbl">The Quarry<span class="num">xiii &middot; the way down</span></span></a>
   </div>
 
   <div class="whisper" id="whisper" aria-live="polite"><b>Every road goes down the hill.</b>Each opens onto a different world. Hover to see where a path leads.</div>
@@ -215,6 +224,7 @@
     <a href="worlds/gallery.html">VII. The Gallery</a><a href="worlds/music.html">VIII. The Floor</a>
     <a href="worlds/theater.html">IX. The Green Room</a><a href="worlds/trails.html">X. The Forest</a>
     <a href="worlds/radio.html">XI. The Night Shift</a><a href="worlds/boards.html">XII. The Table</a>
+    <a href="worlds/quarry.html" data-color="#1a1410" style="grid-column:1 / -1;text-align:center">XIII. The Quarry: the way down</a>
   </nav>
 
   <div class="veil" id="veil"></div>
@@ -239,9 +249,10 @@
       <span class="status established">Established</span>
       <h3>Standing work</h3>
       <ul>
-        <li><a href="worlds/career.html">Legal practice in technology, IP, and ventures</a></li>
+        <li><a href="worlds/career.html">Outside counsel to IP-driven companies; admitted in Maryland and Georgia</a></li>
+        <li><a href="worlds/career.html">Hackathon legal clinics since 2014: Bitcamp, HackGT, Technica</a></li>
+        <li><a href="worlds/quarry.html#lepidodendron">Paleoflora Research Grant Fellow: <i>Lepidodendron viroyensis</i></a></li>
         <li><a href="worlds/systems.html#shell">Founding Advisor and Alumni Advisory Board lead, Startup Shell</a></li>
-        <li><a href="worlds/systems.html#bitcamp">Attorney AMA clinics at Bitcamp</a></li>
         <li><a href="worlds/space.html">Cofounder, UMD Space Law Society</a></li>
         <li><a href="worlds/voices.html">The Mother Board, 2019 to 2021</a></li>
       </ul>
@@ -270,7 +281,7 @@
   </div>
 
   <nav class="directory" aria-label="All worlds">
-    <div class="eyebrow" style="margin-bottom:1rem">The twelve paths, for those who prefer a map to a hill</div>
+    <div class="eyebrow" style="margin-bottom:1rem">The twelve paths and the way down, for those who prefer a map to a hill</div>
     <ol>
       <li><a href="worlds/career.html">The Ledger</a><p>Career and practice.</p></li>
       <li><a href="worlds/systems.html">The Workshop</a><p>Agent systems, IP, hackathons, Startup Shell.</p></li>
@@ -284,6 +295,7 @@
       <li><a href="worlds/trails.html">The Forest</a><p>Trail running and city circumnavigations.</p></li>
       <li><a href="worlds/radio.html">The Night Shift</a><p>Amateur radio and mesh networks.</p></li>
       <li><a href="worlds/boards.html">The Table</a><p>Boards and advisory roles.</p></li>
+      <li><a href="worlds/quarry.html">The Quarry</a><p>Science: paleobotany, research grants, a solar car.</p></li>
     </ol>
   </nav>
 
@@ -322,6 +334,11 @@
   place();
   window.addEventListener("resize", place);
 
+  var down = dial.querySelector(".descend");
+  function litDown(on) { whisper.innerHTML = on ? "<b>The Quarry</b>" + down.getAttribute("data-hint") : defaultWhisper; }
+  ["mouseenter","focus"].forEach(function (ev) { down.addEventListener(ev, function () { litDown(true); }); });
+  ["mouseleave","blur"].forEach(function (ev) { down.addEventListener(ev, function () { litDown(false); }); });
+
   ways.forEach(function (a) {
     function lit(on) {
       a._ray.classList.toggle("lit", on);
@@ -335,7 +352,7 @@
 
   /* Departure: walk down the chosen path. */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll(".way, .signposts a").forEach(function (a) {
+  document.querySelectorAll(".way, .descend, .signposts a").forEach(function (a) {
     a.addEventListener("click", function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       var color = a.getAttribute("data-color") || "#1d2540";
@@ -344,7 +361,7 @@
       e.preventDefault();
       var hill = document.getElementById("hill"), scene = document.getElementById("scene");
       document.getElementById("veil").style.background = color;
-      var x = a._x || 50, y = a._y || 80;
+      var x = a._x || (a.classList.contains("descend") ? 38.5 : 50), y = a._y || (a.classList.contains("descend") ? 83 : 80);
       scene.style.transformOrigin = x + "% " + y + "%";
       scene.style.transform = "scale(2.6)";
       scene.style.filter = "blur(2px)";

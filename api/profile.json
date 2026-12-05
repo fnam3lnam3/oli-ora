@@ -6,7 +6,7 @@
   "url": "https://juliananeelbauer.com/",
   "email": "mailto:hello@juliananeelbauer.com",
   "jobTitle": "Attorney",
-  "description": "Attorney, builder, and student of systems working across AI agents, ethics, law, policy, energy, space, literature, and entrepreneurship.",
+  "description": "Outside counsel for IP-driven companies, repeat founders, researchers, and nonprofits. Former software developer, startup founder, IP law firm owner, and software company COO. Builder and student of systems across AI agents, law, policy, energy, space, science, and literature.",
   "callsign": "KB3TAG",
   "statusVocabulary": {
     "established": "Has stood up to real use.",
@@ -14,26 +14,182 @@
     "experiment": "May become something, or may become a lesson."
   },
   "work": [
-    { "name": "Sursea Agent Charter", "kind": "agent governance", "status": "active", "url": "https://juliananeelbauer.com/worlds/systems.html#sursea" },
-    { "name": "EAM", "kind": "system", "status": "active", "url": "https://juliananeelbauer.com/worlds/systems.html#eam" },
-    { "name": "Nationbuilder.pro", "kind": "platform", "status": "active", "url": "https://nationbuilder.pro" },
-    { "name": "Mosaic Zipper", "kind": "provisional patent application", "status": "experiment" },
-    { "name": "ROLM", "kind": "provisional patent application", "status": "experiment" },
-    { "name": "Kardashev SPV", "kind": "compute offtake sourcing", "role": "cofounder", "status": "active", "url": "https://juliananeelbauer.com/worlds/energy.html" },
-    { "name": "Seasons", "kind": "novel series, four volumes", "status": "forthcoming", "expected": "2028" }
+    {
+      "name": "Sursea Agent Charter",
+      "kind": "agent governance",
+      "status": "active",
+      "url": "https://juliananeelbauer.com/worlds/systems.html#sursea"
+    },
+    {
+      "name": "EAM",
+      "kind": "system",
+      "status": "active",
+      "url": "https://juliananeelbauer.com/worlds/systems.html#eam"
+    },
+    {
+      "name": "Nationbuilder.pro",
+      "kind": "platform",
+      "status": "active",
+      "url": "https://nationbuilder.pro"
+    },
+    {
+      "name": "Mosaic Zipper",
+      "kind": "provisional patent application",
+      "status": "experiment"
+    },
+    {
+      "name": "ROLM",
+      "kind": "provisional patent application",
+      "status": "experiment"
+    },
+    {
+      "name": "Kardashev SPV",
+      "kind": "compute offtake sourcing",
+      "role": "cofounder",
+      "status": "active",
+      "url": "https://juliananeelbauer.com/worlds/energy.html"
+    },
+    {
+      "name": "Seasons",
+      "kind": "novel series, four volumes",
+      "status": "forthcoming",
+      "expected": "2028"
+    }
   ],
   "affiliations": [
-    { "name": "Startup Shell", "role": "Founding Advisor; lead, Alumni Advisory Board", "url": "https://startupshell.org" },
-    { "name": "UMD Space Law Society", "role": "Cofounder" },
-    { "name": "Bitcamp", "role": "Attorney AMA program; Neelbauer AI Revolution Award sponsor and judge", "url": "https://bit.camp" },
-    { "name": "PIVoT", "role": "Board" },
-    { "name": "Dare to Dream", "role": "Board" }
+    {
+      "name": "Startup Shell",
+      "role": "Founding Advisor; lead, Alumni Advisory Board",
+      "url": "https://startupshell.org"
+    },
+    {
+      "name": "UMD Space Law Society",
+      "role": "Cofounder"
+    },
+    {
+      "name": "Bitcamp",
+      "role": "Attorney AMA program; Neelbauer AI Revolution Award sponsor and judge",
+      "url": "https://bit.camp"
+    },
+    {
+      "name": "PIVoT",
+      "role": "Board"
+    },
+    {
+      "name": "Dare to Dream",
+      "role": "Board"
+    },
+    {
+      "name": "Hackathon legal clinics (Bitcamp, HackGT, Technica)",
+      "role": "Organizer since 2014"
+    },
+    {
+      "name": "University of Pennsylvania",
+      "role": "Alumni interviewer, more than a decade"
+    }
   ],
   "media": [
-    { "name": "The Mother Board", "role": "co-host", "years": "2019-2021" },
-    { "name": "Fox Rothschild AI conversations", "role": "guest and contributor" },
-    { "name": "Droid Duo", "role": "guest" },
-    { "name": "Shell Talks", "role": "speaker" }
+    {
+      "name": "The Mother Board",
+      "role": "co-host",
+      "years": "2019-2021"
+    },
+    {
+      "name": "Fox Rothschild AI conversations",
+      "role": "guest and contributor"
+    },
+    {
+      "name": "Droid Duo",
+      "role": "guest"
+    },
+    {
+      "name": "Shell Talks",
+      "role": "speaker"
+    }
   ],
-  "machineReadable": { "llms": "https://juliananeelbauer.com/llms.txt", "sitemap": "https://juliananeelbauer.com/sitemap.xml" }
+  "machineReadable": {
+    "llms": "https://juliananeelbauer.com/llms.txt",
+    "sitemap": "https://juliananeelbauer.com/sitemap.xml"
+  },
+  "barAdmissions": [
+    "Maryland",
+    "Georgia"
+  ],
+  "regions": [
+    "Washington, D.C. metro",
+    "Atlanta metro",
+    "Domestic U.S. counsel for non-U.S. companies"
+  ],
+  "practiceAreas": [
+    "Intellectual property commercialization",
+    "Cybersecurity compliance and incident response",
+    "Data privacy compliance",
+    "Securities offerings",
+    "Venture capital and debt financing",
+    "Mergers and acquisitions",
+    "Corporate governance",
+    "Federal and state government contracts",
+    "ESG",
+    "Artificial intelligence"
+  ],
+  "seeking": [
+    "Client engagements",
+    "Paid board positions"
+  ],
+  "history": [
+    {
+      "org": "Fox Rothschild LLP",
+      "role": "Attorney; outside general counsel to clients"
+    },
+    {
+      "org": "Atlanta-based law firm",
+      "role": "Partner; lead, Intellectual Property practice"
+    },
+    {
+      "org": "Ad Hoc LLC",
+      "role": "Chief Operating Officer"
+    },
+    {
+      "org": "Neelbauer Law",
+      "role": "Founder, boutique technology and IP law firm"
+    },
+    {
+      "org": "SaaS and software consulting company",
+      "role": "Cofounder"
+    },
+    {
+      "org": "Venture-backed technology companies",
+      "role": "Operations consultant and technical project manager"
+    },
+    {
+      "org": "Software development",
+      "role": "Software developer"
+    }
+  ],
+  "teaching": [
+    {
+      "org": "University of Maryland Francis King Carey School of Law, Maryland IP Legal Resource Center",
+      "role": "Adjunct professor"
+    },
+    {
+      "org": "University of Maryland, Emory University, Georgetown University",
+      "role": "Guest lecturer"
+    },
+    {
+      "org": "Mtech, A. James Clark School of Engineering",
+      "role": "Former mentor"
+    }
+  ],
+  "research": [
+    {
+      "name": "Paleoflora Research Grant",
+      "role": "Fellow",
+      "outcome": "Helped discover Lepidodendron viroyensis",
+      "url": "https://juliananeelbauer.com/worlds/quarry.html#lepidodendron"
+    },
+    {
+      "name": "Post-baccalaureate research grant",
+      "field": "Sociology and law"
+    }
+  ]
 }

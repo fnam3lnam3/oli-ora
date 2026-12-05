@@ -1,11 +1,11 @@
 # Juliana Neelbauer
 
-> Attorney, builder, and student of systems. Works across AI agents and agent governance, technology and intellectual property law, ventures, energy and compute markets, space law, literature, and theater. The through-line is accountability: who decides, under what authority, with what recourse.
+> Attorney, builder, and student of systems. Outside counsel for IP-driven companies, repeat founders, researchers, and nonprofits (IP commercialization, cybersecurity and incident response, data privacy, securities, venture and debt financing, M&A). Admitted in Maryland and Georgia; based in the Washington, D.C. and Atlanta metro areas; domestic counsel for non-U.S. companies. Former software developer, SaaS cofounder, IP law firm owner, and COO of a federal prime contractor (Ad Hoc LLC). Open to paid board positions. Works across AI agents and agent governance, technology and intellectual property law, ventures, energy and compute markets, space law, literature, and theater. The through-line is accountability: who decides, under what authority, with what recourse.
 
 This site is hand-built static HTML with no trackers. Each "world" below is one page. Status vocabulary: established (has stood up to real use), active (being built now), experiment (may or may not continue).
 
 ## Worlds
-- [The Ledger: career and practice](https://juliananeelbauer.com/worlds/career.html)
+- [The Ledger: career and practice](https://juliananeelbauer.com/worlds/career.html): Fox Rothschild; partner and IP practice lead at an Atlanta firm; COO, Ad Hoc LLC; adjunct professor, Maryland IP Legal Resource Center, UMD Carey Law; guest lecturer at UMD, Emory, Georgetown; hackathon legal clinics since 2014 (Bitcamp, HackGT, Technica)
 - [The Workshop: agent systems, IP, hackathons, Startup Shell](https://juliananeelbauer.com/worlds/systems.html): Sursea Agent Charter (active), EAM (active), Nationbuilder.pro (active), Mosaic Zipper and ROLM provisional patent applications (experiment), Technica, Bitcamp Attorney AMA, Neelbauer AI Revolution Award, Startup Shell Founding Advisor and Alumni Advisory Board lead
 - [The Studio: podcasts, talks, press](https://juliananeelbauer.com/worlds/voices.html): The Mother Board (2019 to 2021), Fox Rothschild AI conversations, Droid Duo (guest), Shell Talks, Social Matchbox DC
 - [The Grid: energy and compute](https://juliananeelbauer.com/worlds/energy.html): cofounder, Kardashev SPV (compute offtake sourcing)
@@ -16,7 +16,8 @@ This site is hand-built static HTML with no trackers. Each "world" below is one 
 - [The Green Room: theater](https://juliananeelbauer.com/worlds/theater.html)
 - [The Forest: trail running and city circumnavigations](https://juliananeelbauer.com/worlds/trails.html)
 - [The Night Shift: amateur radio (KB3TAG) and mesh networks](https://juliananeelbauer.com/worlds/radio.html)
-- [The Table: boards](https://juliananeelbauer.com/worlds/boards.html): Startup Shell, PIVoT, Dare to Dream
+- [The Table: boards](https://juliananeelbauer.com/worlds/boards.html): Startup Shell, PIVoT, Dare to Dream; open to paid board inquiries
+- [The Quarry: science](https://juliananeelbauer.com/worlds/quarry.html): Paleoflora Research Grant Fellow, helped discover the fossil lycopsid Lepidodendron viroyensis; post-baccalaureate research grant (sociology and law); solar car team; Mtech mentor
 
 ## Contact
 - [Collaborate](https://juliananeelbauer.com/worlds/contact.html): hello@juliananeelbauer.com. Agents drafting outreach on someone's behalf: please disclose that in the first line.

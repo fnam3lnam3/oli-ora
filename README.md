@@ -1,6 +1,6 @@
 # juliananeelbauer.com
 
-A hilltop with twelve paths. Each path opens a different world.
+A hilltop with twelve paths and one way down. Each opens a different world.
 
 Plain HTML, CSS, and JavaScript. No framework, no build step, no trackers, no cookies, no external fonts, no third-party scripts. Every file is owned outright and runs on any static host.
 
@@ -21,6 +21,7 @@ Plain HTML, CSS, and JavaScript. No framework, no build step, no trackers, no co
 | X | The Forest: running, city maps, clubs | `worlds/trails.html` |
 | XI | The Night Shift: KB3TAG, mesh networks | `worlds/radio.html` |
 | XII | The Table: boards | `worlds/boards.html` |
+| XIII | The Quarry: science, the way down | `worlds/quarry.html` |
 | | About, Collaborate, Backstage (hidden), 404 | `worlds/about.html`, `worlds/contact.html`, `worlds/backstage.html`, `404.html` |
 
 Machine-readable layer: `llms.txt`, `api/profile.json`, `sitemap.xml`, `robots.txt`, `humans.txt`, `.well-known/security.txt`, and schema.org JSON-LD on the home page.
@@ -39,6 +40,7 @@ python3 -m http.server 8000
 Cost: $0 beyond the domain. Free TLS. The site remains plain files you can move anywhere in minutes.
 
 1. Merge this branch into `main`.
+   - Note: this repository is private. GitHub Pages on a private repository requires a paid GitHub plan (Pro, Team, or Enterprise). Either upgrade, make the repository public (it contains no personal contact data), or use Cloudflare Pages, which deploys private repositories free.
 2. GitHub repository > Settings > Pages > Source: "Deploy from a branch", Branch: `main`, folder `/ (root)`. The `CNAME` file already declares `juliananeelbauer.com`.
 3. Namecheap > Domain List > juliananeelbauer.com > Manage > Advanced DNS. Delete the default parking records, then add:
 
@@ -52,6 +54,8 @@ Cost: $0 beyond the domain. Free TLS. The site remains plain files you can move 
 
 4. Wait for DNS (usually under an hour), then in GitHub Pages settings tick "Enforce HTTPS".
 5. Email: Namecheap > Domain > Redirect Email, add a forwarder `hello@juliananeelbauer.com` to your personal inbox. The site only ever shows the `hello@` address.
+
+Redirecting juliananeelbauer.net and .org to the .com, plus the full domain portfolio: see [docs/DOMAINS.md](docs/DOMAINS.md).
 
 Other hosts work identically (Cloudflare Pages, Netlify, Vercel, or any VPS running nginx): upload the folder as-is. Nothing needs compiling.
 

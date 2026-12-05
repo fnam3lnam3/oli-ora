@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-depth="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quarry | Juliana Neelbauer</title>
+<meta name="description" content="Science by Juliana Neelbauer: Paleoflora Research Grant Fellow and contributor to the discovery of Lepidodendron viroyensis, post-baccalaureate research in sociology and law, and a solar car team.">
+<meta name="author" content="Juliana Neelbauer">
+<meta name="theme-color" content="#1a1410">
+<link rel="canonical" href="https://juliananeelbauer.com/worlds/quarry.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Quarry | Juliana Neelbauer">
+<meta property="og:description" content="Science by Juliana Neelbauer: Paleoflora Research Grant Fellow and contributor to the discovery of Lepidodendron viroyensis, post-baccalaureate research in sociology and law, and a solar car team.">
+<meta property="og:url" content="https://juliananeelbauer.com/worlds/quarry.html">
+<meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b3a55'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' text-anchor='middle' fill='%23f4efe6'%3EJN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+html { background: #0e0b08; }
+body { background: #0e0b08; color: #efe6d6; --bar-ink: #efe6d6; }
+a { color: #e8c37a; }
+
+/* the core sample: a fixed depth gauge */
+.core { position: fixed; right: clamp(.5rem, 2vw, 1.5rem); top: 50%; transform: translateY(-50%); z-index: 20; width: 74px; font-family: var(--mono); font-size: .6rem; letter-spacing: .06em; text-align: center; pointer-events: none; }
+.core .tube { height: 46vh; border: 1px solid #efe6d655; border-radius: 37px; overflow: hidden; position: relative; background: linear-gradient(#c9b48e 0 6%, #a88c62 6% 14%, #8a6a4a 14% 26%, #6d7f5a 26% 38%, #7a5a3a 38% 50%, #9a4a32 50% 62%, #7a3a2a 62% 76%, #222 76% 100%); }
+.core .mark { position: absolute; left: -2px; right: -2px; height: 2px; background: #fff; box-shadow: 0 0 8px #fff; top: 0; transition: top .15s linear; }
+.core .ma { margin-top: .5rem; color: #fff; font-size: .74rem; }
+.core .era { opacity: .75; min-height: 2.4em; }
+@media (max-width: 640px) { .core { width: 54px; font-size: .5rem; } .core .tube { height: 30vh; } }
+
+.descent { position: relative; }
+.stratum { position: relative; min-height: 62vh; padding: 6rem clamp(1rem, 6vw, 5rem) 3rem; padding-right: 7rem; display: grid; align-content: center; border-top: 1px solid #00000055; }
+.stratum::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, #00000022 1px, transparent 1.5px), radial-gradient(circle, #ffffff10 1px, transparent 1.5px); background-size: 9px 7px, 13px 11px; pointer-events: none; }
+.stratum .age { font-family: var(--mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; opacity: .75; }
+.stratum h2 { margin: .3em 0 .3em; font-size: clamp(1.8rem, 4vw, 3rem); }
+.stratum p { max-width: 60ch; position: relative; }
+.s0 { background: linear-gradient(#3a2e22, #4a3a28); min-height: 92vh; }
+.s1 { background: linear-gradient(#4a3a28, #5a4630); }
+.s2 { background: linear-gradient(#5a4630, #4a5038); }
+.s3 { background: linear-gradient(#4a5038, #5a3e2a); }
+.s4 { background: linear-gradient(#5a3e2a, #6a3222); }
+.s5 { background: linear-gradient(#6a3222, #2a1c14); }
+.s0 h1 { font-size: clamp(2.6rem, 6vw, 5rem); margin-bottom: .2em; }
+.cave-mouth { width: 140px; height: 90px; border-radius: 70px 70px 0 0; background: radial-gradient(ellipse at 50% 100%, #000 0 55%, #1a120c 70%, transparent 72%); margin-bottom: 2rem; }
+
+/* the swamp: Pennsylvanian subperiod, about 310 million years ago */
+.swamp { position: relative; min-height: 100vh; overflow: hidden; background: linear-gradient(#1c2a1c 0%, #22351f 45%, #142010 70%, #0b120a 100%); }
+.swamp svg#swamp { position: absolute; inset: 0; width: 100%; height: 100%; }
+.swamp .mist { position: absolute; inset: 0; background: linear-gradient(transparent 40%, #b9c9a833 65%, transparent 90%); animation: mist 20s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes mist { to { transform: translateX(3%); opacity: .6; } }
+.swamp .caption { position: absolute; z-index: 3; left: clamp(1rem, 6vw, 5rem); top: 6rem; max-width: 520px; text-shadow: 0 2px 14px #000; }
+.swamp .caption h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin: .2em 0; color: #f6f0dc; }
+.dragonfly { position: absolute; z-index: 4; top: 30%; left: -10%; width: 90px; height: 40px; animation: fly 26s linear infinite; }
+@keyframes fly { 0% { transform: translate(0, 0); } 25% { transform: translate(35vw, -6vh); } 50% { transform: translate(70vw, 4vh); } 75% { transform: translate(95vw, -10vh); } 100% { transform: translate(125vw, 0); } }
+
+/* the find */
+.find { background: #120e0a; padding: 5rem clamp(1rem, 6vw, 5rem); padding-right: 7rem; }
+.find-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 860px) { .find-grid { grid-template-columns: 1fr; } }
+.slab { position: relative; aspect-ratio: 4/5; border-radius: 14px 22px 10px 30px / 20px 12px 26px 14px; overflow: hidden; box-shadow: 0 30px 60px #000c, inset 0 0 60px #0009; background: #3b3630; }
+/* Lepidodendron leaf cushions: spirally arranged, diamond-shaped, each with a leaf scar */
+.slab .bark { position: absolute; inset: -10%; transform: rotate(-8deg);
+  background:
+    radial-gradient(ellipse 5px 7px at 50% 46%, #1e1b18 60%, transparent 66%),
+    radial-gradient(ellipse 15px 26px at 50% 50%, #5a534a 0 60%, #2a2622 62% 70%, transparent 72%),
+    #46403a;
+  background-size: 34px 52px; background-position: 0 0;
+  -webkit-mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 48% 52% at 50% 50%, #000 70%, transparent 100%);
+}
+.slab .bark.offset { background-position: 17px 26px; }
+.slab .label { position: absolute; left: 1rem; bottom: 1rem; background: #f2ead8; color: #2a2018; padding: .6rem .8rem; font-size: .78rem; font-family: var(--sans); line-height: 1.4; box-shadow: 0 4px 10px #0008; transform: rotate(-1.5deg); }
+.slab .label i { font-family: var(--serif); font-size: 1.05rem; }
+.slab .scale { position: absolute; right: 1rem; bottom: 1.2rem; width: 80px; height: 8px; background: repeating-linear-gradient(90deg, #f2ead8 0 10px, #222 10px 20px); }
+.slab .scale::after { content: "1 cm \00d7 8"; position: absolute; top: 10px; right: 0; font-family: var(--mono); font-size: .55rem; color: #f2ead8; }
+.find h2 { margin-top: 0; font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.binomial { font-style: italic; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1.2rem; margin: 1.4rem 0; font-size: .92em; }
+.facts dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: #e8c37a; padding-top: .25em; }
+.facts dd { margin: 0; }
+.tree-of-life { margin: 1.6rem 0; font-family: var(--mono); font-size: .8rem; line-height: 1.7; border-left: 1px solid #e8c37a66; padding-left: 1rem; }
+.tree-of-life b { color: #fff; font-weight: 400; }
+.pending { display: inline-block; font-family: var(--mono); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: .6em 1em; border: 1px dashed #e8c37a; }
+
+.more { background: #0e0b08; padding: 4rem clamp(1rem, 6vw, 5rem); padding-right: 7rem; }
+.more-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+.field-card { border: 1px solid #efe6d633; padding: 1.4rem; background: #17120d; }
+.field-card h3 { margin: .3em 0 .4em; font-size: 1.4rem; }
+.field-card .status { margin-bottom: .2rem; }
+.footnotes { color: #b9ad98; border-color: #efe6d633; max-width: 1100px; margin: 3rem auto 0; }
+</style>
+</head>
+<body class="world world-quarry">
+<a class="skip" href="#main">Skip to content</a>
+<header class="world-bar">
+  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
+</header>
+<main id="main">
+<div class="core" aria-hidden="true"><div class="tube"><div class="mark" id="mark"></div></div><div class="ma" id="ma">0 Ma</div><div class="era" id="era">Holocene</div></div>
+
+<div class="descent">
+  <section class="stratum s0" data-ma="0" data-era="Holocene">
+    <div class="cave-mouth" aria-hidden="true"></div>
+    <div class="age">XIII. The Quarry &middot; the way down</div>
+    <h1>Science, from the ground down</h1>
+    <p>Every other path leads away from the hill. This one goes into it. Plato put his prisoners in a cave and called the shadows ignorance; a paleobotanist goes into the rock on purpose, because the shadows are where the evidence is.</p>
+    <p class="small" style="opacity:.8">Scroll to descend. The gauge on the right keeps time in millions of years.</p>
+  </section>
+  <section class="stratum s1" data-ma="23" data-era="Neogene">
+    <div class="age">Neogene &middot; 23 to 2.6 million years ago</div>
+    <h2>Grasses arrive late</h2>
+    <p>The meadow is a recent invention. For most of the history of land plants there was no grass at all, and the forest floor looked nothing like the one you walked through on the way here.</p>
+  </section>
+  <section class="stratum s2" data-ma="145" data-era="Cretaceous">
+    <div class="age">Cretaceous &middot; 145 to 66 million years ago</div>
+    <h2>Flowers are newer still than they look</h2>
+    <p>Angiosperms spread through this layer and remade the planet in a geological afternoon. Darwin called their sudden appearance an &ldquo;abominable mystery.&rdquo;<a class="fn-ref" href="#q1">1</a></p>
+  </section>
+  <section class="stratum s3" data-ma="252" data-era="Permian / Triassic">
+    <div class="age">The Permian boundary &middot; 252 million years ago</div>
+    <h2>The great dying</h2>
+    <p>The worst extinction in the record. Below this line the world belonged to other plants entirely.</p>
+  </section>
+  <section class="stratum s4" data-ma="299" data-era="Carboniferous">
+    <div class="age">Carboniferous &middot; 359 to 299 million years ago</div>
+    <h2>The coal is made of them</h2>
+    <p>The seams that powered the industrial revolution are compressed forests of this period. When you burn coal you are burning, among other things, the scale trees we are about to meet.<a class="fn-ref" href="#q2">2</a></p>
+  </section>
+</div>
+
+<section class="swamp" data-ma="310" data-era="Pennsylvanian" aria-label="A Carboniferous coal swamp, about 310 million years ago">
+  <svg id="swamp" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="mist" aria-hidden="true"></div>
+  <svg class="dragonfly" viewBox="0 0 70 30" aria-hidden="true"><title>Meganeura, a griffinfly with a 70 cm wingspan</title><line x1="5" y1="15" x2="65" y2="15" stroke="#1c2a22" stroke-width="3"/><ellipse cx="30" cy="9" rx="16" ry="4" fill="#dfeedd" opacity=".45"/><ellipse cx="30" cy="21" rx="16" ry="4" fill="#dfeedd" opacity=".45"/><ellipse cx="44" cy="9" rx="13" ry="3.5" fill="#dfeedd" opacity=".4"/><ellipse cx="44" cy="21" rx="13" ry="3.5" fill="#dfeedd" opacity=".4"/></svg>
+  <div class="caption">
+    <div class="age eyebrow">Pennsylvanian &middot; about 310 million years ago</div>
+    <h2>A forest of giant club mosses</h2>
+    <p>The trees here are lycopsids. Their surviving relatives are the ankle-high club mosses and quillworts of the modern forest floor. Theirs grew more than thirty meters tall, lived fast, and fell into the swamp to become coal.</p>
+  </div>
+</section>
+
+<section class="find" id="lepidodendron" data-ma="310" data-era="Pennsylvanian">
+  <div class="find-grid">
+    <div class="slab" role="img" aria-label="A fossil slab showing the diamond-patterned leaf cushions of Lepidodendron bark">
+      <div class="bark"></div><div class="bark offset"></div>
+      <div class="label"><i>Lepidodendron viroyensis</i><br>Leaf cushions, compression fossil<br>Carboniferous</div>
+      <div class="scale" aria-hidden="true"></div>
+    </div>
+    <div>
+      <span class="status established">Established</span>
+      <div class="eyebrow" style="margin-top:1rem">Paleoflora Research Grant Fellow</div>
+      <h2>Helping name a new species: <span class="binomial">Lepidodendron viroyensis</span></h2>
+      <p>As a Paleoflora Research Grant Fellow, I studied fossil lycopsids and helped discover a new species, <span class="binomial">Lepidodendron viroyensis</span>. It sits at the junction between ground-dwelling plants and trees: what a headline writer would call a missing link, and what a paleobotanist, more carefully, would call evidence about how a plant lineage learned to grow tall.</p>
+      <dl class="facts">
+        <dt>Genus</dt><dd><span class="binomial">Lepidodendron</span>, the &ldquo;scale trees,&rdquo; named for the diamond-shaped leaf cushions that spiral up the trunk</dd>
+        <dt>Group</dt><dd>Arborescent lycopsids (Lycopodiopsida)</dd>
+        <dt>Period</dt><dd>Carboniferous</dd>
+        <dt>Question</dt><dd>How does a lineage of small ground plants evolve the architecture of a tree: wood, height, a crown?</dd>
+        <dt>My role</dt><dd>Research fellow, grant-funded</dd>
+      </dl>
+      <div class="tree-of-life" aria-label="Simplified lineage">
+        Land plants<br>
+        &nbsp;&nbsp;&#x2514; Vascular plants<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#x251C; Lycopsids: club mosses, quillworts, <b>scale trees</b><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#x2514; Euphyllophytes: ferns, conifers, flowering plants
+      </div>
+      <p>Why a lawyer cares: a species description is a claim made under a code of rules, published so that anyone may test it, and binding on everyone who comes after.<a class="fn-ref" href="#q3">3</a> It is the cleanest model of accountable knowledge I know.</p>
+      <a class="pending" href="#lepidodendron" data-todo="paleoflora-article-url" aria-disabled="true">Published article: link forthcoming</a>
+    </div>
+  </div>
+</section>
+
+<section class="more" data-ma="0" data-era="Back at the surface">
+  <div class="more-grid">
+    <article class="field-card">
+      <span class="status established">Established</span>
+      <h3>Post-baccalaureate research grant</h3>
+      <p>Grant-funded research at the intersection of sociology and law, asking what rules do to people once they leave the page. The empirical habit stuck: I still ask for data before doctrine.</p>
+    </article>
+    <article class="field-card">
+      <span class="status established">Established</span>
+      <h3>Solar car team</h3>
+      <p>A car powered by sunlight and stubbornness. Systems engineering at its most literal: every gram, every watt, every wire accounted for.</p>
+    </article>
+    <article class="field-card">
+      <span class="status established">Established</span>
+      <h3>Engineering mentorship</h3>
+      <p>Former mentor in the Mtech program at the University of Maryland&rsquo;s A. James Clark School of Engineering, working with student engineers on the road from prototype to company.</p>
+    </article>
+    <article class="field-card">
+      <span class="status established">Established</span>
+      <h3>Software developer</h3>
+      <p>I wrote code professionally before I wrote contracts. It is why I read a terms-of-service agreement the way I once read a stack trace.</p>
+      <p><a href="systems.html">Into the Workshop &rarr;</a></p>
+    </article>
+  </div>
+  <div class="footnotes">
+    <ol>
+      <li id="q1">Letter from Charles Darwin to Joseph Dalton Hooker (July 22, 1879).</li>
+      <li id="q2">See generally Thomas N. Taylor, Edith L. Taylor &amp; Michael Krings, <cite>Paleobotany: The Biology and Evolution of Fossil Plants</cite> (2d ed. 2009).</li>
+      <li id="q3">International Code of Nomenclature for algae, fungi, and plants (Shenzhen Code) (2018), which governs the naming of fossil plants.</li>
+    </ol>
+  </div>
+</section>
+</main>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="boards.html" style="text-decoration:none">&larr; The Table</a><a href="career.html" style="text-decoration:none">The Ledger &rarr;</a></nav>
+<footer class="colophon">
+  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
+  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+</footer>
+<script src="../js/base.js"></script>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  /* Lepidodendron: a straight trunk, then a crown that forks dichotomously, each branch tipped with leaves */
+  var svg = document.getElementById("swamp"), out = "";
+  function fork(x, y, ang, len, depth, w, col) {
+    var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len, s = "";
+    s += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + w.toFixed(1) + '" stroke-linecap="round"/>';
+    if (depth === 0) { s += '<ellipse cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" rx="' + (w * 3).toFixed(1) + '" ry="' + (w * 5.5).toFixed(1) + '" fill="#3f5a2a" opacity=".85" transform="rotate(' + (ang * 57.3 + 90).toFixed(0) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ')"/>'; return s; }
+    var spread = 0.32 + Math.random() * 0.12;
+    return s + fork(x2, y2, ang - spread, len * 0.78, depth - 1, w * 0.68, col) + fork(x2, y2, ang + spread, len * 0.78, depth - 1, w * 0.68, col);
+  }
+  var layers = [["#2b3d26", .55, 0.55], ["#22301c", .8, 0.8], ["#141d10", 1, 1.1]];
+  layers.forEach(function (L, li) {
+    for (var i = 0; i < 7 - li * 2; i++) {
+      var x = 80 + Math.random() * 1440, s = L[2], w = (14 + Math.random() * 10) * s, top = 360 - s * 180 + Math.random() * 60;
+      out += '<g opacity="' + L[1] + '">';
+      out += '<rect x="' + (x - w / 2).toFixed(0) + '" y="' + top.toFixed(0) + '" width="' + w.toFixed(0) + '" height="' + (1000 - top).toFixed(0) + '" fill="' + L[0] + '"/>';
+      for (var y = top + 20; y < 1000; y += 18 * s) out += '<path d="M' + (x - w / 2) + ' ' + y + ' l' + (w / 2) + ' ' + (9 * s) + ' l' + (w / 2) + ' ' + (-9 * s) + '" stroke="#00000033" fill="none"/>';
+      out += fork(x, top, -Math.PI / 2, 60 * s, 5, w * 0.5, L[0]) + "</g>";
+    }
+  });
+  out += '<rect y="900" width="1600" height="100" fill="#0b120a"/><rect y="905" width="1600" height="6" fill="#4a6a5a" opacity=".25"/>';
+  for (var k = 0; k < 40; k++) out += '<path d="M' + (Math.random() * 1600) + ' 905 q -6 -30 ' + (Math.random() * 20 - 10) + ' -' + (30 + Math.random() * 40) + '" stroke="#2f4a22" stroke-width="2" fill="none"/>';
+  svg.innerHTML = out;
+
+  /* depth gauge */
+  var marks = Array.prototype.slice.call(document.querySelectorAll("[data-ma]")), mark = document.getElementById("mark"), maEl = document.getElementById("ma"), eraEl = document.getElementById("era");
+  function update() {
+    var doc = document.documentElement, p = Math.min(1, Math.max(0, scrollY / (doc.scrollHeight - innerHeight)));
+    mark.style.top = (p * 100) + "%";
+    var mid = innerHeight / 2, current = marks[0];
+    marks.forEach(function (m) { if (m.getBoundingClientRect().top < mid) current = m; });
+    maEl.textContent = current.getAttribute("data-ma") + " Ma"; eraEl.textContent = current.getAttribute("data-era");
+  }
+  addEventListener("scroll", update, { passive: true }); update();
+})();
+</script>
+</body>
+</html>

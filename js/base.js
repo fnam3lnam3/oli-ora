@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var root = document.documentElement;
+  var CANON = "juliananeelbauer.com", h = location.hostname;
+  if (/^(www\.)?juliananeelbauer\.(net|org|com)$/.test(h) && h !== CANON) { location.replace("https://" + CANON + location.pathname + location.search + location.hash); return; }
   var depth = root.getAttribute("data-depth") || "";   // "" at site root, "../" in /worlds/
 
   /* ---------- 1. Photo slots ----------
