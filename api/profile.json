@@ -138,8 +138,19 @@
   ],
   "history": [
     {
+      "org": "Sursea LLC",
+      "role": "Founder; full time since 2026-01-01",
+      "status": "active"
+    },
+    {
+      "org": "Enki LLC",
+      "role": "Founder; launching",
+      "status": "active"
+    },
+    {
       "org": "Fox Rothschild LLP",
-      "role": "Attorney; outside general counsel to clients"
+      "role": "Attorney; outside general counsel to clients",
+      "status": "former"
     },
     {
       "org": "Atlanta-based law firm",
@@ -150,8 +161,8 @@
       "role": "Chief Operating Officer"
     },
     {
-      "org": "Neelbauer Law",
-      "role": "Founder, boutique technology and IP law firm"
+      "org": "Neelbauer Law (NL)",
+      "role": "Founder; full time since 2026-01-01"
     },
     {
       "org": "SaaS and software consulting company",
@@ -190,6 +201,16 @@
     {
       "name": "Post-baccalaureate research grant",
       "field": "Sociology and law"
+    }
+  ],
+  "education": [
+    {
+      "school": "University of Maryland Francis King Carey School of Law",
+      "degree": "J.D."
+    },
+    {
+      "school": "University of Pennsylvania",
+      "note": "DeSana scholarship; solar car team; Paleoflora Research Grant"
     }
   ]
 }
