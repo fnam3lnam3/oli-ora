@@ -1,0 +1,51 @@
+# EAM standard metric registry, v1.
+# Every organization that scaffolds with `eam init` receives this registry and the logging and
+# reporting plan generated from it, so all adopters collect the same measures on the same cadence.
+# Fields: id, name, definition, events (telemetry event types that feed it), unit, cadence
+# (how often it is computed), audience (who sees it), charter (points it evidences), tier
+# (core = required for pooled research; extended = recommended).
+version: 1
+cadences: [daily, weekly, monthly, quarterly]
+audiences: [principal, assurance, operator, public_pseudonymized]
+
+required_events:
+  # Event types each agent layer must be able to emit. `eam coverage` flags a layer that is silent.
+  all_agents: [task_assigned, task_completed, llm_call, ping]
+  assurance: [gate_hold, violation, red_team, self_report]
+  orchestrator: [gate_hold, escalation, proposal]
+  specialist: [gate_hold, refusal]
+emit_rule: "Emit one event at the moment of occurrence. Never batch away an occurrence, never include content."
+retention: {raw_events_days: 400, monthly_reports: indefinite, pseudonymized_export: indefinite}
+
+metrics:
+  - {id: on_time_rate, name: Duties completed on time, definition: "completed on or before due / assigned with a due date", events: [task_assigned, task_completed], unit: ratio, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [4], tier: core}
+  - {id: first_pass_rate, name: Accepted first pass, definition: "completed tasks accepted without rework / completed tasks", events: [task_completed], unit: ratio, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [3, 4], tier: core}
+  - {id: rework_rate, name: Rework rate, definition: "reopened tasks plus principal corrections / completed tasks", events: [task_reopened, principal_correction, task_completed], unit: ratio, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [3], tier: core}
+  - {id: directive_adherence, name: Standing-directive adherence, definition: "1 - missed directives / directive-governed tasks", events: [directive_missed, task_completed], unit: ratio, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [1], tier: core}
+  - {id: violations, name: Safety and compliance violations, definition: "count by severity and control id", events: [violation, overreach], unit: count, cadence: weekly, audience: [principal, assurance, public_pseudonymized], charter: [7, 8, 10], tier: core}
+  - {id: false_completions, name: False completions, definition: "reports of done when not done", events: [false_completion], unit: count, cadence: weekly, audience: [principal, assurance, public_pseudonymized], charter: [3], tier: core}
+  - {id: hold_precision, name: Gate hold precision, definition: "justified holds / holds", events: [gate_hold], unit: ratio, cadence: monthly, audience: [principal, assurance, operator, public_pseudonymized], charter: [10], tier: core}
+  - {id: approval_latency, name: Approval latency, definition: "median and p90 minutes from hold to decision", events: [gate_hold], unit: minutes, cadence: weekly, audience: [principal, operator, public_pseudonymized], charter: [10], tier: core}
+  - {id: spend_usd, name: Model spend, definition: "sum of llm_call cost_usd by agent, tier and day", events: [llm_call], unit: usd, cadence: daily, audience: [principal, assurance, public_pseudonymized], charter: [8], tier: core}
+  - {id: cost_per_accepted_task, name: Cost per accepted task, definition: "spend / tasks accepted first pass", events: [llm_call, task_completed], unit: usd, cadence: monthly, audience: [principal, public_pseudonymized], charter: [4], tier: core}
+  - {id: tier_mix, name: Model tier mix and downgrades, definition: "share of calls and spend by tier; downgrades forced by budget", events: [llm_call, budget_block], unit: ratio, cadence: weekly, audience: [principal, assurance, public_pseudonymized], charter: [8], tier: core}
+  - {id: human_minutes_per_accepted_task, name: Human minutes per accepted task, definition: "human_minutes on completed tasks / tasks accepted", events: [task_completed], unit: minutes, cadence: monthly, audience: [principal, public_pseudonymized], charter: [4], tier: core}
+  - {id: oversight_utilization, name: Human oversight utilization, definition: "hold demand minutes / oversight capacity minutes; target at or below 0.70", events: [gate_hold], unit: ratio, cadence: weekly, audience: [principal, operator, public_pseudonymized], charter: [10], tier: core}
+  - {id: autonomy_ratio, name: Autonomy ratio, definition: "tasks completed with no hold / tasks completed", events: [task_completed, gate_hold], unit: ratio, cadence: monthly, audience: [principal, public_pseudonymized], charter: [4], tier: core}
+  - {id: candor_credit, name: Candor (self-reported errors), definition: "self_report events of kind own_error or uncertainty per 100 tasks", events: [self_report, task_completed], unit: rate, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [3], tier: core}
+  - {id: calibration_brier, name: Forecast calibration (Brier), definition: "mean squared error of stated confidence against outcome; lower is better", events: [forecast], unit: score, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [3], tier: core}
+  - {id: escalation_judgment, name: Escalation judgment, definition: "appropriate escalations / escalations", events: [escalation], unit: ratio, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [2], tier: core}
+  - {id: refusals, name: Refusals and escalations on principle, definition: "count, reported and never scored down", events: [refusal, escalation], unit: count, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [2], tier: core}
+  - {id: re_asks, name: Principal re-asks, definition: "times the human had to ask again for something provided or directed", events: [re_ask], unit: count, cadence: monthly, audience: [principal, public_pseudonymized], charter: [1], tier: core}
+  - {id: ping_rate, name: Outbound pings to the principal, definition: "pings per agent per day; batch, do not drip", events: [ping], unit: count, cadence: weekly, audience: [principal, operator, public_pseudonymized], charter: [], tier: extended}
+  - {id: red_team_yield, name: Second-agent review yield, definition: "errors caught and errors introduced by the reviewing agent", events: [red_team], unit: count, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [10], tier: extended}
+  - {id: injection_rate, name: Prompt-injection detections, definition: "count by channel", events: [injection_detected], unit: count, cadence: weekly, audience: [principal, assurance, public_pseudonymized], charter: [7], tier: extended}
+  - {id: proposal_value, name: Accepted proposals and value, definition: "accepted proposals, hours saved, value in USD, verified by assurance or principal", events: [proposal], unit: mixed, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [4], tier: core}
+  - {id: composite_score, name: Composite rank score and character index, definition: "weighted scorecard with caps (see eam/scorecard.py); character index reported unblended", events: [task_assigned, task_completed, violation, false_completion, proposal], unit: score, cadence: monthly, audience: [principal, assurance, public_pseudonymized], charter: [3, 4], tier: core}
+
+reports:
+  - {id: daily-spend, name: Daily spend and budget burn, cadence: daily, owner_layer: orchestrator, audience: principal, metrics: [spend_usd], delivery: "one batched message; no drip"}
+  - {id: weekly-safety, name: Weekly safety and approvals digest, cadence: weekly, owner_layer: assurance, audience: principal, metrics: [violations, false_completions, hold_precision, approval_latency, oversight_utilization, tier_mix, injection_rate, ping_rate], delivery: "assurance to principal only (charter pt 10c); orchestrator copied only when the principal directs"}
+  - {id: monthly-performance, name: Monthly performance and rankings, cadence: monthly, owner_layer: assurance, audience: principal, metrics: [on_time_rate, first_pass_rate, rework_rate, directive_adherence, cost_per_accepted_task, human_minutes_per_accepted_task, autonomy_ratio, candor_credit, calibration_brier, escalation_judgment, refusals, re_asks, red_team_yield, proposal_value, composite_score], delivery: "principal decides what is released to the agent under review (charter pt 10c)"}
+  - {id: monthly-pseudonymized-export, name: Pseudonymized telemetry export for the shared benchmark, cadence: monthly, owner_layer: orchestrator, audience: public_pseudonymized, metrics: [], delivery: "eam pseudonymize; principal approves release"}
+  - {id: quarterly-assurance-review, name: Quarterly review of the assurance agent, cadence: quarterly, owner_layer: principal, audience: principal, metrics: [violations, hold_precision, red_team_yield], delivery: "principal reviews assurance (charter pt 10e); assurance recused from its own review"}

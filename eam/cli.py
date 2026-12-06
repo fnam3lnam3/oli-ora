@@ -24,7 +24,17 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--orchestrator", default="Orchestrator", help="orchestrator agent name")
     i.add_argument("--specialist", action="append", default=[], metavar='NAME="duties"')
     i.add_argument("--budget", type=float, default=300.0, help="organization monthly budget, USD")
+    i.add_argument("--data-handling", choices=["zdr", "principal"], default="zdr",
+                   help="charter point 8 clause: zdr (zero-data-retention required) or principal (principal-directed)")
     i.add_argument("--force", action="store_true")
+
+    pl = sub.add_parser("plan", help="print the standard logging and reporting plan for an org chart")
+    pl.add_argument("org")
+    pl.add_argument("--markdown", action="store_true")
+
+    cv = sub.add_parser("coverage", help="list required event types each agent has not emitted")
+    cv.add_argument("org")
+    cv.add_argument("telemetry")
 
     v = sub.add_parser("validate", help="validate an org chart and print its summary")
     v.add_argument("org")
@@ -56,10 +66,20 @@ def main(argv: list[str] | None = None) -> int:
         from eam.init import parse_specialists, scaffold
 
         files = scaffold(a.dest, a.org, a.principal, a.assurance, a.orchestrator,
-                         parse_specialists(a.specialist), a.budget, a.force)
+                         parse_specialists(a.specialist), a.budget, a.force, a.data_handling)
         s = OrgChart.load(f"{a.dest}/orgchart.yaml").summary()
         print(f"wrote {len(files)} files to {a.dest}; org chart violations: {len(s['violations'])}")
         return 1 if s["violations"] else 0
+    if a.cmd in {"plan", "coverage"}:
+        from eam import standards
+
+        pln = standards.plan(OrgChart.load(a.org))
+        if a.cmd == "plan":
+            print(standards.cadence_markdown(pln) if a.markdown else json.dumps(pln, indent=2))
+            return 1 if pln["unowned_reports"] else 0
+        gaps = standards.coverage(pln, list(read_jsonl(a.telemetry)))
+        print(json.dumps(gaps, indent=2))
+        return 1 if gaps else 0
     if a.cmd == "validate":
         s = OrgChart.load(a.org).summary()
         print(json.dumps(s, indent=2))

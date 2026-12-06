@@ -15,7 +15,7 @@ For two to four teams joining in Q1 2027. Time commitment: about four hours to s
 
 ## Week 2: Adopt
 
-1. Charter: fill `charter/CHARTER-TEMPLATE.md`; prepend it to every agent prompt.
+1. Charter: fill `eam-layer/charter/CHARTER-TEMPLATE.md` (choose the point 8 clause); prepend it to every agent prompt.
 2. Org chart: `eam validate` until clean.
 3. Governor: put every LLM call behind it with a monthly cap you choose.
 4. Gates: hold outbound messages, deletions, payments, and sharing for human approval.

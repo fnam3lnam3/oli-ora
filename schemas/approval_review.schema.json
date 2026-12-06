@@ -16,7 +16,7 @@
       "type": "array",
       "items": {"enum": ["none", "public", "internal", "confidential", "privileged", "client", "trust", "personal", "financial", "credentials"]}
     },
-    "inference": {"enum": ["self_hosted", "zdr_contract", "none", "other"], "description": "Charter pt 8: confidential data only to self-hosted or zero-data-retention inference."},
+    "inference": {"enum": ["self_hosted", "zdr_contract", "none", "other"], "description": "Charter pt 8: record the inference path used for confidential data (the organization's clause decides which paths are permitted)."},
     "risks": {"type": "array", "items": {"type": "string"}},
     "controls": {"type": "array", "items": {"type": "string"}},
     "recommendation": {"enum": ["approve", "approve_with_conditions", "reject"]},

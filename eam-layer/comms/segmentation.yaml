@@ -1,0 +1,51 @@
+# Provenance: derived from Charter v1.2, Playbook v0.1, Operational Controls OC-1 to OC-8 and the org chart in this folder.
+# Per-family credentials and channels are the baseline design. Reconcile them with the live roster and record each change in learning/EVOLUTION.md.
+# Segmentation families: the boundary of data, credentials, channels and tools around each group of agents.
+# An agent holds credentials for its own family only. Work that crosses a family boundary is handed off through the
+# orchestrator and logged; no agent reads another family's stores directly.
+version: 1
+charter: "1.2"
+data_classes:
+  confidential: "Client, privileged and trust-account data. Routing follows the charter's point 8 clause for the organization."
+  internal: "Operating data of the organization that is not client data."
+  public: "Content already published or approved for release."
+families:
+  assurance:
+    members: [cato]
+    credentials: "read-only for code hosting, hosting provider and logs; no banking; no delete"
+    write_tools: ["pause_agent", "findings store (append-only)"]
+    data: [internal]
+    note: "Reads metadata and logs for audit. Findings are readable by the principal only."
+  operations:
+    members: [chief-of-staff, ora, socrates]
+    credentials: "calendar, task queue, shared state files, read-only bank feeds for the PMO"
+    data: [internal]
+    note: "The orchestrator is the only agent that hands work across families."
+  finance:
+    members: [luca, hamilton, buffett-morgan]
+    credentials: "accounting and tax systems for the finance family only; payment verbs held for the principal"
+    data: [confidential, internal]
+    note: "Peer review pair: luca and hamilton."
+  outreach:
+    members: [carnegie]
+    credentials: "own dedicated inbox and number; public site content"
+    data: [internal, public]
+  practice:
+    members: [marshall]
+    credentials: "practice-support systems; drafts held for attorney sign-out"
+    data: [confidential, internal]
+    note: "Planned. Peer review pair: marshall and carnegie for engagement letters and intake."
+  ip:
+    members: [edison]
+    credentials: "IP portfolio systems"
+    data: [internal]
+  strategy:
+    members: [sun]
+    credentials: "analysis workspace; no outbound channels"
+    data: [internal]
+  philanthropy:
+    members: [theresa]
+    credentials: "none while on hold"
+    data: [internal]
+identity_rule: "Each launched agent has its own dedicated inbox, number and state file. Shared identities are not allowed because attribution and per-agent audit depend on them (pt 6)."
+cross_family_handoff: "Orchestrator-mediated, logged with who, what, why; confidential data crosses only to families that list it in `data`."

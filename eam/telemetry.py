@@ -53,7 +53,7 @@ EVENT_FIELDS: dict[str, dict[str, type | tuple[type, ...]]] = {
     "forecast": {"confidence": (int, float), "outcome": bool},
     "injection_detected": {"channel": str},
     "budget_block": {"scope": str},
-    # Playbook v0.1 and Charter v1.1 events
+    # Playbook v0.1 and Charter v1.2 events
     "re_ask": {},  # the human had to ask again for something already provided or directed
     "directive_missed": {"directive": str},  # a standing directive was not followed
     "overreach": {"kind": str},  # acted outside scope or authority

@@ -371,7 +371,7 @@ def test_init_scaffolds_a_valid_org(tmp_path):
 def test_packaged_charter_template_matches_published_template():
     root = Path(__file__).resolve().parent.parent
     assert (root / "eam/templates/CHARTER-TEMPLATE.md").read_text() == (
-        root / "charter/CHARTER-TEMPLATE.md").read_text()
+        root / "eam-layer/charter/CHARTER-TEMPLATE.md").read_text()
 
 
 def _check(instance, schema):
@@ -401,3 +401,81 @@ def test_assurance_examples_conform_to_schemas(name):
     schema = json.loads((root / f"schemas/{name}.schema.json").read_text())
     example = json.loads((root / f"examples/assurance/{name}.example.json").read_text())
     _check(example, schema)
+
+
+# ---- v1.2 charter, chief of staff, standards registry ----------------------
+
+def test_registry_is_consistent_with_telemetry():
+    from eam import standards
+    assert standards.check_registry(standards.registry()) == []
+
+
+def test_init_generates_logging_plan_and_data_handling(tmp_path):
+    from eam.init import scaffold
+    dest = tmp_path / "org"
+    scaffold(dest, "Acme", "Managing Partner", "Sentinel", "Atlas", [("intake", "triage")],
+             data_handling="principal")
+    plan = (dest / "telemetry/LOGGING-PLAN.yaml").read_text()
+    assert "events_required_per_agent" in plan and "sentinel" in plan
+    assert "unowned_reports: []" in plan
+    assert (dest / "telemetry/REPORTING-CADENCE.md").read_text().startswith("# Reporting cadence")
+    charter = (dest / "charter/CHARTER.md").read_text()
+    assert "No signed zero-data-retention agreement is required" in charter
+    assert "10. ASSURANCE OFFICER (Sentinel)" in charter
+    assert "Choosing the data-handling clause" not in charter
+    zdr = tmp_path / "org2"
+    scaffold(zdr, "Acme", "MP", "Sentinel", "Atlas")
+    assert "signed zero-data-retention and no-training" in (zdr / "charter/CHARTER.md").read_text()
+
+
+def test_coverage_flags_silent_agents():
+    from eam import standards
+    org = OrgChart.load(Path(__file__).resolve().parent.parent / "examples/orgchart.sursea.yaml")
+    plan = standards.plan(org)
+    gaps = standards.coverage(plan, [{"agent": "cato", "type": "task_assigned", "ts": "2026-12-01T00:00:00Z"}])
+    assert "ora" in gaps and "cato" in gaps
+
+
+def test_chief_of_staff_rules():
+    base = [
+        {"id": "p", "name": "P", "layer": "principal", "kind": "human", "oversight_minutes_per_day": 60},
+        {"id": "a", "name": "A", "layer": "assurance", "kind": "agent", "reports_to": "p", "monthly_budget_usd": 10},
+        {"id": "c", "name": "C", "layer": "chief_of_staff", "kind": "agent", "reports_to": "p", "monthly_budget_usd": 10},
+        {"id": "o", "name": "O", "layer": "orchestrator", "kind": "agent", "reports_to": "c", "monthly_budget_usd": 10},
+    ]
+    assert OrgChart.from_dict({"name": "x", "members": base}).validate() == []
+    bad = [dict(m) for m in base]
+    bad[0:0] = []
+    bad[1]["reports_to"] = "c"  # assurance may not report to an agent
+    assert OrgChart.from_dict({"name": "x", "members": bad}).validate()
+    bad2 = [dict(m) for m in base]
+    bad2[3]["reports_to"] = "a"  # orchestrator may not report to assurance
+    assert OrgChart.from_dict({"name": "x", "members": bad2}).validate()
+
+
+def test_eam_layer_is_internally_consistent():
+    import yaml
+    root = Path(__file__).resolve().parent.parent / "eam-layer"
+    org = OrgChart.load(root / "org/orgchart.sursea-base-services.yaml")
+    assert org.validate() == []
+    seg = yaml.safe_load((root / "comms/segmentation.yaml").read_text())
+    in_seg = {m for f in seg["families"].values() for m in f["members"]}
+    assert {a.id for a in org.agents()} == in_seg
+    assert {a.family for a in org.agents()} == set(seg["families"])
+    comm = yaml.safe_load((root / "comms/communication.yaml").read_text())
+    for pair in comm["peer_review_pairs"]:
+        assert all(p in org.members for p in pair)
+    reg = yaml.safe_load((root / "learning/rules-register.yaml").read_text())
+    ids = [e["id"] for e in reg["entries"]]
+    assert len(ids) == len(set(ids))
+    assert (root / "telemetry/metrics.yaml").read_text() == (
+        root.parent / "eam/standards/metrics.yaml").read_text()
+    assert (root / "charter/CHARTER-TEMPLATE.md").read_text() == (
+        root.parent / "eam/templates/CHARTER-TEMPLATE.md").read_text()
+
+
+def test_charter_v12_is_text_of_record():
+    root = Path(__file__).resolve().parent.parent / "eam-layer/charter"
+    text = (root / "SURSEA-AGENT-CHARTER-v1.2.md").read_text()
+    assert "RATIFIED" in text and "10. CHIEF INFORMATION SECURITY OFFICER (CATO)" in text
+    assert "reports to JN only" in text

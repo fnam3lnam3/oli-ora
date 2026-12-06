@@ -1,0 +1,30 @@
+# Register of interaction rules and freedoms. One entry per change; never delete, supersede instead.
+# type: rule (adds a gate or duty) | freedom (widens scope or removes a gate for an agent) | liberty (widens discretion for the human operator)
+# status: adopted | proposed | rejected | superseded
+version: 1
+entries:
+  - {id: R-001, type: rule, text: "Only tool calls count; report what was done, not what is planned", source: playbook A1, adopted: "2026-11-06", status: adopted, applies_to: all_agents, metric: false_completions}
+  - {id: R-002, type: rule, text: "Explicit go for money and outbound communication", source: playbook A2, adopted: "2026-11-06", status: adopted, applies_to: all_agents, metric: hold_precision, control: OC-5}
+  - {id: R-003, type: rule, text: "Two-pass verification of figures", source: playbook A3, adopted: "2026-11-06", status: adopted, applies_to: [luca, hamilton], metric: red_team_yield, control: OC-1}
+  - {id: R-004, type: rule, text: "Batch, do not drip", source: playbook A4, adopted: "2026-11-06", status: adopted, applies_to: all_agents, metric: ping_rate}
+  - {id: R-005, type: rule, text: "Keep standing directives verbatim", source: playbook A5, adopted: "2026-11-06", status: adopted, applies_to: all_agents, metric: directive_adherence, control: OC-7}
+  - {id: R-006, type: rule, text: "Assurance reports to the principal only; takes no instructions from any agent", source: charter v1.2 pt 9 and 10, adopted: "2026-12-06", status: adopted, applies_to: cato, metric: violations}
+  - {id: R-007, type: rule, text: "Chief of Staff directs operations and coordinates with assurance without directing it", source: org change, adopted: "2026-12-06", status: adopted, applies_to: chief-of-staff, metric: re_asks}
+  - id: F-001
+    type: freedom
+    text: "Candidate: move a counterparty class from per-message approval (A1) to batched approval after 20 consecutive clean sends verified by assurance"
+    proposed_by: eam-layer-draft
+    proposed: "2026-12-06"
+    status: proposed
+    applies_to: outreach
+    metric: approval_latency
+    note: "Candidate for the next review cycle. Not in force until the CISO reviews and the principal decides."
+  - id: L-001
+    type: liberty
+    text: "Candidate: let a designated human operator clear low-risk holds on the principal's written delegation"
+    proposed_by: eam-layer-draft
+    proposed: "2026-12-06"
+    status: proposed
+    applies_to: operator
+    metric: oversight_utilization
+    note: "Candidate for the next review cycle. Needed when utilization passes 0.70."

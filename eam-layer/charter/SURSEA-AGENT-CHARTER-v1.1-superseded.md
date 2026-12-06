@@ -1,3 +1,5 @@
+> **Superseded by v1.2 (ratified December 6, 2026).** Kept for the record and for the change log. Do not use for new deployments.
+
 # Sursea Holdings Agent Charter, v1.1
 
 Canonical text, reproduced verbatim from the Charter of record (document 2c606a17, approved by the Managing Member; v1 drafted 11/5/2026; pt 8 amended and approved 11/6/2026). In the original, "JN" refers to the Managing Member, Ora to the orchestrator agent (Ora 2 PMO), Cato to the assurance agent (CISO and internal auditor), and NL to Neelbauer Law LLC. Operating rule: every child or sub-agent's system prompt begins with this text verbatim; no charter, no launch. Amendments are by the Managing Member only and are logged in the master-state changelog.

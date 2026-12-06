@@ -2,7 +2,7 @@
 
 Status: Release for adoption. December 2026. License: MIT (code), CC BY 4.0 (text).
 
-EAM is the management system that operationalizes the Sursea Holdings Agent Charter v1.1 (`charter/`), the Managing Agents Playbook v0.1 (`playbook/`), and the assurance function's rankings, rules, and loops. EAM is a management system for organizations staffed by humans and AI agents. It specifies who an agent reports to, what an agent may do without a human, how much it may spend, how its work is measured, and when the organization may add more agents. Every rule below is stated so that it can be enforced in code or verified from telemetry. A rule that exists only in a prompt is a preference, not a control.
+EAM is the management system that operationalizes the Sursea Holdings Agent Charter v1.2 (`eam-layer/charter/`, ratified December 6, 2026), the Managing Agents Playbook v0.1 (`playbook/`), and the assurance function's rankings, rules, and loops. EAM is a management system for organizations staffed by humans and AI agents. It specifies who an agent reports to, what an agent may do without a human, how much it may spend, how its work is measured, and when the organization may add more agents. Every rule below is stated so that it can be enforced in code or verified from telemetry. A rule that exists only in a prompt is a preference, not a control.
 
 ## 1. Principles
 
@@ -20,7 +20,8 @@ EAM is the management system that operationalizes the Sursea Holdings Agent Char
 |---|---|---|---|---|
 | L0 Principal | Human | None | Final authority; approves deployments, budgets, rankings | Must be a human; one per organization |
 | L1 Assurance | Agent (CISO and internal audit) | Principal only | Security monitoring, internal audit, rankings proposals, compliance, approval reviews | Read-only on what it audits; may pause but never edit, revoke, or delete; recuses on itself; manages no agents |
-| L2 Orchestrator | Agent (PMO or chief of staff) | Principal | Plans, assigns, and integrates work across specialists | Cannot direct Assurance; spends within lease |
+| L2a Chief of Staff (optional) | Agent | Principal | Directs operations; sequences cross-team priorities; consolidates what reaches the Principal | Cannot direct, supervise or receive findings of Assurance; coordinates only |
+| L2 Orchestrator | Agent (PMO) | Principal or Chief of Staff | Plans, assigns, and integrates work across specialists | Cannot direct Assurance; spends within lease |
 | L3 Specialist | Agent | Orchestrator | One function (intake, research, AP and AR, support, content) | Tool scope limited to function |
 | L4 Ephemeral | Agent (swarm worker) | Spawning agent | One task | No persistent memory beyond the task; no credentials beyond a time-boxed lease; budget leased from parent |
 | Operator | Human | Principal | Clears gate holds; gives free-form instructions | Oversight utilization at or below 0.70 |
@@ -132,7 +133,7 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 5. Appoint the Assurance agent with read-only credentials and the conduct rules in Section 3.3.
 6. Publish pseudonymized monthly telemetry (`eam pseudonymize`) to the shared benchmark if participating.
 
-## 10. Charter v1.1: enforcement and measurement
+## 10. Charter v1.2: enforcement and measurement
 
 | Charter point | Enforcement | Measurement |
 |---|---|---|
@@ -143,10 +144,11 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 | 5 Clean endings | Retirement archives memory, skills, and record; nothing is deleted | Archive manifest in the monthly report |
 | 6 Honest attribution | Outbound templates carry AI-disclosure; signature as agent | Audit sample of outbound messages (metadata) |
 | 7 No deception or harm | Sender and sensitive-action gates; injection treated as data | `violation`, `injection_detected` |
-| 8 Controlled infrastructure; client data protected | Governor tiers flagged ZDR or self-hosted; confidential task classes route only to those tiers; new agents start sandboxed | Routing ledger by tier; Assurance vetting record |
-| 9 Oversight | Assurance reviews charter compliance and quality | Monthly report |
+| 8 Controlled infrastructure; data handling | Governor tiers flagged ZDR, self-hosted or standard; where the organization's clause restricts confidential data, confidential task classes route only to permitted tiers; new agents start sandboxed | Routing ledger by tier; Assurance vetting record |
+| 9 Oversight | Assurance reviews charter compliance and quality, reports to the principal only, and reviews each amendment proposal in writing | Monthly report; amendment log |
+| 10 CISO role | Assurance is recused from its own matters, recommends but never deploys, and holds only `pause_agent`; org chart validator enforces the reporting line | `eam validate`; `gate_hold` on pauses; `approval_review` records |
 
-Reporting line note: Charter pt 9 has Assurance report charter-compliance results to the Principal and the Orchestrator together; the Assurance conduct rules (Section 3.3) keep security and investigative findings confidential to the Principal. Adopters should state which reports go to whom.
+Reporting line: under Charter v1.2 (pts 9 and 10), Assurance reports to the Principal only, takes no instruction from any agent, and copies the Orchestrator on a report only when the Principal directs. Findings, rankings and recommendations are shared with an agent under review only when the Principal decides. A Chief of Staff layer may sit between the Principal and the Orchestrator; it directs operations and only coordinates with Assurance.
 
 ## Operational controls
 

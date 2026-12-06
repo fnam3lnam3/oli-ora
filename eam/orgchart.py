@@ -1,11 +1,13 @@
 """EAM org chart: roles, reporting lines, separation of duties, staffing math.
 
 An EAM org chart is a directed reporting graph of human and agent members.
-Five layers are recognized:
+Six layers are recognized:
 
-    L0  principal      Accountable human. Licensed where the work requires it.
-    L1  assurance      Independent audit/CISO agent. Reports only to L0.
-    L2  orchestrator   Operational chief of staff / PMO agent.
+    L0  principal        Accountable human. Licensed where the work requires it.
+    L1  assurance        Independent audit/CISO agent. Reports only to L0.
+    L2a chief_of_staff   Optional. Sits between the principal and the orchestrator.
+                         Directs operations; never directs or supervises assurance.
+    L2  orchestrator     PMO agent.
     L3  specialist     Persistent functional agents.
     L4  ephemeral      Task-scoped swarm workers under a budget lease.
 
@@ -19,8 +21,8 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 
-LAYERS = ("principal", "assurance", "orchestrator", "specialist", "ephemeral", "operator")
-AGENT_LAYERS = {"assurance", "orchestrator", "specialist", "ephemeral"}
+LAYERS = ("principal", "assurance", "chief_of_staff", "orchestrator", "specialist", "ephemeral", "operator")
+AGENT_LAYERS = {"assurance", "chief_of_staff", "orchestrator", "specialist", "ephemeral"}
 HUMAN_LAYERS = {"principal", "operator"}
 
 # Build-up stages. Each stage lists the structural minimum to operate at it.
@@ -50,6 +52,13 @@ class Member:
     # Human oversight minutes available per day (humans only).
     oversight_minutes_per_day: float = 0.0
     duties: list[str] = field(default_factory=list)
+    # Role title (portable) versus name (the team's own choice of first name).
+    role: str | None = None
+    namesake: str | None = None
+    # Segmentation family: the data, channel and credential boundary this member lives in.
+    family: str | None = None
+    # live | launched | planned | on_hold
+    status: str | None = None
 
 
 @dataclass
@@ -132,6 +141,12 @@ class OrgChart:
                 boss = self.members[m.reports_to]
                 if boss.layer != "principal":
                     errors.append(f"{m.id}: assurance must report directly to the principal")
+            if m.layer == "chief_of_staff":
+                if m.reports_to is not None and self.members[m.reports_to].layer != "principal":
+                    errors.append(f"{m.id}: chief_of_staff must report directly to the principal")
+            if m.layer == "orchestrator" and m.reports_to is not None:
+                if self.members[m.reports_to].layer not in {"principal", "chief_of_staff"}:
+                    errors.append(f"{m.id}: orchestrator must report to the principal or the chief_of_staff")
             # No agent may supervise its auditor.
             if m.layer == "assurance":
                 for other in self.members.values():
@@ -141,6 +156,8 @@ class OrgChart:
                         )
             if m.kind == "agent" and m.layer != "ephemeral" and m.monthly_budget_usd is None:
                 errors.append(f"{m.id}: persistent agents need monthly_budget_usd")
+        if len(self.by_layer("chief_of_staff")) > 1:
+            errors.append("at most one chief_of_staff is allowed")
         if not errors:
             for m in self.members.values():
                 try:

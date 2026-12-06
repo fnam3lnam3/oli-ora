@@ -52,6 +52,8 @@ def orgchart() -> dict:
             "held_actions_per_day": num, "review_minutes_per_hold": num,
             "oversight_minutes_per_day": num,
             "duties": {"type": "array", "items": {"type": "string"}},
+            "role": {"type": ["string", "null"]}, "namesake": {"type": ["string", "null"]},
+            "family": {"type": ["string", "null"]}, "status": {"type": ["string", "null"]},
         },
     }
     return {

@@ -2,7 +2,7 @@
 
 An open management system for organizations staffed by humans and AI agents: an actionable org chart, a staged build-up model, deterministic controls, a budget governor for persistent (24/7) agents, a performance and character scorecard, and a shared, privacy-preserving performance dataset. It works with any harness and contains no licensed code.
 
-**Status:** v1.1, December 2026. Code MIT; text CC BY 4.0. Reference deployment: Sursea Holdings (orchestrator Ora, assurance agent Cato), Stage 2.
+**Status:** v1.2, December 2026. Code MIT; text CC BY 4.0. Reference deployment: Sursea Holdings (orchestrator Ora, assurance agent Cato), Stage 2.
 
 ## What's here
 
@@ -12,7 +12,7 @@ An open management system for organizations staffed by humans and AI agents: an 
 | `eam/templates/` | Charter template and role templates for Assurance, Orchestrator, and Specialist agents |
 | `protocols/OPERATIONAL-CONTROLS.md` | OC-1 to OC-8: two-pass verification, complete-ledger rule, recipient allowlists, audit-based incident reports, per-message approval, movement windows, verbatim standing rules, post-execution confirmation |
 | `protocols/EAM-PROTOCOL.md` | The protocol: principles, org chart, controls, metrics, budget governance, build-up stages, cadence, compliance mapping, Charter enforcement |
-| `charter/` | Sursea Holdings Agent Charter v1.1 (verbatim) and an adopter template |
+| `eam-layer/` | Harness-agnostic folder to copy or share: Charter v1.2 (ratified), org chart with Chief of Staff, communication, approvals and segmentation, security controls, learning log, standard metric registry |
 | `playbook/MANAGING-AGENTS.md` | Human-to-agent and agent-to-agent operating rules, with telemetry mapping |
 | `eam/` | Reference implementation (Python 3.10+, stdlib plus PyYAML) |
 | `schemas/` | JSON Schemas: org chart and telemetry (generated from code); assurance finding and approval review |

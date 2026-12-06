@@ -1,0 +1,7 @@
+name: eam-layer
+version: 1.2.0
+charter: {text_of_record: "charter/SURSEA-AGENT-CHARTER-v1.2.md", version: "1.2", ratified: "2026-12-06", ratified_by: "JN", supersedes: "1.1"}
+metric_registry: {path: "telemetry/metrics.yaml", version: 1}
+org_chart: org/orgchart.sursea-base-services.yaml
+license_boundary: "No code or data from the Orin Labs licensed harness. Metadata-only telemetry crosses the boundary."
+harness_dependency: none

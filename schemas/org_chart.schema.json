@@ -32,6 +32,7 @@
             "enum": [
               "principal",
               "assurance",
+              "chief_of_staff",
               "orchestrator",
               "specialist",
               "ephemeral",
@@ -82,6 +83,30 @@
             "items": {
               "type": "string"
             }
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "namesake": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "family": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

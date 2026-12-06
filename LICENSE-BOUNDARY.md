@@ -5,7 +5,7 @@ This repository is the public, duplicable layer of Ethical Agent Management (EAM
 ## What is here (public, MIT for code, CC BY 4.0 for text)
 
 - `eam/`: original, clean-room Python (stdlib plus PyYAML). Org-chart validation, staffing math, scorecard, budget governor, OpenAI-compatible proxy, telemetry allowlist, pseudonymization, reporting.
-- `protocols/`, `charter/`, `playbook/`, `paper/`, `blog/`: governance text.
+- `protocols/`, `eam-layer/`, `playbook/`, `paper/`, `blog/`: governance text.
 - `eam/templates/`: charter and agent role templates (Assurance, Orchestrator, Specialist), written by Sursea Holdings as generalizations of its own agents' roles. They contain no runtime code, no production configuration, and no operational records.
 - `schemas/`: JSON Schemas for telemetry and org charts (generated from the code) and for assurance findings and approval reviews.
 - `integrations/`: wiring guides for public harnesses (Headlong).

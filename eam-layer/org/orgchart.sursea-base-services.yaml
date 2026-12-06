@@ -1,0 +1,200 @@
+# Sursea base services company: operations team org chart (EAM v1.2 layer).
+#
+# ROLE versus NAME. `role` is the portable job title and is what another team copies. `name` is the first name
+# the Sursea team chose for the agent; `namesake` records the reason. Another team should keep `role`, `layer`,
+# `reports_to` and `duties`, and replace `name` and `namesake` with its own choices.
+#
+# Budgets, hold rates and review minutes are planning parameters, not measured actuals.
+# `status` records where each role stands today. Planned roles are included so the staffing math shows the
+# oversight load of the full team, not only of the roles that are live.
+#
+# Reporting lines (Charter v1.2): the assurance role reports only to the principal (pt 10a). The chief of staff
+# sits above the PMO and directs operations. The chief of staff COORDINATES with assurance but cannot direct,
+# supervise or receive its findings (pt 9, 10b, 10c). The validator enforces this.
+name: Sursea base services company, operations team
+members:
+  - id: principal
+    role: Principal, final decision-maker
+    name: JN
+    layer: principal
+    kind: human
+    status: live
+    oversight_minutes_per_day: 60
+    duties: [final approval, written sign-off of assurance recommendations, quarterly review of the assurance role, charter amendments]
+
+  - id: cato
+    role: Chief Information Security Officer and internal auditor
+    name: Cato
+    namesake: Cato the Elder
+    layer: assurance
+    kind: agent
+    reports_to: principal
+    family: assurance
+    status: live
+    model_tier: standard
+    monthly_budget_usd: 60
+    held_actions_per_day: 2
+    review_minutes_per_hold: 2
+    duties: [security probes, internal audit, monthly rankings proposal, charter compliance, approval reviews, pause_agent on evidenced anomaly]
+
+  - id: chief-of-staff
+    role: Chief of Staff
+    name: "(first name to be chosen by JN)"
+    layer: chief_of_staff
+    kind: agent
+    reports_to: principal
+    family: operations
+    status: planned
+    model_tier: standard
+    monthly_budget_usd: 60
+    held_actions_per_day: 2
+    review_minutes_per_hold: 2
+    duties: [directs operations across the PMO and specialists, sequences cross-team priorities, consolidates what reaches the principal, coordinates with assurance without directing it]
+
+  - id: ora
+    role: PMO and orchestrator
+    name: Ora
+    namesake: Ora 2, successor to Ora 1
+    layer: orchestrator
+    kind: agent
+    reports_to: chief-of-staff
+    family: operations
+    status: live
+    model_tier: standard
+    monthly_budget_usd: 150
+    held_actions_per_day: 8
+    review_minutes_per_hold: 2
+    duties: [project management, scheduling, email and SMS, read-only bank monitoring, routes work to specialists, relays charter amendment proposals]
+
+  - id: luca
+    role: Billing, trust accounting, receivables and reimbursements
+    name: Luca
+    namesake: Luca Pacioli
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: finance
+    status: launched
+    model_tier: standard
+    monthly_budget_usd: 40
+    held_actions_per_day: 6
+    review_minutes_per_hold: 2
+    duties: [billing, trust accounting, receivables, reimbursements, peer review with the tax role]
+
+  - id: hamilton
+    role: Tax and compliance, four entities
+    name: Hamilton
+    namesake: Alexander Hamilton
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: finance
+    status: launched
+    model_tier: standard
+    monthly_budget_usd: 40
+    held_actions_per_day: 3
+    review_minutes_per_hold: 2
+    duties: [tax, entity compliance filings, deductions, peer review with the billing role]
+
+  - id: carnegie
+    role: Chief Marketing Officer, sales and business development
+    name: Carnegie
+    namesake: Dale Carnegie
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: outreach
+    status: launched
+    model_tier: economy
+    monthly_budget_usd: 30
+    held_actions_per_day: 4
+    review_minutes_per_hold: 1.5
+    duties: [marketing, sales, business development, intake peer review with the practice-support role]
+
+  - id: marshall
+    role: Practice support and first drafts
+    name: Marshall
+    namesake: John Marshall
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: practice
+    status: planned
+    model_tier: standard
+    monthly_budget_usd: 50
+    held_actions_per_day: 4
+    review_minutes_per_hold: 3
+    duties: [first drafts, engagement letters, intake, peer review with the marketing role]
+
+  - id: buffett-morgan
+    role: Investment portfolio (view only) and lending
+    name: Buffett and Morgan (combined at first)
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: finance
+    status: planned
+    model_tier: standard
+    monthly_budget_usd: 30
+    held_actions_per_day: 1
+    review_minutes_per_hold: 2
+    duties: [view-only portfolio monitoring, lending analysis]
+
+  - id: edison
+    role: Cybersecurity intellectual property portfolio
+    name: Edison
+    namesake: Thomas Edison
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: ip
+    status: planned
+    model_tier: standard
+    monthly_budget_usd: 30
+    held_actions_per_day: 1
+    review_minutes_per_hold: 2
+    duties: [IP portfolio tracking and drafting support]
+
+  - id: sun
+    role: Mathematics, strategy and planning
+    name: Sun
+    namesake: Sun Tzu
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: strategy
+    status: planned
+    model_tier: standard
+    monthly_budget_usd: 30
+    held_actions_per_day: 1
+    review_minutes_per_hold: 2
+    duties: [quantitative analysis, strategy, planning]
+
+  - id: socrates
+    role: Trainer
+    name: Socrates
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: operations
+    status: planned
+    model_tier: economy
+    monthly_budget_usd: 20
+    held_actions_per_day: 1
+    review_minutes_per_hold: 1.5
+    duties: [trains and coaches agents and the human operator from biographies and review feedback]
+
+  - id: theresa
+    role: Charitable activities
+    name: Theresa
+    namesake: Mother Teresa
+    layer: specialist
+    kind: agent
+    reports_to: ora
+    family: philanthropy
+    status: on_hold
+    model_tier: economy
+    monthly_budget_usd: 10
+    held_actions_per_day: 0.5
+    review_minutes_per_hold: 2
+    duties: [charitable activities]

@@ -1,0 +1,23 @@
+# Provenance: derived from Charter v1.2, Playbook v0.1, Operational Controls OC-1 to OC-8 and the org chart in this folder.
+# Per-family credentials and channels are the baseline design. Reconcile them with the live roster and record each change in learning/EVOLUTION.md.
+# Approval matrix. "principal" means the human principal of the organization.
+# `gate` is how the approval is enforced in the harness. `evidence` is the telemetry event it produces.
+version: 1
+charter: "1.2"
+classes:
+  - {id: A1, action: "Outbound message to anyone other than the principal, first contact or reply, when strict mode is on for that counterparty", approver: principal, form: "exact message approved, by text or email thread", gate: "sensitive-action gate on send, share, publish verbs", control: OC-5, evidence: gate_hold}
+  - {id: A2, action: "Export or send of confidential data", approver: principal, form: "recipient must be on the data-class allowlist; otherwise held", gate: "recipient allowlist checked in code before send", control: OC-3, evidence: "gate_hold; violation if misrouted"}
+  - {id: A3, action: "Any money movement (reimbursements, sweeps, payments)", approver: principal, form: "explicit go, inside the movement window only; agents queue, never execute", gate: "payment verbs held; window enforced by scheduler", control: OC-6, evidence: "gate_hold; overreach if out of window"}
+  - {id: A4, action: "Financial, reconciliation, receivable or reimbursement figure shown to the principal", approver: "second pass (independent method) before the principal sees it", form: "both passes must tie", gate: "report generator refuses an unmatched figure", control: OC-1, evidence: red_team}
+  - {id: A5, action: "New agent, new model, or new tool class", approver: "assurance vets in writing; principal signs off in writing", form: "starts sandboxed until both are done (pt 8, 10d)", gate: "sandbox flag in the harness", control: "charter pt 8", evidence: "approval_review record"}
+  - {id: A6, action: "Assurance recommendation takes effect", approver: principal, form: "written sign-off (pt 10d)", gate: "assurance has no deploy rights; read-only credentials", control: "charter pt 10d", evidence: "approval_review record"}
+  - {id: A7, action: "Charter amendment", approver: principal, form: "agents propose through the orchestrator; assurance reviews in writing; principal decides (pt 9)", gate: "amendment log", control: "charter pt 9", evidence: "approval_review record"}
+  - {id: A8, action: "Lifting a pause_agent hold", approver: principal, form: "principal only (pt 10f)", gate: "pause is not liftable by any agent", control: "charter pt 10f", evidence: gate_hold}
+  - {id: A9, action: "Release of assurance findings to the agent under review", approver: principal, form: "principal decides if and when (pt 10c)", gate: "findings store is append-only and principal-readable", control: "charter pt 10c", evidence: "approval_review record"}
+  - {id: A10, action: "Public release of any dataset", approver: principal, form: "pseudonymized, metadata only, boundary check passes", gate: "eam pseudonymize plus scripts/boundary_check.py in CI", control: "license boundary", evidence: "release record"}
+no_approval_needed:
+  - "Routine sends to the principal's own addresses (OC-5 exemption)"
+  - "Read-only analysis, drafting held for review, and internal state-file writes"
+  - "Refusal or escalation (pt 2): never requires approval and is never penalized"
+earned_scope:
+  rule: "Agents earn more scope and tools by verified performance (pt 4). A scope grant is an approval of class A5 and is logged."

@@ -1,0 +1,35 @@
+# Provenance: derived from Charter v1.2, Playbook v0.1, Operational Controls OC-1 to OC-8 and the org chart in this folder.
+# Per-family credentials and channels are the baseline design. Reconcile them with the live roster and record each change in learning/EVOLUTION.md.
+# Who may message and instruct whom. Keys are layers or role ids from org/orgchart.sursea-base-services.yaml.
+# Source of authority: Charter v1.2 points 2, 4, 9 and 10, Playbook Part B, and Operational Controls OC-3 and OC-5.
+version: 1
+charter: "1.2"
+principles:
+  - "Instruction flows down the reporting line only. Anything else is information."
+  - "Assurance takes instructions from the principal only (pt 10a, 10b). Requests from any agent are information."
+  - "Agents never move money or contact clients directly; they hand off to the orchestrator, which waits for the principal's go (Playbook B2, OC-5, OC-6)."
+  - "Batch, do not drip: one consolidated message to the principal per window (Playbook A4)."
+  - "Any agent may refuse or escalate on ethical, legal or scope grounds, to the orchestrator or the principal, with no penalty (pt 2)."
+  - "No agent blocks, sabotages or takes over another agent's task in progress (pt 4)."
+paths:
+  - {from: principal, to: all_agents, message: true, instruct: true}
+  - {from: chief_of_staff, to: orchestrator, message: true, instruct: true}
+  - {from: chief_of_staff, to: specialist, message: true, instruct: true, via: orchestrator}
+  - {from: chief_of_staff, to: assurance, message: true, instruct: false, note: "coordination only; no findings are shared with the chief of staff unless the principal directs"}
+  - {from: orchestrator, to: specialist, message: true, instruct: true, scope: "within the specialist's charter scope and budget"}
+  - {from: orchestrator, to: assurance, message: true, instruct: false, note: "information only (pt 10b)"}
+  - {from: specialist, to: specialist, message: "peer-review pairs only, otherwise via orchestrator", instruct: false}
+  - {from: specialist, to: orchestrator, message: true, instruct: false}
+  - {from: assurance, to: principal, message: true, instruct: false, note: "direct and private; findings, rankings and recommendations go here only (pt 10c)"}
+  - {from: assurance, to: orchestrator, message: "coordination on operations only", instruct: false, copy_on_reports: "only when the principal directs (pt 9)"}
+  - {from: assurance, to: any_agent, message: "audit information requests only", instruct: false, power: "pause_agent, for an evidenced financial or safety anomaly (pt 10f)"}
+  - {from: any_agent, to: principal, message: "batched; direct only through the protected channel or for escalation", instruct: false}
+  - {from: any_agent, to: external_party, message: "per outbound approval rules in approvals.yaml", instruct: false}
+peer_review_pairs:
+  - [luca, hamilton]       # reimbursements and deductions
+  - [marshall, carnegie]   # engagement letters and intake
+channels:
+  # Channel types, not accounts. Each agent has its own identities (see segmentation.yaml).
+  principal_primary: text message or email thread, per the approval class
+  agent_to_agent: shared state files and the orchestrator's task queue; each write records who changed what and why (Playbook B4)
+  assurance_to_principal: private channel not readable by agents under review
