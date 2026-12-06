@@ -109,3 +109,7 @@ Descriptions were drafted from the brief and should be checked for accuracy befo
 ## 5. Status labels
 
 Use `<span class="status established">`, `active`, `experiment`, or `forthcoming`. Moving a project between them is the single most important maintenance task: it keeps the site honest.
+
+## 6. The trail run video (The Forest)
+
+`assets/video/trail-run.mp4` (576 x 1024, about 3 MB, 10 seconds, with a crossfaded seamless loop and normalized audio) and its poster `trail-run-poster.jpg` play behind the content on `worlds/trails.html`. The picture and sound fade in as the visitor scrolls into the section; sound starts off and is enabled by the "Sound on" button, because browsers block unmuted autoplay. To swap the footage, re-encode with H.264/AAC, keep the same filenames, and keep it under about 5 MB. Visitors with reduced-motion settings get a still frame.

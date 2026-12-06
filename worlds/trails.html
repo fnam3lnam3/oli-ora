@@ -53,6 +53,23 @@ a { color: #9dffb8; }
 .undergrowth { position: absolute; left: 0; right: 0; bottom: 0; height: 12vh; background: radial-gradient(ellipse at 20% 100%, #1d3a24 0 40%, transparent 41%), radial-gradient(ellipse at 60% 100%, #16301c 0 45%, transparent 46%), radial-gradient(ellipse at 90% 100%, #1d3a24 0 38%, transparent 39%); z-index: 5; pointer-events: none; }
 .footnote-trees { position: relative; z-index: 6; font-size: .85rem; font-style: italic; opacity: .75; padding: 1rem clamp(1rem, 4vw, 3rem) 0; max-width: 70ch; }
 
+
+/* the run: footage materializes as you scroll in */
+.run { position: relative; height: 230vh; background: #07110a; }
+.run .stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.run video { position: absolute; display: block; background: #07110a; }
+.run .vbg { inset: -6%; width: 112%; height: 112%; object-fit: cover; filter: blur(28px) brightness(.55) saturate(1.2); }
+.run .vmain { top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 9 / 16; transform: translateX(-50%); object-fit: cover; will-change: opacity, filter, transform; }
+.run .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 40%, #07110acc 100%), linear-gradient(#07110a 0, transparent 22%, transparent 78%, #07110a 100%); pointer-events: none; }
+.run .lines { position: absolute; inset: 0; pointer-events: none; }
+.run .line { position: absolute; max-width: min(340px, 36vw); font-size: clamp(1rem, 1.4vw, 1.25rem); font-style: italic; color: #f4fbf2; text-shadow: 0 2px 16px #000, 0 0 3px #000; opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+.run .line.in { opacity: 1; transform: none; }
+.run .line b { display: block; font-style: normal; font-family: var(--mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: #9dffb8; margin-bottom: .4rem; }
+.run .l1 { left: clamp(1rem, 6vw, 6rem); top: 22%; } .run .l2 { right: clamp(1rem, 6vw, 6rem); top: 48%; text-align: right; } .run .l3 { left: clamp(1rem, 6vw, 6rem); bottom: 14%; }
+.run .sound { position: absolute; z-index: 5; right: clamp(1rem, 3vw, 2rem); bottom: 1.4rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #f4fbf2; background: #07110acc; border: 1px solid #9dffb866; padding: .7rem 1rem; cursor: pointer; opacity: 0; transition: opacity .6s; }
+.run .sound.show { opacity: 1; } .run .sound:hover, .run .sound:focus-visible { background: #9dffb822; }
+@media (max-width: 760px) { .run .vmain { width: 100%; left: 0; transform: none; } .run .line { max-width: 70vw; } .run .l2 { top: 40%; } }
+@media (prefers-reduced-motion: reduce) { .run { height: 100vh; } }
 .after { max-width: 1100px; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
 @media (max-width: 820px) { .after { grid-template-columns: 1fr; } }
 .after h2 { margin-top: 0; }
@@ -84,6 +101,20 @@ a { color: #9dffb8; }
   <div class="grove" id="grove"></div>
   <p class="footnote-trees">The trees are white oak country, mostly. Yet two of these trunks are coast redwood and giant sequoia, which have no business in an Appalachian forest. Neither, some mornings at mile nineteen, do I.</p>
   <div class="undergrowth" aria-hidden="true"></div>
+</section>
+
+<section class="run" id="run" aria-label="Footage of a trail run, from the runner's point of view">
+  <div class="stage">
+    <video class="vbg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="../assets/video/trail-run-poster.jpg"><source src="../assets/video/trail-run.mp4" type="video/mp4"></video>
+    <video class="vmain" id="vmain" loop playsinline preload="auto" poster="../assets/video/trail-run-poster.jpg" aria-label="A runner's-eye view of a narrow dirt trail winding over a leaf-covered hillside"><source src="../assets/video/trail-run.mp4" type="video/mp4"></video>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="lines" aria-hidden="true">
+      <p class="line l1"><b>Mile one</b>The trail does not care about your calendar.</p>
+      <p class="line l2"><b>Mile four</b>Every switchback is a small argument you lose to the hill.</p>
+      <p class="line l3"><b>Mile nine</b>Somewhere past the third ridge, the cities fall away and only the line remains.</p>
+    </div>
+    <button class="sound" id="sound" type="button" aria-pressed="false">Sound on</button>
+  </div>
 </section>
 
 <section class="after">
@@ -176,6 +207,35 @@ a { color: #9dffb8; }
     tree.querySelector(".trunk").appendChild(btn);
     grove.appendChild(tree);
   });
+})();
+
+(function () {
+  var run = document.getElementById("run"), v = document.getElementById("vmain"), bg = run.querySelector(".vbg"), btn = document.getElementById("sound"), lines = run.querySelectorAll(".line");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false, wantSound = false;
+  function setSound(on) { wantSound = on; v.muted = !on; btn.setAttribute("aria-pressed", on); btn.textContent = on ? "Sound off" : "Sound on"; if (on && visible) v.play().catch(function () { wantSound = false; v.muted = true; btn.textContent = "Sound on"; btn.setAttribute("aria-pressed", "false"); }); }
+  v.muted = true;
+  btn.addEventListener("click", function () { setSound(!wantSound); });
+  function play() { v.play().catch(function () {}); bg.play().catch(function () {}); }
+  function pause() { v.pause(); bg.pause(); }
+  new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting;
+    if (visible && !reduce) play(); else pause();
+    btn.classList.toggle("show", visible);
+    if (!visible) v.volume = 0;
+  }, { threshold: 0.05 }).observe(run);
+  function frame() {
+    var r = run.getBoundingClientRect(), total = r.height - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
+    var enter = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.9)));   /* 0 as it peeks in, 1 once it fills the screen */
+    var leave = Math.min(1, Math.max(0, (p - 0.85) / 0.15));
+    var a = Math.min(enter, 1 - leave);
+    v.style.opacity = a; bg.style.opacity = Math.min(1, a * 1.2);
+    v.style.filter = "blur(" + ((1 - Math.min(1, enter * 1.4)) * 24).toFixed(1) + "px) saturate(" + (0.6 + 0.4 * Math.min(1, enter)).toFixed(2) + ")";
+    v.style.transform = (matchMedia("(max-width: 760px)").matches ? "" : "translateX(-50%) ") + "scale(" + (1.12 - 0.12 * Math.min(1, enter)).toFixed(3) + ")";
+    v.volume = Math.max(0, Math.min(1, a * a));        /* sound fades in with the picture, and out as you leave */
+    lines.forEach(function (el, i) { el.classList.toggle("in", p > 0.12 + i * 0.26 && p < 0.9); });
+    requestAnimationFrame(frame);
+  }
+  frame();
 })();
 </script>
 </body>
