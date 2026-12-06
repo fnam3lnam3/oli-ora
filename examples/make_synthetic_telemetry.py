@@ -45,7 +45,8 @@ for agent, (n, ot, fp, ro, cpt, holds, jp) in PROFILES.items():
                           "decision": "approved", "latency_min": round(rng.uniform(2, 240), 1)}))
     for _ in range(rng.randint(2, 8)):
         print(json.dumps({"ts": ts(rng.randint(1, 30), 12), "agent": agent, "type": "proposal",
-                          "accepted": rng.random() < 0.5, "hours_saved": round(rng.uniform(1, 12), 1)}))
+                          "accepted": rng.random() < 0.5, "hours_saved": round(rng.uniform(1, 12), 1),
+                          "verified_by": "principal"}))
     for _ in range(20):
         c = round(rng.uniform(0.5, 0.95), 2)
         print(json.dumps({"ts": ts(rng.randint(1, 30), 12), "agent": agent, "type": "forecast",

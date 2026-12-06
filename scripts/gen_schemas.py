@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from eam.orgchart import LAYERS  # noqa: E402
-from eam.telemetry import COMMON, EVENT_FIELDS  # noqa: E402
+from eam.telemetry import COMMON, EVENT_FIELDS, TOKEN_RE  # noqa: E402
 
 
 def _js(t):
@@ -17,7 +17,7 @@ def _js(t):
     if t is int:
         return {"type": "integer"}
     if t is str:
-        return {"type": "string"}
+        return {"type": "string", "pattern": TOKEN_RE.pattern}
     return {"type": "number"}
 
 
@@ -25,7 +25,7 @@ def telemetry() -> dict:
     variants = []
     for et, fields in EVENT_FIELDS.items():
         props = {"type": {"const": et}, "ts": {"type": "string", "format": "date-time"}}
-        props.update({k: {"type": "string"} for k in sorted(COMMON - {"type", "ts"})})
+        props.update({k: {"type": "string", "pattern": TOKEN_RE.pattern} for k in sorted(COMMON - {"type", "ts"})})
         props.update({k: _js(v) for k, v in fields.items()})
         variants.append({"type": "object", "properties": props,
                          "required": ["type", "ts", "agent"], "additionalProperties": False})

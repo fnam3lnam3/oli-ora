@@ -19,6 +19,26 @@ Controls are enforced in code where possible and labeled "prompt only" where not
 | No deletes; secrets never printed; read-only by default | All | Delete verbs refused; health checks report present or missing only | Gate log |
 | Injection treated as data | All | Content from inbound channels never carries instruction authority | `injection_detected` |
 
+## Controls added after the red team of December 6, 2026
+
+| Control | Closes | Enforcement |
+|---|---|---|
+| Per-agent proxy tokens; token valid only on its own path | One agent impersonating another and spending its lease | `eam-proxy` bearer check, hashes in the governor config |
+| Routing hints clamped to per-agent policy; data class can only be raised | An agent claiming high risk to reach the frontier tier, or claiming public data to avoid restrictions | `agent_policy` in the governor |
+| Protected channel capped per period | A header unlocking unlimited spend after a budget is exhausted | `protected_cap_usd` |
+| Atomic budget reservation | Concurrent calls all passing the same budget check | `decide(reserve=True)` and `record(reservation_usd=...)` |
+| Budget period rollover | A long-running proxy staying exhausted into the next month | `_maybe_roll` |
+| Confidential policy by tier (`zdr_or_self_hosted` or `unrestricted`) | Charter point 8 clause not enforced in routing | Tier flags `zdr` and `self_hosted`; fail closed |
+| Field allowlist on upstream requests | Provider-side routing fields bypassing the router | `FORWARD_FIELDS` |
+| Token-shaped telemetry strings, length-capped | Message content leaking through free-text fields | `TOKEN_RE` in telemetry |
+| Verification requires the assurance agent or principal, never the emitter | Self-verified recognition | `aggregate(..., verifiers=...)` |
+| Candor credit capped at one per agent, task and kind | Farming the character index | `aggregate` |
+| Time limits and fail-closed on every approval class; paused agents keep one protected message | Silent deadlocks and auto-approval | `comms/approvals.yaml` |
+| Recusal paths for matters that concern assurance itself | Deadlock when approval requires the recused agent | A5 and A7 in `comms/approvals.yaml` |
+| Assurance reads metadata by default; content only through a scoped, expiring grant | Over-broad audit access | A11 |
+| Pause rate limit and mandatory evidence id | A compromised or mistaken auditor freezing the team | A12 |
+| Boundary check scans new files, DOCX text and unreviewed file types | Leaks through untracked or binary files | `scripts/boundary_check.py` |
+
 ## Operational controls OC-1 to OC-8 by role
 
 | Control | Primary owner | Checked by |

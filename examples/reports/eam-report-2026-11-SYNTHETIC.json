@@ -211,5 +211,6 @@
     "research": 12.81,
     "intake": 12.5
   },
-  "events": 1946
+  "events": 1946,
+  "invalid_events_skipped": 0
 }

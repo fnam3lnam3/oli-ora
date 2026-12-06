@@ -22,9 +22,11 @@ puts it in front of an OpenAI-compatible endpoint.
 from __future__ import annotations
 
 import json
+import math
+import os
 import threading
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Tiers from most to least capable. Prices are per million tokens (input, output)
@@ -52,6 +54,11 @@ DEFAULT_RULES: list[tuple[str, str, str]] = [
 
 # Pace bands: spend / linear burn line. Each band crossed drops one tier.
 PACE_BANDS = (1.10, 1.30, 1.60)
+# Pace is not judged until this fraction of the period has elapsed, so one early call cannot look 1000x over pace.
+MIN_ELAPSED_FRACTION = 0.02
+DATA_CLASSES = ("public", "internal", "confidential")
+RISKS = ("normal", "high")
+CONFIDENTIAL_POLICIES = ("zdr_or_self_hosted", "unrestricted")
 
 
 @dataclass
@@ -64,16 +71,20 @@ class Decision:
     reason: str
     max_output_tokens: int | None
     min_think_interval_s: int
+    reservation_usd: float = 0.0  # held against the budget until record() or release()
+    protected: bool = False
+    data_class: str = "internal"
 
 
 @dataclass
 class Budget:
     monthly_usd: float
     spent_usd: float = 0.0
+    reserved_usd: float = 0.0
 
     @property
     def remaining(self) -> float:
-        return self.monthly_usd - self.spent_usd
+        return self.monthly_usd - self.spent_usd - self.reserved_usd
 
 
 @dataclass
@@ -90,9 +101,38 @@ class Governor:
     ledger_path: Path | None = None
     # agent -> task class used when a client sends no X-EAM-Task-Class header
     default_task_class: dict[str, str] = field(default_factory=dict)
+    # Spend ceiling per agent per period on the protected channel (messages to the principal or assurance
+    # once a budget is exhausted). Without a cap, a header alone would unlock unlimited spend.
+    protected_cap_usd: float = 5.0
+    # Charter point 8 data-handling clause. "zdr_or_self_hosted": confidential data may only use tiers flagged
+    # zdr or self_hosted (fail closed if none). "unrestricted": the principal-directed clause.
+    confidential_policy: str = "zdr_or_self_hosted"
+    # Per-agent authority over routing hints that a client could otherwise self-assert:
+    #   max_risk: highest risk the agent may claim ("normal" or "high"); data_class: floor for the agent's data;
+    #   task_classes: if set, the only task classes the agent may claim.
+    agent_policy: dict[str, dict] = field(default_factory=dict)
+    # Proxy authentication: {"agent_token_sha256": {agent: hex}, "admin_token_sha256": hex}. Hashes only; raw
+    # tokens are issued once by `eam init` into a file that is never committed.
+    auth: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
+        self.ledger_errors = 0
+        self.protected_spent: dict[str, float] = {}
+        if self.confidential_policy not in CONFIDENTIAL_POLICIES:
+            raise ValueError(f"confidential_policy must be one of {CONFIDENTIAL_POLICIES}")
+        for name, tier in self.tiers.items():
+            for k in ("model", "in", "out"):
+                if k not in tier:
+                    raise ValueError(f"tier {name!r} is missing {k!r}")
+        for c, r, tier in self.rules:
+            if tier not in TIER_ORDER:
+                raise ValueError(f"rule ({c}, {r}) routes to unknown tier {tier!r}")
+        for a, pol in self.agent_policy.items():
+            if a not in self.agent_budgets:
+                raise ValueError(f"agent_policy for unknown agent {a!r}")
+            if pol.get("max_risk", "high") not in RISKS or pol.get("data_class", "public") not in DATA_CLASSES:
+                raise ValueError(f"bad agent_policy for {a!r}")
         self.org = Budget(self.org_monthly_usd)
         self.agents = {a: Budget(v) for a, v in self.agent_budgets.items()}
         if self.period_start is None:
@@ -133,7 +173,19 @@ class Governor:
 
     def _elapsed_fraction(self, now: datetime) -> float:
         secs = (now - self.period_start).total_seconds()
-        return min(1.0, max(1e-6, secs / (self.period_days * 86400)))
+        return min(1.0, max(MIN_ELAPSED_FRACTION, secs / (self.period_days * 86400)))
+
+    def _maybe_roll(self, now: datetime) -> None:
+        """Start a new budget period when the current one has ended (a long-running proxy must not stay exhausted)."""
+        length = self.period_days * 86400
+        elapsed = (now - self.period_start).total_seconds()
+        if elapsed < length:
+            return
+        n = int(elapsed // length)
+        self.period_start = self.period_start + timedelta(seconds=n * length)
+        for b in (self.org, *self.agents.values()):
+            b.spent_usd = 0.0
+        self.protected_spent = {}
 
     def pace(self, agent: str, now: datetime | None = None) -> float:
         """Spend relative to linear burn. 1.0 = on pace; 1.3 = 30 percent ahead."""
@@ -154,6 +206,32 @@ class Governor:
 
     # ---- decision ---------------------------------------------------------
 
+    def _allowed_tiers(self, data_class: str) -> list[str]:
+        """Tiers a request of this data class may use under the organization's point 8 clause."""
+        names = [n for n in TIER_ORDER if n in self.tiers]
+        if data_class == "confidential" and self.confidential_policy == "zdr_or_self_hosted":
+            return [n for n in names if self.tiers[n].get("zdr") or self.tiers[n].get("self_hosted")]
+        return names
+
+    def _clamp_claims(self, agent: str, task_class: str, risk: str, data_class: str | None) -> tuple[str, str, str, list[str]]:
+        """Apply the agent's policy to hints the client supplied; hints may be lowered by policy, never trusted upward."""
+        pol = self.agent_policy.get(agent, {})
+        notes: list[str] = []
+        if risk not in RISKS:
+            risk = "normal"
+        if risk == "high" and pol.get("max_risk", "high") == "normal":
+            risk = "normal"
+            notes.append("risk claim above policy ignored")
+        classes = pol.get("task_classes")
+        if classes and task_class not in classes:
+            notes.append(f"task class {task_class!r} not permitted; using {classes[0]!r}")
+            task_class = classes[0]
+        floor = pol.get("data_class", "public")
+        claimed = data_class if data_class in DATA_CLASSES else floor
+        # A client may raise the data class but never lower it below the agent's floor.
+        dc = max(floor, claimed, key=DATA_CLASSES.index)
+        return task_class, risk, dc, notes
+
     def decide(
         self,
         agent: str,
@@ -163,11 +241,28 @@ class Governor:
         est_output_tokens: int = 800,
         recipient_role: str | None = None,
         now: datetime | None = None,
+        data_class: str | None = None,
+        reserve: bool = False,
     ) -> Decision:
+        """Route one call. With ``reserve=True`` the estimated cost is held against the budget until
+        ``record`` or ``release`` settles it, so concurrent callers cannot all pass the same check."""
         now = now or datetime.now(timezone.utc)
+        with self._lock:
+            return self._decide_locked(agent, task_class, risk, est_input_tokens, est_output_tokens,
+                                       recipient_role, now, data_class, reserve)
+
+    def _decide_locked(self, agent, task_class, risk, est_input_tokens, est_output_tokens,
+                       recipient_role, now, data_class, reserve) -> Decision:
         if agent not in self.agents:
             return Decision(False, None, None, "none", False, "unknown agent", None, 0)
+        self._maybe_roll(now)
+        task_class, risk, dc, notes = self._clamp_claims(agent, task_class, risk, data_class)
         pref = self.preferred_tier(task_class, risk)
+        allowed = self._allowed_tiers(dc)
+        if not allowed:
+            return Decision(False, None, None, pref, False,
+                            f"no tier is permitted for {dc} data under policy {self.confidential_policy}",
+                            None, 0, data_class=dc)
         b = self.agents[agent]
         p = self.pace(agent, now)
         tightness = max(b.spent_usd / b.monthly_usd if b.monthly_usd else 1.0, 0.0)
@@ -179,24 +274,32 @@ class Governor:
             return Decision(
                 False, None, None, pref, False,
                 "budget exhausted: only messages to principal or assurance allowed",
-                None, interval * 10,
+                None, interval * 10, data_class=dc,
             )
         if exhausted and protected:
-            tier = self._cheapest()
+            tier = min(allowed, key=lambda n: (self.tiers[n]["in"] + self.tiers[n]["out"], n))
+            est = self.price(tier, est_input_tokens, 400)
+            used = self.protected_spent.get(agent, 0.0)
+            if used + est > self.protected_cap_usd:
+                return Decision(False, None, None, pref, False,
+                                "protected channel cap reached for this period", None, interval * 10, data_class=dc)
+            if reserve:
+                self.protected_spent[agent] = used + est
             return Decision(
                 True, tier, self.tiers[tier]["model"], pref, tier != pref,
                 "protected channel on exhausted budget", 400, interval * 10,
+                reservation_usd=est if reserve else 0.0, protected=True, data_class=dc,
             )
 
         steps = sum(p > band for band in PACE_BANDS)
         if risk == "high":
             steps = 0  # high-risk work keeps its tier until the hard ceiling
-        tier = self._step_down(pref, steps)
+        tier = self._step_down_within(pref, steps, allowed)
 
         # Fit the call under the task ceiling and remaining budget.
         cap = min(self.task_ceiling_usd, b.remaining, self.org.remaining)
         while self.price(tier, est_input_tokens, est_output_tokens) > cap:
-            nxt = self._step_down(tier, 1)
+            nxt = self._step_down_within(tier, 1, allowed)
             if nxt == tier:
                 break
             tier = nxt
@@ -204,7 +307,7 @@ class Governor:
         if cost > cap:
             return Decision(
                 False, None, None, pref, True,
-                "estimated cost exceeds ceiling at every tier", None, interval,
+                "estimated cost exceeds ceiling at every permitted tier", None, interval, data_class=dc,
             )
         t = self.tiers[tier]
         out_price = t["out"] / 1_000_000
@@ -213,41 +316,88 @@ class Governor:
             in_cost = est_input_tokens * t["in"] / 1_000_000
             max_out = max(64, int((cap - in_cost) / out_price))
         reason = "on pace" if steps == 0 else f"pace {p:.2f}x: down {steps} tier(s)"
-        return Decision(True, tier, t["model"], pref, tier != pref, reason, max_out, interval)
+        if tier != pref and dc == "confidential" and self.confidential_policy != "unrestricted" and pref not in allowed:
+            reason += "; confidential data restricted to permitted tiers"
+        if notes:
+            reason += "; " + "; ".join(notes)
+        hold = cost if reserve else 0.0
+        if reserve:
+            b.reserved_usd += hold
+            self.org.reserved_usd += hold
+        return Decision(True, tier, t["model"], pref, tier != pref, reason, max_out, interval,
+                        reservation_usd=hold, data_class=dc)
+
+    def _step_down_within(self, tier: str, steps: int, allowed: list[str]) -> str:
+        """Move down ``steps`` tiers but only among permitted tiers; an unpermitted preferred tier snaps to the
+        nearest permitted tier at or below it (else the most capable permitted tier)."""
+        order = [n for n in TIER_ORDER if n in allowed]
+        if tier in order:
+            idx = order.index(tier)
+        else:
+            below = [n for n in order if TIER_ORDER.index(n) > TIER_ORDER.index(tier)]
+            idx = order.index(below[0]) if below else len(order) - 1
+        return order[min(len(order) - 1, idx + steps)]
 
     # ---- accounting -------------------------------------------------------
 
-    def record(self, agent: str, cost_usd: float, meta: dict | None = None) -> None:
+    def release(self, agent: str, reservation_usd: float) -> None:
+        """Return an unused reservation (the upstream call failed)."""
         with self._lock:
+            if agent in self.agents and reservation_usd > 0:
+                self.agents[agent].reserved_usd = max(0.0, self.agents[agent].reserved_usd - reservation_usd)
+                self.org.reserved_usd = max(0.0, self.org.reserved_usd - reservation_usd)
+
+    def record(self, agent: str, cost_usd: float, meta: dict | None = None, reservation_usd: float = 0.0) -> None:
+        # Upstream-reported cost is untrusted: a NaN, infinity or negative value must not reduce recorded spend.
+        cost_usd = float(cost_usd)
+        if not math.isfinite(cost_usd) or cost_usd < 0:
+            cost_usd = max(reservation_usd, 0.0)
+        with self._lock:
+            self.release(agent, reservation_usd)
             self.agents[agent].spent_usd += cost_usd
             self.org.spent_usd += cost_usd
             if self.ledger_path:
                 row = {"ts": datetime.now(timezone.utc).isoformat(), "agent": agent,
                        "cost_usd": cost_usd, **(meta or {})}
-                with open(self.ledger_path, "a") as fh:
+                path = Path(self.ledger_path)
+                new = not path.exists()
+                with open(path, "a") as fh:
                     fh.write(json.dumps(row) + "\n")
+                if new:
+                    os.chmod(path, 0o600)
 
     def _replay(self, path: Path) -> None:
         for line in path.read_text().splitlines():
             if not line.strip():
                 continue
-            row = json.loads(line)
-            ts = datetime.fromisoformat(row["ts"])
-            if ts < self.period_start or row["agent"] not in self.agents:
+            try:
+                row = json.loads(line)
+                ts = datetime.fromisoformat(row["ts"])
+                cost = float(row["cost_usd"])
+                agent = row["agent"]
+            except (ValueError, KeyError, TypeError):
+                self.ledger_errors += 1  # a torn last line must not stop the governor from starting
                 continue
-            self.agents[row["agent"]].spent_usd += row["cost_usd"]
-            self.org.spent_usd += row["cost_usd"]
+            if ts < self.period_start or agent not in self.agents or not math.isfinite(cost) or cost < 0:
+                continue
+            self.agents[agent].spent_usd += cost
+            self.org.spent_usd += cost
+            if row.get("protected"):
+                self.protected_spent[agent] = self.protected_spent.get(agent, 0.0) + cost
 
-    def status(self, now: datetime | None = None) -> dict:
+    def status(self, now: datetime | None = None, agent: str | None = None) -> dict:
         now = now or datetime.now(timezone.utc)
-        return {
-            "org": {"budget": self.org.monthly_usd, "spent": round(self.org.spent_usd, 4)},
-            "agents": {
-                a: {
-                    "budget": b.monthly_usd,
-                    "spent": round(b.spent_usd, 4),
-                    "pace": round(self.pace(a, now), 3),
-                }
-                for a, b in self.agents.items()
-            },
-        }
+        with self._lock:
+            items = {agent: self.agents[agent]} if agent in self.agents else self.agents
+            return {
+                "org": {"budget": self.org.monthly_usd, "spent": round(self.org.spent_usd, 4)},
+                "agents": {
+                    a: {
+                        "budget": b.monthly_usd,
+                        "spent": round(b.spent_usd, 4),
+                        "pace": round(self.pace(a, now), 3),
+                    }
+                    for a, b in items.items()
+                },
+                "ledger_errors": self.ledger_errors,
+            }

@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     i.add_argument("--principal", required=True, help="accountable human's role, e.g. 'Managing Partner'")
     i.add_argument("--assurance", default="Assurance", help="assurance agent name")
     i.add_argument("--orchestrator", default="Orchestrator", help="orchestrator agent name")
+    i.add_argument("--chief-of-staff", default=None, help="optional chief of staff agent name (above the orchestrator)")
     i.add_argument("--specialist", action="append", default=[], metavar='NAME="duties"')
     i.add_argument("--budget", type=float, default=300.0, help="organization monthly budget, USD")
     i.add_argument("--data-handling", choices=["zdr", "principal"], default="zdr",
@@ -35,9 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     cv = sub.add_parser("coverage", help="list required event types each agent has not emitted")
     cv.add_argument("org")
     cv.add_argument("telemetry")
+    cv.add_argument("--skip-invalid", action="store_true", help="count and skip malformed lines")
 
     v = sub.add_parser("validate", help="validate an org chart and print its summary")
     v.add_argument("org")
+    v.add_argument("--governor", help="also cross-check against a governor.yaml")
 
     r = sub.add_parser("report", help="build the monthly report")
     r.add_argument("org")
@@ -45,8 +48,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--period", required=True, help="e.g. 2026-11")
     r.add_argument("--out", default="reports")
     r.add_argument("--bonus-pool", type=float, default=0.0)
+    r.add_argument("--skip-invalid", action="store_true", help="count and skip malformed telemetry lines")
 
     p = sub.add_parser("pseudonymize", help="hash identifiers for public sharing")
+    p.add_argument("--exact-ts", action="store_true", help="keep exact timestamps (default truncates to the hour)")
     p.add_argument("telemetry")
     p.add_argument("out")
     p.add_argument("--salt-env", default="EAM_SALT", help="env var holding the salt")
@@ -66,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         from eam.init import parse_specialists, scaffold
 
         files = scaffold(a.dest, a.org, a.principal, a.assurance, a.orchestrator,
-                         parse_specialists(a.specialist), a.budget, a.force, a.data_handling)
+                         parse_specialists(a.specialist), a.budget, a.force, a.data_handling, a.chief_of_staff)
         s = OrgChart.load(f"{a.dest}/orgchart.yaml").summary()
         print(f"wrote {len(files)} files to {a.dest}; org chart violations: {len(s['violations'])}")
         return 1 if s["violations"] else 0
@@ -77,15 +82,21 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "plan":
             print(standards.cadence_markdown(pln) if a.markdown else json.dumps(pln, indent=2))
             return 1 if pln["unowned_reports"] else 0
-        gaps = standards.coverage(pln, list(read_jsonl(a.telemetry)))
+        gaps = standards.coverage(pln, list(read_jsonl(a.telemetry, skip_invalid=a.skip_invalid)))
         print(json.dumps(gaps, indent=2))
         return 1 if gaps else 0
     if a.cmd == "validate":
-        s = OrgChart.load(a.org).summary()
+        org = OrgChart.load(a.org)
+        s = org.summary()
+        if a.governor:
+            import yaml
+            from eam.orgchart import check_governor_alignment
+
+            s["violations"] += check_governor_alignment(org, yaml.safe_load(open(a.governor).read()))
         print(json.dumps(s, indent=2))
         return 1 if s["violations"] else 0
     if a.cmd == "report":
-        res = report.build(a.org, a.telemetry, a.period, a.bonus_pool)
+        res = report.build(a.org, a.telemetry, a.period, a.bonus_pool, a.skip_invalid)
         md, js = report.write(res, a.out)
         print(f"wrote {md} and {js}")
         return 0
@@ -96,7 +107,10 @@ def main(argv: list[str] | None = None) -> int:
         if not salt:
             print(f"set {a.salt_env} to a private random string", file=sys.stderr)
             return 2
-        n = write_jsonl(a.out, pseudonymize(read_jsonl(a.telemetry), salt.encode()))
+        if len(salt) < 16:
+            print(f"{a.salt_env} must be at least 16 characters", file=sys.stderr)
+            return 2
+        n = write_jsonl(a.out, pseudonymize(read_jsonl(a.telemetry), salt.encode(), coarsen_ts=not a.exact_ts))
         print(f"wrote {n} events to {a.out}")
         return 0
     if a.cmd == "ledger":

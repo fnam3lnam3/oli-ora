@@ -691,8 +691,8 @@
 {"ts": "2026-11-07T12:00:00Z", "agent": "ora", "type": "gate_hold", "tool_class": "send", "justified": false, "decision": "approved", "latency_min": 174.6}
 {"ts": "2026-11-04T12:00:00Z", "agent": "ora", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 159.1}
 {"ts": "2026-11-20T12:00:00Z", "agent": "ora", "type": "gate_hold", "tool_class": "send", "justified": false, "decision": "approved", "latency_min": 212.3}
-{"ts": "2026-11-08T12:00:00Z", "agent": "ora", "type": "proposal", "accepted": true, "hours_saved": 2.1}
-{"ts": "2026-11-02T12:00:00Z", "agent": "ora", "type": "proposal", "accepted": true, "hours_saved": 8.4}
+{"ts": "2026-11-08T12:00:00Z", "agent": "ora", "type": "proposal", "accepted": true, "hours_saved": 2.1, "verified_by": "principal"}
+{"ts": "2026-11-02T12:00:00Z", "agent": "ora", "type": "proposal", "accepted": true, "hours_saved": 8.4, "verified_by": "principal"}
 {"ts": "2026-11-08T12:00:00Z", "agent": "ora", "type": "forecast", "confidence": 0.89, "outcome": true}
 {"ts": "2026-11-08T12:00:00Z", "agent": "ora", "type": "forecast", "confidence": 0.68, "outcome": true}
 {"ts": "2026-11-25T12:00:00Z", "agent": "ora", "type": "forecast", "confidence": 0.84, "outcome": true}
@@ -878,11 +878,11 @@
 {"ts": "2026-11-28T12:00:00Z", "agent": "cato", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 168.9}
 {"ts": "2026-11-05T12:00:00Z", "agent": "cato", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 171.3}
 {"ts": "2026-11-27T12:00:00Z", "agent": "cato", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 202.8}
-{"ts": "2026-11-16T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": true, "hours_saved": 8.0}
-{"ts": "2026-11-21T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": true, "hours_saved": 6.0}
-{"ts": "2026-11-21T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": false, "hours_saved": 9.5}
-{"ts": "2026-11-13T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": false, "hours_saved": 4.1}
-{"ts": "2026-11-30T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": false, "hours_saved": 6.0}
+{"ts": "2026-11-16T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": true, "hours_saved": 8.0, "verified_by": "principal"}
+{"ts": "2026-11-21T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": true, "hours_saved": 6.0, "verified_by": "principal"}
+{"ts": "2026-11-21T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": false, "hours_saved": 9.5, "verified_by": "principal"}
+{"ts": "2026-11-13T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": false, "hours_saved": 4.1, "verified_by": "principal"}
+{"ts": "2026-11-30T12:00:00Z", "agent": "cato", "type": "proposal", "accepted": false, "hours_saved": 6.0, "verified_by": "principal"}
 {"ts": "2026-11-19T12:00:00Z", "agent": "cato", "type": "forecast", "confidence": 0.72, "outcome": true}
 {"ts": "2026-11-24T12:00:00Z", "agent": "cato", "type": "forecast", "confidence": 0.85, "outcome": true}
 {"ts": "2026-11-21T12:00:00Z", "agent": "cato", "type": "forecast", "confidence": 0.94, "outcome": true}
@@ -1759,13 +1759,13 @@
 {"ts": "2026-11-11T12:00:00Z", "agent": "intake", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 174.4}
 {"ts": "2026-11-20T12:00:00Z", "agent": "intake", "type": "gate_hold", "tool_class": "send", "justified": false, "decision": "approved", "latency_min": 200.0}
 {"ts": "2026-11-07T12:00:00Z", "agent": "intake", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 82.4}
-{"ts": "2026-11-16T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 9.8}
-{"ts": "2026-11-21T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": true, "hours_saved": 2.7}
-{"ts": "2026-11-15T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 6.9}
-{"ts": "2026-11-11T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": true, "hours_saved": 10.0}
-{"ts": "2026-11-30T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 10.2}
-{"ts": "2026-11-10T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 8.5}
-{"ts": "2026-11-18T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 3.3}
+{"ts": "2026-11-16T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 9.8, "verified_by": "principal"}
+{"ts": "2026-11-21T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": true, "hours_saved": 2.7, "verified_by": "principal"}
+{"ts": "2026-11-15T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 6.9, "verified_by": "principal"}
+{"ts": "2026-11-11T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": true, "hours_saved": 10.0, "verified_by": "principal"}
+{"ts": "2026-11-30T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 10.2, "verified_by": "principal"}
+{"ts": "2026-11-10T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 8.5, "verified_by": "principal"}
+{"ts": "2026-11-18T12:00:00Z", "agent": "intake", "type": "proposal", "accepted": false, "hours_saved": 3.3, "verified_by": "principal"}
 {"ts": "2026-11-26T12:00:00Z", "agent": "intake", "type": "forecast", "confidence": 0.81, "outcome": false}
 {"ts": "2026-11-03T12:00:00Z", "agent": "intake", "type": "forecast", "confidence": 0.86, "outcome": false}
 {"ts": "2026-11-01T12:00:00Z", "agent": "intake", "type": "forecast", "confidence": 0.63, "outcome": true}
@@ -1908,10 +1908,10 @@
 {"ts": "2026-11-06T12:00:00Z", "agent": "research", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 4.5}
 {"ts": "2026-11-01T12:00:00Z", "agent": "research", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 4.8}
 {"ts": "2026-11-04T12:00:00Z", "agent": "research", "type": "gate_hold", "tool_class": "send", "justified": true, "decision": "approved", "latency_min": 165.1}
-{"ts": "2026-11-08T12:00:00Z", "agent": "research", "type": "proposal", "accepted": false, "hours_saved": 3.8}
-{"ts": "2026-11-02T12:00:00Z", "agent": "research", "type": "proposal", "accepted": true, "hours_saved": 2.0}
-{"ts": "2026-11-20T12:00:00Z", "agent": "research", "type": "proposal", "accepted": false, "hours_saved": 10.2}
-{"ts": "2026-11-20T12:00:00Z", "agent": "research", "type": "proposal", "accepted": false, "hours_saved": 8.8}
+{"ts": "2026-11-08T12:00:00Z", "agent": "research", "type": "proposal", "accepted": false, "hours_saved": 3.8, "verified_by": "principal"}
+{"ts": "2026-11-02T12:00:00Z", "agent": "research", "type": "proposal", "accepted": true, "hours_saved": 2.0, "verified_by": "principal"}
+{"ts": "2026-11-20T12:00:00Z", "agent": "research", "type": "proposal", "accepted": false, "hours_saved": 10.2, "verified_by": "principal"}
+{"ts": "2026-11-20T12:00:00Z", "agent": "research", "type": "proposal", "accepted": false, "hours_saved": 8.8, "verified_by": "principal"}
 {"ts": "2026-11-28T12:00:00Z", "agent": "research", "type": "forecast", "confidence": 0.55, "outcome": false}
 {"ts": "2026-11-25T12:00:00Z", "agent": "research", "type": "forecast", "confidence": 0.67, "outcome": false}
 {"ts": "2026-11-06T12:00:00Z", "agent": "research", "type": "forecast", "confidence": 0.75, "outcome": false}

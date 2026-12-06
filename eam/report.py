@@ -21,11 +21,14 @@ def _fmt(v, pct=False, money=False):
 
 
 def build(org_path: str | Path, telemetry_path: str | Path, period: str,
-          bonus_pool_usd: float = 0.0) -> dict:
+          bonus_pool_usd: float = 0.0, skip_invalid: bool = False) -> dict:
     org = OrgChart.load(org_path)
-    events = list(read_jsonl(telemetry_path))
-    metrics = aggregate(events)
+    stats: dict = {}
+    events = list(read_jsonl(telemetry_path, skip_invalid=skip_invalid, stats=stats))
     assurance = [m.id for m in org.by_layer("assurance")]
+    # Charter pt 4: recognition is verified by assurance or the principal, never self-reported.
+    verifiers = assurance + [m.id for m in org.by_layer("principal")]
+    metrics = aggregate(events, require_verification=True, verifiers=verifiers)
     scores = score(metrics, exclude_from_rank=assurance)
     return {
         "period": period,
@@ -35,6 +38,7 @@ def build(org_path: str | Path, telemetry_path: str | Path, period: str,
         "recused": assurance,
         "bonus_pool": bonus_pool(scores, bonus_pool_usd, exclude=assurance) if bonus_pool_usd else {},
         "events": len(events),
+        "invalid_events_skipped": stats.get("invalid", 0),
     }
 
 

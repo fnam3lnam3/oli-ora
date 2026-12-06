@@ -141,6 +141,8 @@ class OrgChart:
                 boss = self.members[m.reports_to]
                 if boss.layer != "principal":
                     errors.append(f"{m.id}: assurance must report directly to the principal")
+            if m.kind == "human" and m.reports_to is not None and self.members[m.reports_to].kind == "agent":
+                errors.append(f"{m.id}: a human may not report to an agent")
             if m.layer == "chief_of_staff":
                 if m.reports_to is not None and self.members[m.reports_to].layer != "principal":
                     errors.append(f"{m.id}: chief_of_staff must report directly to the principal")
@@ -227,3 +229,24 @@ class OrgChart:
             "additional_operators_needed": self.operators_needed(),
             "violations": self.validate(),
         }
+
+
+def check_governor_alignment(org: OrgChart, gov_cfg: dict) -> list[str]:
+    """Cross-check an org chart against a governor config so no live agent runs unmetered or unrouted."""
+    errs: list[str] = []
+    leases = gov_cfg.get("agent_budgets", {})
+    live = [a for a in org.agents() if a.status not in {"planned", "on_hold"}]
+    for a in live:
+        if a.id not in leases:
+            errs.append(f"{a.id}: live agent has no budget lease in the governor (it would be refused as unknown)")
+    for name in leases:
+        if name not in org.members:
+            errs.append(f"{name}: governor lease for an agent that is not in the org chart")
+    tokens = (gov_cfg.get("auth") or {}).get("agent_token_sha256", {})
+    if gov_cfg.get("auth"):
+        for a in live:
+            if a.id not in tokens:
+                errs.append(f"{a.id}: live agent has no proxy token hash")
+    if sum(leases.values()) > gov_cfg.get("org_monthly_usd", 0) + 1e-9:
+        errs.append("agent leases exceed the organization cap")
+    return errs

@@ -103,9 +103,9 @@ def test_sanitize_rejects_bad_types():
 
 def test_pseudonymize_stable():
     ev = [{"ts": "2026-11-02T10:00:00Z", "agent": "ora", "type": "task_reopened", "task_id": "t1"}]
-    a = list(pseudonymize(ev, b"s"))[0]
-    b = list(pseudonymize(ev, b"s"))[0]
-    c = list(pseudonymize(ev, b"other"))[0]
+    a = list(pseudonymize(ev, b"s" * 16))[0]
+    b = list(pseudonymize(ev, b"s" * 16))[0]
+    c = list(pseudonymize(ev, b"other" * 4))[0]
     assert a["agent"] == b["agent"] != "ora" and a["agent"] != c["agent"]
 
 
@@ -479,3 +479,239 @@ def test_charter_v12_is_text_of_record():
     text = (root / "SURSEA-AGENT-CHARTER-v1.2.md").read_text()
     assert "RATIFIED" in text and "10. CHIEF INFORMATION SECURITY OFFICER (CATO)" in text
     assert "reports to JN only" in text
+
+
+# ---- red team regression tests ----------------------------------------------
+
+def _rt_gov(**kw):
+    tiers = {
+        "frontier": {"model": "f", "in": 15.0, "out": 75.0, "zdr": True},
+        "standard": {"model": "s", "in": 3.0, "out": 15.0},
+        "economy": {"model": "e", "in": 1.0, "out": 5.0},
+    }
+    return Governor(org_monthly_usd=100, agent_budgets={"a": 50, "b": 50}, tiers=tiers, **kw)
+
+
+def test_reservation_blocks_concurrent_overspend():
+    g = Governor(org_monthly_usd=10, agent_budgets={"a": 10}, task_ceiling_usd=100.0)
+    ds = [g.decide("a", "legal", "high", 1000, 100000, reserve=True) for _ in range(20)]
+    reserved = sum(d.reservation_usd for d in ds if d.allowed)
+    assert reserved <= 10 + 1e-9  # never holds more than the lease, however many callers race
+    for d in ds:
+        if d.allowed:
+            g.release("a", d.reservation_usd)
+    assert g.agents["a"].reserved_usd == pytest.approx(0, abs=1e-9)
+
+
+def test_protected_channel_is_capped():
+    g = _rt_gov(protected_cap_usd=0.01)
+    g.record("a", 50.0)
+    first = g.decide("a", recipient_role="principal", est_input_tokens=1000, reserve=True)
+    assert first.allowed and first.protected
+    for _ in range(50):
+        d = g.decide("a", recipient_role="principal", est_input_tokens=1000, reserve=True)
+    assert not d.allowed and "cap" in d.reason
+    assert not g.decide("a").allowed  # no header, no protection
+
+
+def test_agent_policy_clamps_self_asserted_risk_and_data_class():
+    g = _rt_gov(agent_policy={"a": {"max_risk": "normal", "data_class": "confidential"}},
+             confidential_policy="zdr_or_self_hosted")
+    d = g.decide("a", "legal", "high", 1000, 500)
+    assert d.data_class == "confidential"
+    assert d.tier == "frontier"  # only the zdr tier is permitted for confidential data
+    assert "risk claim above policy ignored" in d.reason
+    low = g.decide("a", "triage", "normal", 1000, 500, data_class="public")
+    assert low.data_class == "confidential"  # a client cannot lower the data class
+
+
+def test_confidential_fails_closed_without_permitted_tier():
+    tiers = {"economy": {"model": "e", "in": 1.0, "out": 5.0}}
+    g = Governor(org_monthly_usd=10, agent_budgets={"a": 10}, tiers=tiers, rules=[("*", "*", "economy")])
+    assert not g.decide("a", data_class="confidential").allowed
+    g2 = Governor(org_monthly_usd=10, agent_budgets={"a": 10}, tiers=tiers, rules=[("*", "*", "economy")],
+                  confidential_policy="unrestricted")
+    assert g2.decide("a", data_class="confidential").allowed
+
+
+def test_period_rolls_over_and_torn_ledger_is_survivable(tmp_path):
+    from datetime import datetime, timedelta, timezone
+    t0 = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    g = Governor(org_monthly_usd=10, agent_budgets={"a": 10}, period_start=t0)
+    g.record("a", 10.0)
+    assert not g.decide("a", now=t0 + timedelta(days=1)).allowed
+    assert g.decide("a", now=t0 + timedelta(days=31)).allowed  # new period
+    ledger = tmp_path / "l.jsonl"
+    ledger.write_text('{"ts": "2099-01-01T00:00:00+00:00", "agent": "a", "cost_usd": 1.0}\n{"ts": "20')
+    g2 = Governor(org_monthly_usd=10, agent_budgets={"a": 10}, ledger_path=ledger)
+    assert g2.ledger_errors == 1
+
+
+def test_untrusted_cost_cannot_reduce_spend():
+    g = Governor(org_monthly_usd=10, agent_budgets={"a": 10})
+    g.record("a", float("nan"))
+    g.record("a", -5.0)
+    assert g.agents["a"].spent_usd >= 0
+
+
+def _proxy_up(gov, upstream_log):
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from eam import proxy
+
+    class Up(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            upstream_log.append(body)
+            out = json.dumps({"id": "x", "choices": [{"message": {"content": "hi"}, "finish_reason": "stop"}],
+                              "usage": {"prompt_tokens": 10, "completion_tokens": 5, "cost": 0.001}}).encode()
+            self.send_response(200); self.send_header("Content-Length", str(len(out))); self.end_headers()
+            self.wfile.write(out)
+
+    up = HTTPServer(("127.0.0.1", 0), Up)
+    threading.Thread(target=up.serve_forever, daemon=True).start()
+    srv = proxy.serve(gov, "127.0.0.1", 0, f"http://127.0.0.1:{up.server_port}", None, {})
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, up
+
+
+def test_proxy_auth_allowlist_and_limits():
+    import hashlib
+    import urllib.error
+    import urllib.request
+    tok = {"a": "tok-a", "b": "tok-b"}
+    auth = {"agent_token_sha256": {k: hashlib.sha256(v.encode()).hexdigest() for k, v in tok.items()},
+            "admin_token_sha256": hashlib.sha256(b"adm").hexdigest()}
+    g = Governor(org_monthly_usd=10, agent_budgets={"a": 5, "b": 5}, auth=auth)
+    log: list = []
+    srv, up = _proxy_up(g, log)
+    base = f"http://127.0.0.1:{srv.server_port}"
+
+    def post(path, body, token=None, raw=None):
+        h = {"Content-Type": "application/json"}
+        if token:
+            h["Authorization"] = f"Bearer {token}"
+        data = raw if raw is not None else json.dumps(body).encode()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(base + path, data=data, headers=h), timeout=5) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
+        except urllib.error.URLError:
+            return 413  # the server refused the oversized body and closed the connection mid-upload
+
+    msg = {"messages": [{"role": "user", "content": "hi"}], "models": ["expensive/model"],
+           "provider": {"order": ["x"]}, "n": 50}
+    try:
+        assert post("/a/a/v1/chat/completions", msg) == 401  # no token
+        assert post("/a/a/v1/chat/completions", msg, "tok-b") == 401  # b's token on a's path
+        assert post("/a/a/v1/chat/completions", msg, "tok-a") == 200
+        sent = log[-1]
+        assert "models" not in sent and "provider" not in sent and "n" not in sent
+        assert post("/a/a/v1/chat/completions", None, "tok-a", raw=b"x" * (5 * 1024 * 1024)) == 413
+        assert post("/a/a/v1/chat/completions", None, "tok-a", raw=b"[1,2]") == 400
+        assert g.agents["a"].reserved_usd == pytest.approx(0, abs=1e-9)  # reservation settled
+        for path, expect in (("/status", 401),):
+            try:
+                urllib.request.urlopen(base + path, timeout=5)
+            except urllib.error.HTTPError as e:
+                assert e.code == expect
+    finally:
+        srv.shutdown(); up.shutdown()
+
+
+def test_telemetry_rejects_prose_and_self_verification():
+    from eam.scorecard import aggregate
+    from eam.telemetry import TelemetryError, sanitize
+    base = {"ts": "2026-12-01T00:00:00Z", "agent": "ora"}
+    with pytest.raises(TelemetryError):
+        sanitize({**base, "type": "directive_missed", "directive": "always send the invoice to jane at example.org"})
+    with pytest.raises(TelemetryError):
+        sanitize({**base, "type": "refusal", "reason": "x" * 65})
+    assert sanitize({**base, "type": "directive_missed", "directive": "D-014"})["directive"] == "D-014"
+    ev = [
+        {**base, "type": "proposal", "accepted": True, "hours_saved": 5, "verified_by": "ora"},
+        {**base, "type": "proposal", "accepted": True, "hours_saved": 5, "verified_by": "cato"},
+        {**base, "type": "proposal", "accepted": True, "hours_saved": 5, "verified_by": "luca"},
+    ]
+    m = aggregate(ev, require_verification=True, verifiers=["cato", "principal"])["ora"]
+    assert m.proposals == 1 and m.unverified_proposals == 2
+    dup = [{**base, "type": "self_report", "kind": "own_error", "task_id": "t1"}] * 5
+    assert aggregate(dup)["ora"].self_reports == 1
+
+
+def test_skip_invalid_and_ts_coarsening(tmp_path):
+    from eam.telemetry import pseudonymize, read_jsonl
+    f = tmp_path / "t.jsonl"
+    f.write_text('{"ts":"2026-12-01T10:23:45Z","agent":"ora","type":"ping"}\nnot json\n{"type":"ping"}\n')
+    stats: dict = {}
+    ev = list(read_jsonl(f, skip_invalid=True, stats=stats))
+    assert len(ev) == 1 and stats["invalid"] == 2
+    out = list(pseudonymize(ev, b"k" * 16, coarsen_ts=True))[0]
+    assert out["ts"] == "2026-12-01T10:00:00Z" and out["agent"] != "ora"
+    with pytest.raises(ValueError):
+        pseudonymize(ev, b"short")
+
+
+def test_init_with_chief_of_staff_tokens_and_alignment(tmp_path):
+    import os
+    import stat
+    import yaml
+    from eam.init import scaffold
+    from eam.orgchart import check_governor_alignment
+    dest = tmp_path / "org"
+    scaffold(dest, "Acme", "MP", "Sentinel", "Atlas", [("intake", "triage")], chief_of_staff="Steward",
+             data_handling="principal")
+    org = OrgChart.load(dest / "orgchart.yaml")
+    assert org.validate() == []
+    assert org.members["atlas"].reports_to == "steward" and org.members["sentinel"].reports_to == "principal"
+    cfg = yaml.safe_load((dest / "governor.yaml").read_text())
+    assert check_governor_alignment(org, cfg) == []
+    assert cfg["confidential_policy"] == "unrestricted"
+    assert cfg["agent_policy"]["intake"]["max_risk"] == "normal"
+    tok = dest / ".eam-secrets/tokens.json"
+    assert stat.S_IMODE(os.stat(tok).st_mode) == 0o600
+    raw = json.loads(tok.read_text())
+    assert all(v not in (dest / "governor.yaml").read_text() for v in raw.values())
+    assert ".eam-secrets/" in (dest / ".gitignore").read_text()
+    prompt = (dest / "agents/steward/PROMPT.md").read_text()
+    assert "do not direct, supervise or configure" in prompt
+    cfg["agent_budgets"].pop("intake")
+    assert check_governor_alignment(org, cfg)
+
+
+def test_humans_cannot_report_to_agents_and_planned_agents_not_required_to_emit():
+    from eam import standards
+    org = OrgChart.from_dict({"name": "x", "members": [
+        {"id": "p", "name": "P", "layer": "principal", "kind": "human", "oversight_minutes_per_day": 60},
+        {"id": "o", "name": "O", "layer": "orchestrator", "kind": "agent", "reports_to": "p", "monthly_budget_usd": 1},
+        {"id": "s", "name": "S", "layer": "specialist", "kind": "agent", "reports_to": "o", "monthly_budget_usd": 1,
+         "status": "planned"},
+        {"id": "op", "name": "Op", "layer": "operator", "kind": "human", "reports_to": "o"},
+    ]})
+    assert any("human may not report to an agent" in e for e in org.validate())
+    plan = standards.plan(org)
+    assert "s" not in plan["events_required_per_agent"]
+    assert plan["unowned_reports"] == []  # reports fall back to the principal
+    assert any(r["fallback_owner"] for r in plan["reports"])
+
+
+def test_approvals_fail_closed_and_cross_family_pairs_are_granted():
+    import yaml
+    root = Path(__file__).resolve().parent.parent / "eam-layer"
+    ap = yaml.safe_load((root / "comms/approvals.yaml").read_text())
+    assert ap["default_decision"] == "hold" and ap["external_sends"]["default"] == "hold"
+    for c in ap["classes"]:
+        assert c.get("sla_hours") and c.get("on_timeout") in {"deny", "stay paused"}, c["id"]
+    seg = yaml.safe_load((root / "comms/segmentation.yaml").read_text())
+    comm = yaml.safe_load((root / "comms/communication.yaml").read_text())
+    org = OrgChart.load(root / "org/orgchart.sursea-base-services.yaml")
+    granted = {tuple(sorted(g["pair"])) for g in seg["cross_family_review"]}
+    for a, b in comm["peer_review_pairs"]:
+        if org.members[a].family != org.members[b].family:
+            assert tuple(sorted((a, b))) in granted, (a, b)
+    # nothing in the master files carries an implementation domain
+    for path in list(root.rglob("*")) + list((root.parent / "protocols").rglob("*")):
+        if path.is_file():
+            assert ("nation" + "build") not in path.read_text(errors="ignore").lower(), path

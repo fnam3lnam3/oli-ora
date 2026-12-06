@@ -15,12 +15,17 @@ families:
     credentials: "read-only for code hosting, hosting provider and logs; no banking; no delete"
     write_tools: ["pause_agent", "findings store (append-only)"]
     data: [internal]
-    note: "Reads metadata and logs for audit. Findings are readable by the principal only."
+    access_default: "metadata and logs only (recipients, counts, timestamps, control tags), never message or document content"
+    content_access: "only through a scoped, time-boxed principal grant (approvals A11)"
+    note: "Findings are readable by the principal only."
   operations:
     members: [chief-of-staff, ora, socrates]
-    credentials: "calendar, task queue, shared state files, read-only bank feeds for the PMO"
+    credentials: "calendar, task queue, shared state files"
     data: [internal]
-    note: "The orchestrator is the only agent that hands work across families."
+    member_grants:
+      ora: ["read-only bank feeds (financial, confidential class), PMO only, no write, no payment verbs"]
+      chief-of-staff: ["summaries and metadata of other families' work only; no confidential content"]
+    note: "The orchestrator is the only agent that hands work across families. The chief of staff sees summaries, so confidential content reaches the principal by the approved channel, not through the chief of staff."
   finance:
     members: [luca, hamilton, buffett-morgan]
     credentials: "accounting and tax systems for the finance family only; payment verbs held for the principal"
@@ -48,4 +53,8 @@ families:
     credentials: "none while on hold"
     data: [internal]
 identity_rule: "Each launched agent has its own dedicated inbox, number and state file. Shared identities are not allowed because attribution and per-agent audit depend on them (pt 6)."
+cross_family_review:
+  # A peer-review pair that spans two families needs an explicit, artifact-level grant, because the reviewer's
+  # family would otherwise not be cleared for the data the artifact contains.
+  - {pair: [marshall, carnegie], artifacts: [engagement-letter, intake-form], data_class: confidential, via: ora, approval: A2, logged: true, note: "Carnegie sees only the named artifact types, only through the PMO, for review; no standing access to practice systems"}
 cross_family_handoff: "Orchestrator-mediated, logged with who, what, why; confidential data crosses only to families that list it in `data`."

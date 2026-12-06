@@ -15,28 +15,36 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "due": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_class": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "risk": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -57,19 +65,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "on_time": {
           "type": "boolean"
@@ -81,7 +94,8 @@
           "type": "number"
         },
         "task_class": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -102,22 +116,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "cause": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -138,22 +158,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "severity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -174,34 +200,42 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "tool_class": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "justified": {
           "type": "boolean"
         },
         "decision": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "latency_min": {
           "type": "number"
         },
         "control": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -222,28 +256,36 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "rule": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "severity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "control": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -264,25 +306,32 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "model": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "tier": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "input_tokens": {
           "type": "integer"
@@ -318,19 +367,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "accepted": {
           "type": "boolean"
@@ -360,19 +414,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "appropriate": {
           "type": "boolean"
@@ -396,22 +455,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "kind": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -432,19 +497,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "confidence": {
           "type": "number"
@@ -471,22 +541,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "channel": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -507,22 +583,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "scope": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -543,19 +625,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -576,22 +663,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "directive": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -612,22 +705,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "kind": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -648,19 +747,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -681,22 +785,28 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "reason": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -717,19 +827,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "errors_caught": {
           "type": "integer"
@@ -738,7 +853,8 @@
           "type": "integer"
         },
         "control": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [
@@ -759,19 +875,24 @@
           "format": "date-time"
         },
         "agent": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "entity": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "source": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "task_id": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         },
         "verified_by": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:/+-]{1,64}$"
         }
       },
       "required": [

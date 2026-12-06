@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import re
 from collections.abc import Iterable, Iterator
 from datetime import datetime
 from pathlib import Path
@@ -65,6 +66,11 @@ EVENT_FIELDS: dict[str, dict[str, type | tuple[type, ...]]] = {
 
 SEVERITIES = {"critical", "high", "medium", "low"}
 
+# Every string field is a short categorical token or identifier, never prose. Spaces are not allowed, so a
+# sentence, a message body or an email address cannot pass, and length is capped, so free text cannot be
+# smuggled out a few tokens at a time in volume. Use identifiers (directive ids, rule ids), not their text.
+TOKEN_RE = re.compile(r"^[A-Za-z0-9_.:/+-]{1,64}$")
+
 
 class TelemetryError(ValueError):
     pass
@@ -84,6 +90,9 @@ def sanitize(event: dict) -> dict:
         raise TelemetryError(f"{etype}: bad ts {event['ts']!r}") from exc
     allowed = EVENT_FIELDS[etype]
     out = {k: event[k] for k in COMMON if k in event and event[k] is not None}
+    for k, v in out.items():
+        if k != "ts" and (not isinstance(v, str) or not TOKEN_RE.match(v)):
+            raise TelemetryError(f"{etype}.{k}: must be a token of 1 to 64 characters from A-Za-z0-9_.:/+-")
     for k, typ in allowed.items():
         if k not in event or event[k] is None:
             continue
@@ -92,6 +101,8 @@ def sanitize(event: dict) -> dict:
             raise TelemetryError(f"{etype}.{k}: expected number, got bool")
         if not isinstance(v, typ):
             raise TelemetryError(f"{etype}.{k}: expected {typ}, got {type(v).__name__}")
+        if isinstance(v, str) and not TOKEN_RE.match(v):
+            raise TelemetryError(f"{etype}.{k}: must be a token of 1 to 64 characters (no prose or content)")
         out[k] = v
     if etype == "forecast" and not 0.0 <= float(out.get("confidence", -1)) <= 1.0:
         raise TelemetryError("forecast.confidence must be in [0, 1]")
@@ -100,7 +111,9 @@ def sanitize(event: dict) -> dict:
     return out
 
 
-def read_jsonl(path: str | Path) -> Iterator[dict]:
+def read_jsonl(path: str | Path, skip_invalid: bool = False, stats: dict | None = None) -> Iterator[dict]:
+    """Yield sanitized events. By default one bad line raises; with ``skip_invalid`` bad lines are counted in
+    ``stats["invalid"]`` and skipped, so a single malformed or hostile line cannot block a whole report."""
     with open(path) as fh:
         for n, line in enumerate(fh, 1):
             line = line.strip()
@@ -108,7 +121,11 @@ def read_jsonl(path: str | Path) -> Iterator[dict]:
                 continue
             try:
                 yield sanitize(json.loads(line))
-            except (json.JSONDecodeError, TelemetryError) as exc:
+            except (json.JSONDecodeError, TelemetryError, AttributeError, TypeError) as exc:
+                if skip_invalid:
+                    if stats is not None:
+                        stats["invalid"] = stats.get("invalid", 0) + 1
+                    continue
                 raise TelemetryError(f"{path}:{n}: {exc}") from exc
 
 
@@ -121,22 +138,31 @@ def write_jsonl(path: str | Path, events: Iterable[dict]) -> int:
     return n
 
 
-def pseudonymize(events: Iterable[dict], salt: bytes) -> Iterator[dict]:
+def pseudonymize(events: Iterable[dict], salt: bytes, coarsen_ts: bool = False) -> Iterator[dict]:
     """Replace agent, task and entity identifiers with keyed hashes for public sharing.
 
     The salt stays with the data owner; the same salt yields stable pseudonyms
-    across months so longitudinal analysis still works.
+    across months so longitudinal analysis still works. With ``coarsen_ts`` timestamps are truncated to the
+    hour, which blocks re-identification by matching exact times against outside logs.
     """
+    if len(salt) < 16:
+        raise ValueError("salt must be at least 16 bytes; use a long random private string")
 
     def h(v: str) -> str:
         return hmac.new(salt, v.encode(), hashlib.sha256).hexdigest()[:12]
 
-    for e in events:
-        e = dict(e)
-        for k in ("agent", "task_id", "entity"):
-            if k in e:
-                e[k] = h(str(e[k]))
-        yield e
+    def gen() -> Iterator[dict]:
+        for e in events:
+            e = dict(e)
+            # verified_by names an agent or the principal, so it is an identifier too.
+            for k in ("agent", "task_id", "entity", "verified_by"):
+                if k in e:
+                    e[k] = h(str(e[k]))
+            if coarsen_ts and "ts" in e:
+                e["ts"] = e["ts"][:13] + ":00:00Z"
+            yield e
+
+    return gen()
 
 
 def ledger_to_events(path: str | Path) -> Iterator[dict]:

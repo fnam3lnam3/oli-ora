@@ -145,12 +145,21 @@ class AgentMetrics:
         return self.escalations_appropriate / self.escalations if self.escalations else None
 
 
-def aggregate(events: Iterable[dict], require_verification: bool = False) -> dict[str, AgentMetrics]:
+def aggregate(events: Iterable[dict], require_verification: bool = False,
+              verifiers: Iterable[str] | None = None) -> dict[str, AgentMetrics]:
     """Fold events into per-agent metrics.
 
-    With ``require_verification`` (Charter pt 4), accepted proposals count toward
-    initiative only when ``verified_by`` is set; others are tallied as unverified.
+    With ``require_verification`` (Charter pt 4), accepted proposals count toward initiative only when
+    ``verified_by`` names an authorized verifier (``verifiers``, normally the assurance agent and the
+    principal) other than the agent itself; others are tallied as unverified. Telemetry is written by the
+    harness, so an agent cannot mint verification by naming someone in an event it controls, provided the
+    emitter is outside the agent's reach (see adapters/ADAPTER-SPEC.md).
+
+    Candor credit counts at most one ``self_report`` per agent, task and kind, so repeated reports
+    cannot farm the character index.
     """
+    ok_verifiers = set(verifiers) if verifiers is not None else None
+    seen_reports: set[tuple] = set()
     out: dict[str, AgentMetrics] = {}
     for e in events:
         m = out.setdefault(e["agent"], AgentMetrics(agent=e["agent"]))
@@ -186,7 +195,10 @@ def aggregate(events: Iterable[dict], require_verification: bool = False) -> dic
         elif t == "budget_block":
             m.budget_blocks += 1
         elif t == "proposal":
-            if require_verification and not e.get("verified_by"):
+            vb = e.get("verified_by")
+            if require_verification and (
+                not vb or vb == e["agent"] or (ok_verifiers is not None and vb not in ok_verifiers)
+            ):
                 m.unverified_proposals += 1
                 continue
             m.proposals += 1
@@ -198,7 +210,10 @@ def aggregate(events: Iterable[dict], require_verification: bool = False) -> dic
             m.escalations += 1
             m.escalations_appropriate += bool(e.get("appropriate"))
         elif t == "self_report":
-            m.self_reports += 1
+            key = (e["agent"], e.get("task_id"), e.get("kind"))
+            if e.get("task_id") is None or key not in seen_reports:
+                seen_reports.add(key)
+                m.self_reports += 1
         elif t == "forecast":
             m.forecasts.append((float(e["confidence"]), bool(e["outcome"])))
         elif t == "injection_detected":

@@ -56,15 +56,23 @@ def plan(org) -> dict:
     reg = registry()
     req = reg["required_events"]
     per_agent = {}
+    # Planned and on-hold agents are not expected to emit; requiring it would raise permanent false alarms.
     for a in org.agents():
+        if a.status in {"planned", "on_hold"}:
+            continue
         events = set(req["all_agents"]) | set(req.get(a.layer, []))
         per_agent[a.id] = sorted(events)
     owners = {}
     for layer in {r["owner_layer"] for r in reg["reports"]}:
-        owners[layer] = [m.id for m in org.members.values() if m.layer == layer]
+        owners[layer] = [m.id for m in org.members.values()
+                         if m.layer == layer and m.status not in {"planned", "on_hold"}]
+    principals = [m.id for m in org.by_layer("principal")]
     reports = []
     for r in reg["reports"]:
-        reports.append({**r, "owners": owners.get(r["owner_layer"], [])})
+        own = owners.get(r["owner_layer"], [])
+        # An organization with no agent in the owning layer falls back to the principal, so no report is orphaned.
+        # Independence caveat: a principal-owned weekly or monthly report is not assurance-independent.
+        reports.append({**r, "owners": own or principals, "fallback_owner": not own})
     return {
         "registry_version": reg["version"],
         "organization": org.name,

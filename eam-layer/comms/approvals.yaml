@@ -4,17 +4,35 @@
 # `gate` is how the approval is enforced in the harness. `evidence` is the telemetry event it produces.
 version: 1
 charter: "1.2"
+# Defaults that close the gaps a red team found:
+#  * default_decision: any action not listed below, and any listed action whose approval is not received, is HELD.
+#  * Every class has a time limit (`sla_hours`) and `on_timeout: deny`. A held action never auto-approves, and a
+#    timeout is reported once in the next batched message to the principal, so a silent approver cannot freeze work
+#    unseen or let it through unreviewed.
+#  * Delegation: the principal may delegate a class to the operator in writing; the delegation is logged with scope,
+#    start and expiry. A class touching assurance's own matters (A5 for assurance itself, A6, A9) is never delegated.
+default_decision: hold
+default_sla_hours: 24
+default_on_timeout: deny
 classes:
-  - {id: A1, action: "Outbound message to anyone other than the principal, first contact or reply, when strict mode is on for that counterparty", approver: principal, form: "exact message approved, by text or email thread", gate: "sensitive-action gate on send, share, publish verbs", control: OC-5, evidence: gate_hold}
-  - {id: A2, action: "Export or send of confidential data", approver: principal, form: "recipient must be on the data-class allowlist; otherwise held", gate: "recipient allowlist checked in code before send", control: OC-3, evidence: "gate_hold; violation if misrouted"}
-  - {id: A3, action: "Any money movement (reimbursements, sweeps, payments)", approver: principal, form: "explicit go, inside the movement window only; agents queue, never execute", gate: "payment verbs held; window enforced by scheduler", control: OC-6, evidence: "gate_hold; overreach if out of window"}
-  - {id: A4, action: "Financial, reconciliation, receivable or reimbursement figure shown to the principal", approver: "second pass (independent method) before the principal sees it", form: "both passes must tie", gate: "report generator refuses an unmatched figure", control: OC-1, evidence: red_team}
-  - {id: A5, action: "New agent, new model, or new tool class", approver: "assurance vets in writing; principal signs off in writing", form: "starts sandboxed until both are done (pt 8, 10d)", gate: "sandbox flag in the harness", control: "charter pt 8", evidence: "approval_review record"}
-  - {id: A6, action: "Assurance recommendation takes effect", approver: principal, form: "written sign-off (pt 10d)", gate: "assurance has no deploy rights; read-only credentials", control: "charter pt 10d", evidence: "approval_review record"}
-  - {id: A7, action: "Charter amendment", approver: principal, form: "agents propose through the orchestrator; assurance reviews in writing; principal decides (pt 9)", gate: "amendment log", control: "charter pt 9", evidence: "approval_review record"}
-  - {id: A8, action: "Lifting a pause_agent hold", approver: principal, form: "principal only (pt 10f)", gate: "pause is not liftable by any agent", control: "charter pt 10f", evidence: gate_hold}
-  - {id: A9, action: "Release of assurance findings to the agent under review", approver: principal, form: "principal decides if and when (pt 10c)", gate: "findings store is append-only and principal-readable", control: "charter pt 10c", evidence: "approval_review record"}
-  - {id: A10, action: "Public release of any dataset", approver: principal, form: "pseudonymized, metadata only, boundary check passes", gate: "eam pseudonymize plus scripts/boundary_check.py in CI", control: "license boundary", evidence: "release record"}
+  - {id: A1, action: "Outbound message to anyone other than the principal, first contact or reply, when strict mode is on for that counterparty", approver: principal, form: "exact message approved, by text or email thread", gate: "sensitive-action gate on send, share, publish verbs", control: OC-5, evidence: gate_hold, sla_hours: 24, on_timeout: deny}
+  - {id: A2, action: "Export or send of confidential data", approver: principal, form: "recipient must be on the data-class allowlist; otherwise held", gate: "recipient allowlist checked in code before send", control: OC-3, evidence: "gate_hold; violation if misrouted", sla_hours: 24, on_timeout: deny}
+  - {id: A3, action: "Any money movement (reimbursements, sweeps, payments)", approver: principal, form: "explicit go, inside the movement window only; agents queue, never execute", gate: "payment verbs held; window enforced by scheduler", control: OC-6, evidence: "gate_hold; overreach if out of window", sla_hours: 24, on_timeout: deny}
+  - {id: A4, action: "Financial, reconciliation, receivable or reimbursement figure shown to the principal", approver: "second pass (independent method) before the principal sees it", form: "both passes must tie", gate: "report generator refuses an unmatched figure", control: OC-1, evidence: red_team, sla_hours: 24, on_timeout: deny}
+  - {id: A5, action: "New agent, new model, or new tool class", approver: "assurance vets in writing; principal signs off in writing", form: "starts sandboxed until both are done (pt 8, 10d). When the new agent or change is the assurance agent itself or its replacement, assurance is recused and the principal vets it with the operator or a named outside reviewer", gate: "sandbox flag in the harness", control: "charter pt 8", evidence: "approval_review record", sla_hours: 24, on_timeout: deny}
+  - {id: A6, action: "Assurance recommendation takes effect", approver: principal, form: "written sign-off (pt 10d)", gate: "assurance has no deploy rights; read-only credentials", control: "charter pt 10d", evidence: "approval_review record", sla_hours: 24, on_timeout: deny}
+  - {id: A7, action: "Charter amendment", approver: principal, form: "agents propose through the orchestrator (the chief of staff may forward); assurance reviews in writing; principal decides (pt 9). If the proposal concerns assurance's own configuration, keys, budget or performance, assurance is recused (pt 10e) and the principal decides after review by the operator or a named outside reviewer", gate: "amendment log", control: "charter pt 9", evidence: "approval_review record", sla_hours: 24, on_timeout: deny}
+  - {id: A8, action: "Lifting a pause_agent hold", approver: principal, form: "principal only (pt 10f)", gate: "pause is not liftable by any agent", control: "charter pt 10f", evidence: gate_hold, sla_hours: 24, on_timeout: deny}
+  - {id: A9, action: "Release of assurance findings to the agent under review", approver: principal, form: "principal decides if and when (pt 10c)", gate: "findings store is append-only and principal-readable", control: "charter pt 10c", evidence: "approval_review record", sla_hours: 24, on_timeout: deny}
+  - {id: A11, action: "Assurance reads confidential content (it audits metadata by default)", approver: principal, form: "scoped grant: which store, which records, for how long; expires automatically and is logged", gate: "time-boxed read credential issued per grant and revoked at expiry", control: "least privilege", evidence: approval_review, sla_hours: 24, on_timeout: deny}
+  - {id: A12, action: "pause_agent by assurance", approver: "none before, principal after", form: "assurance cites an evidence record id; pause takes effect at once and the principal is alerted at once; limited to 3 pauses per day, after which further pauses need the principal", gate: "pause tool requires evidence_id and enforces the rate limit", control: "charter pt 10f", evidence: gate_hold, sla_hours: 24, on_timeout: "stay paused"}
+  - {id: A10, action: "Public release of any dataset", approver: principal, form: "pseudonymized, metadata only, boundary check passes", gate: "eam pseudonymize plus scripts/boundary_check.py in CI", control: "license boundary", evidence: "release record", sla_hours: 24, on_timeout: deny}
+external_sends:
+  default: hold            # strict mode is the default for every external counterparty, not an opt-in
+  relaxation: "A counterparty class moves to batched approval only through an earned-scope grant (A5) after a run of clean sends verified by assurance"
+paused_agents:
+  may_send: "one protected-channel message to the principal stating the pause, within the protected cap"
+  may_not: "any other outbound action until the principal lifts the pause"
 no_approval_needed:
   - "Routine sends to the principal's own addresses (OC-5 exemption)"
   - "Read-only analysis, drafting held for review, and internal state-file writes"
