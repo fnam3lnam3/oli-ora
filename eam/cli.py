@@ -66,7 +66,46 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--task-class", default="general")
     g.add_argument("--risk", default="normal")
 
+    h = sub.add_parser("handoff", help="cross-session handoff log (add | digest | verify)")
+    hs = h.add_subparsers(dest="hcmd", required=True)
+    ha = hs.add_parser("add", help="append a sealed handoff entry")
+    ha.add_argument("--root", default=".")
+    ha.add_argument("--surface", choices=["cloud", "pc", "other"], required=True)
+    ha.add_argument("--session", default="", help="session id or label")
+    ha.add_argument("--kind", choices=["change", "decision", "tool", "skill", "knowledge", "incident", "handoff"],
+                    default="change")
+    ha.add_argument("--status", choices=["done", "partial", "blocked", "superseded"], default="done")
+    ha.add_argument("--what", required=True)
+    ha.add_argument("--why", required=True)
+    for f in ("used", "changes", "ref", "decision", "follow-up", "tag"):
+        ha.add_argument(f"--{f}", action="append", default=[], dest=f.replace("-", "_"))
+    hd = hs.add_parser("digest", help="print the latest entries and open follow-ups")
+    hd.add_argument("--root", default=".")
+    hd.add_argument("-n", type=int, default=8)
+    hd.add_argument("--json", action="store_true")
+    hv = hs.add_parser("verify", help="check schema and hashes of every entry")
+    hv.add_argument("--root", default=".")
+
     a = ap.parse_args(argv)
+    if a.cmd == "handoff":
+        from eam import handoff
+
+        if a.hcmd == "add":
+            try:
+                path = handoff.add(a.root, surface=a.surface, session_id=a.session, kind=a.kind, what=a.what,
+                                   why=a.why, used=a.used, changes=a.changes, refs=a.ref, decisions=a.decision,
+                                   follow_ups=a.follow_up, status=a.status, tags=a.tag)
+            except handoff.HandoffError as x:
+                print(f"rejected: {x}", file=sys.stderr)
+                return 2
+            print(f"wrote {path}")
+            return 0
+        if a.hcmd == "digest":
+            print(handoff.digest(a.root, a.n, a.json))
+            return 0
+        probs = handoff.verify(a.root)
+        print("\n".join(probs) if probs else "ok")
+        return 1 if probs else 0
     if a.cmd == "init":
         from eam.init import parse_specialists, scaffold
 

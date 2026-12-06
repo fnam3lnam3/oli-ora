@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "id": "20261206T192403Z-cloud-added-cross-session-handoff-log-hooks-an",
+  "ts": "2026-12-06T19:24:03Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "handoff",
+  "status": "done",
+  "what": "Added cross-session handoff log, hooks and CLAUDE.md protocol so cloud and PC sessions share context via git",
+  "why": "JN asked that both sessions see each other's changes, tools, skills and rationale in the master account, not local storage",
+  "used": [
+    "git",
+    "Claude Code hooks"
+  ],
+  "changes": [
+    "eam/handoff.py",
+    "handoff/",
+    "scripts/handoff_check.py",
+    ".claude/settings.json",
+    "CLAUDE.md"
+  ],
+  "refs": [
+    "schemas/handoff_entry.schema.json",
+    "handoff/README.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "PC session: git pull branch claude/zen-einstein-ds7j1j, read CLAUDE.md, adopt protocol, push entries",
+    "Add the same CLAUDE.md pointer to sursea-agent-evals and harness repos"
+  ],
+  "tags": [
+    "handoff"
+  ],
+  "sha256": "0d46482f5208892a0b6e2f297c32e57bd4fb345981d9d80e5bfeedc2c99f1601"
+}

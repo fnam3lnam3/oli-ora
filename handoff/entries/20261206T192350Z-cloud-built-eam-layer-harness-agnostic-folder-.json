@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "20261206T192350Z-cloud-built-eam-layer-harness-agnostic-folder-",
+  "ts": "2026-12-06T19:23:50Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Built eam-layer harness-agnostic folder and standard logging plan (eam init/plan/coverage)",
+  "why": "Make EAM portable across harnesses and standardize metrics for shared research",
+  "used": [
+    "pytest",
+    "boundary_check"
+  ],
+  "changes": [
+    "eam-layer/",
+    "eam/standards.py",
+    "eam/init.py"
+  ],
+  "refs": [
+    "oli-ora@0b34b89"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Reconcile eam-layer comms, approvals, segmentation and lessons with PC roster and cost rules"
+  ],
+  "tags": [
+    "eam-layer"
+  ],
+  "sha256": "2dff08568204bea77cdbd0f14058ba837c5bc75b099d5e81e79bb03fac0d1c67"
+}

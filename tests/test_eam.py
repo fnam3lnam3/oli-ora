@@ -715,3 +715,37 @@ def test_approvals_fail_closed_and_cross_family_pairs_are_granted():
     for path in list(root.rglob("*")) + list((root.parent / "protocols").rglob("*")):
         if path.is_file():
             assert ("nation" + "build") not in path.read_text(errors="ignore").lower(), path
+
+
+def test_handoff_roundtrip_and_tamper(tmp_path):
+    from eam import handoff
+
+    p = handoff.add(tmp_path, surface="cloud", session_id="s1", kind="change", what="Added log", why="Share context",
+                    refs=["repo@abc"], follow_ups=["reconcile"])
+    assert handoff.verify(tmp_path) == []
+    assert "Added log" in handoff.digest(tmp_path) and "reconcile" in handoff.digest(tmp_path)
+    e = json.loads(p.read_text())
+    e["what"] = "Edited later"
+    p.write_text(json.dumps(e))
+    assert any("sha256 mismatch" in x for x in handoff.verify(tmp_path))
+
+
+def test_handoff_rejects_secrets_and_bad_fields(tmp_path):
+    from eam import handoff
+
+    with pytest.raises(handoff.HandoffError):
+        handoff.add(tmp_path, surface="pc", session_id="s", kind="change", what="x", why="token: abcdefgh12345")
+    with pytest.raises(handoff.HandoffError):
+        handoff.add(tmp_path, surface="pc", session_id="s", kind="bogus", what="x", why="y")
+    with pytest.raises(handoff.HandoffError):
+        handoff.add(tmp_path, surface="pc", session_id="s", kind="change", what="x" * 500, why="y")
+
+
+def test_handoff_schema_in_sync():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("gs", Path(__file__).parent.parent / "scripts" / "gen_schemas.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    for name, text in m.render().items():
+        assert (Path(__file__).parent.parent / "schemas" / name).read_text() == text

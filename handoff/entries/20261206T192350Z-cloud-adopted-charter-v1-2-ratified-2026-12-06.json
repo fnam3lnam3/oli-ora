@@ -1,0 +1,31 @@
+{
+  "v": 1,
+  "id": "20261206T192350Z-cloud-adopted-charter-v1-2-ratified-2026-12-06",
+  "ts": "2026-12-06T19:23:50Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Adopted Charter v1.2 (ratified 2026-12-06) across oli-ora, evals and Doc",
+  "why": "JN ratified v1.2; all materials must carry the text of record",
+  "used": [
+    "git",
+    "Google Docs API"
+  ],
+  "changes": [
+    "eam-layer/charter/SURSEA-AGENT-CHARTER-v1.2.md",
+    "eam/templates/CHARTER-TEMPLATE.md"
+  ],
+  "refs": [
+    "oli-ora@0b34b89",
+    "sursea-agent-evals@87d9ab7"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [
+    "charter"
+  ],
+  "sha256": "d358ab9b30e1513ee52f56bbbd33dadf603b1c1ed0873d581cec6258b0d1c909"
+}

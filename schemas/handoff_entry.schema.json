@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EAM handoff entry",
+  "description": "Pointers and metadata only. No secrets, client data or content.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\d{8}T\\d{6}Z-(cloud|pc|other)-[a-z0-9-]{1,40}$"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "session": {
+      "type": "object",
+      "required": [
+        "surface",
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "surface": {
+          "enum": [
+            "cloud",
+            "pc",
+            "other"
+          ]
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "kind": {
+      "enum": [
+        "change",
+        "decision",
+        "tool",
+        "skill",
+        "knowledge",
+        "incident",
+        "handoff"
+      ]
+    },
+    "status": {
+      "enum": [
+        "done",
+        "partial",
+        "blocked",
+        "superseded"
+      ]
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "why": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "used": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "changes": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "refs": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "follow_ups": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "string",
+        "maxLength": 300
+      }
+    }
+  },
+  "required": [
+    "v",
+    "id",
+    "ts",
+    "session",
+    "kind",
+    "status",
+    "what",
+    "why",
+    "sha256"
+  ]
+}

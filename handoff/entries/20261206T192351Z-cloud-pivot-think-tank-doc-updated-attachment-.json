@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "20261206T192351Z-cloud-pivot-think-tank-doc-updated-attachment-",
+  "ts": "2026-12-06T19:23:51Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "knowledge",
+  "status": "done",
+  "what": "Pivot think tank Doc updated: Attachment A (charter), Appendix B (EAM code); Enki naming applied",
+  "why": "Kickoff material must match ratified v1.2 and exclude implementation domain",
+  "used": [
+    "Google Docs batchUpdate"
+  ],
+  "changes": [],
+  "refs": [
+    "https://docs.google.com/document/d/17qdqCKr9tHBMIhk37oPnjZ8z47pt7DKibUVPMhMGDhE/edit",
+    "oli-ora@cb4cb30"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Chief of Staff first name to be chosen by JN"
+  ],
+  "tags": [
+    "doc"
+  ],
+  "sha256": "1f4af5654a9301a4d4921dc47c6b0389990850138109840adcdbf298610a96d6"
+}

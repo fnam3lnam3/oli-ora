@@ -63,8 +63,30 @@ def orgchart() -> dict:
     }
 
 
+def handoff_schema() -> dict:
+    from eam import handoff as h
+
+    sl = lambda cap: {"type": "array", "maxItems": cap, "items": {"type": "string", "maxLength": h.ITEM_CAP}}  # noqa: E731
+    props = {
+        "v": {"const": h.SCHEMA_VERSION}, "id": {"type": "string", "pattern": h.ID_RE.pattern},
+        "ts": {"type": "string", "format": "date-time"},
+        "session": {"type": "object", "required": ["surface", "id"], "additionalProperties": False,
+                    "properties": {"surface": {"enum": list(h.SURFACES)}, "id": {"type": "string"}}},
+        "kind": {"enum": list(h.KINDS)}, "status": {"enum": list(h.STATUSES)},
+        "what": {"type": "string", "minLength": 1, "maxLength": h.CAPS["what"]},
+        "why": {"type": "string", "minLength": 1, "maxLength": h.CAPS["why"]},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    }
+    props.update({k: sl(c) for k, c in h.LIST_CAPS.items()})
+    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "title": "EAM handoff entry",
+            "description": "Pointers and metadata only. No secrets, client data or content.",
+            "type": "object", "additionalProperties": False, "properties": props,
+            "required": ["v", "id", "ts", "session", "kind", "status", "what", "why", "sha256"]}
+
+
 def render() -> dict[str, str]:
     return {
+        "handoff_entry.schema.json": json.dumps(handoff_schema(), indent=2) + "\n",
         "telemetry_event.schema.json": json.dumps(telemetry(), indent=2) + "\n",
         "org_chart.schema.json": json.dumps(orgchart(), indent=2) + "\n",
     }

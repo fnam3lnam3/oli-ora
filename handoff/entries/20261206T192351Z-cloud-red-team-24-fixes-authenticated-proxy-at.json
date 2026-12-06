@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "20261206T192351Z-cloud-red-team-24-fixes-authenticated-proxy-at",
+  "ts": "2026-12-06T19:23:51Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Red team: 24 fixes (authenticated proxy, atomic budget reservation, enforced point 8, token-only telemetry); 10 residual risks R1-R10 documented",
+  "why": "JN requested red team of integration, permissioning and data-access gaps",
+  "used": [
+    "pytest (50 tests)"
+  ],
+  "changes": [
+    "eam/governor.py",
+    "eam/proxy.py",
+    "eam/telemetry.py"
+  ],
+  "refs": [
+    "eam-layer/security/RED-TEAM-2026-12-06.md",
+    "oli-ora@b7bb920"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Public release needs redaction pass (R8) and genericized evals exporter (R10)"
+  ],
+  "tags": [
+    "security"
+  ],
+  "sha256": "462d3ad39691ea197f77e4fd92c4e4802e58e72e2a65493077e7e10b2ac6deab"
+}
