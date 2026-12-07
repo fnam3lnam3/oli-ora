@@ -53,13 +53,16 @@ a { color: #9dffb8; }
 .run .vmain { top: 0; left: 50%; height: 100%; width: auto; aspect-ratio: 9 / 16; transform: translateX(-50%); object-fit: cover; will-change: opacity, filter, transform; }
 .run .shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 40%, #07110acc 100%), linear-gradient(#07110a 0, transparent 22%, transparent 78%, #07110a 100%); pointer-events: none; }
 .run .lines { position: absolute; inset: 0; pointer-events: none; }
-.run .line { position: absolute; max-width: min(340px, 36vw); font-size: clamp(1rem, 1.4vw, 1.25rem); font-style: italic; color: #f4fbf2; text-shadow: 0 2px 16px #000, 0 0 3px #000; opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
+.run .line { position: absolute; max-width: min(440px, 40vw); line-height: 1.5; font-size: clamp(1rem, 1.4vw, 1.25rem); font-style: italic; color: #f4fbf2; text-shadow: 0 2px 16px #000, 0 0 3px #000; opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .8s; }
 .run .line.in { opacity: 1; transform: none; }
+.run .line .indent { display: inline-block; padding-left: 2.5em; }
+.run .line cite { display: block; margin-top: .8rem; font-style: normal; font-family: var(--mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: #9dffb8; }
+.run .line cite i { font-style: italic; letter-spacing: .1em; }
 .run .line b { display: block; font-style: normal; font-family: var(--mono); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: #9dffb8; margin-bottom: .4rem; }
 .run .l1 { left: clamp(1rem, 6vw, 6rem); top: 22%; } .run .l2 { right: clamp(1rem, 6vw, 6rem); top: 48%; text-align: right; } .run .l3 { left: clamp(1rem, 6vw, 6rem); bottom: 14%; }
 .run .sound { position: absolute; z-index: 5; right: clamp(1rem, 3vw, 2rem); bottom: 1.4rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #f4fbf2; background: #07110acc; border: 1px solid #9dffb866; padding: .7rem 1rem; cursor: pointer; opacity: 0; transition: opacity .6s; }
 .run .sound.show { opacity: 1; } .run .sound:hover, .run .sound:focus-visible { background: #9dffb822; }
-@media (max-width: 760px) { .run .vmain { width: 100%; left: 0; transform: none; } .run .line { max-width: 70vw; } .run .l2 { top: 40%; } }
+@media (max-width: 760px) { .run .vmain { width: 100%; left: 0; transform: none; } .run .line { max-width: 92vw; font-size: .86rem; } .run .line .indent { padding-left: 1.5em; } .run .l1, .run .l3 { left: 4vw; } .run .l2 { right: 4vw; top: 40%; } }
 @media (prefers-reduced-motion: reduce) { .run { height: 100vh; } }
 .after { max-width: 1100px; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
 @media (max-width: 820px) { .after { grid-template-columns: 1fr; } }
@@ -100,10 +103,10 @@ a { color: #9dffb8; }
     <video class="vbg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1" poster="../assets/video/trail-run-poster.jpg"><source src="../assets/video/trail-run.mp4" type="video/mp4"></video>
     <video class="vmain" id="vmain" loop playsinline preload="auto" poster="../assets/video/trail-run-poster.jpg" aria-label="A runner's-eye view of a narrow dirt trail winding over a leaf-covered hillside"><source src="../assets/video/trail-run.mp4" type="video/mp4"></video>
     <div class="shade" aria-hidden="true"></div>
-    <div class="lines" aria-hidden="true">
-      <p class="line l1"><b>Mile one</b>The trail does not care about your calendar.</p>
-      <p class="line l2"><b>Mile four</b>Every switchback is a small argument you lose to the hill.</p>
-      <p class="line l3"><b>Mile nine</b>Somewhere past the third ridge, the cities fall away and only the line remains.</p>
+    <div class="lines">
+      <p class="line l1">Would it have been worth while,<br>To have bitten off the matter with a smile,<br>To have squeezed the universe into a ball</p>
+      <p class="line l2">To roll it towards some overwhelming question,<br>To say: “I am Lazarus, come from the dead,<br>Come back to tell you all, I shall tell you all”—</p>
+      <p class="line l3">If one, settling a pillow by her head<br><span class="indent">Should say: “That is not what I meant at all;</span><br><span class="indent">That is not it, at all.”</span><cite>T.S. Eliot, <i>The Love Song of J. Alfred Prufrock</i></cite></p>
     </div>
     <button class="sound" id="sound" type="button" aria-pressed="false">Sound on</button>
   </div>
