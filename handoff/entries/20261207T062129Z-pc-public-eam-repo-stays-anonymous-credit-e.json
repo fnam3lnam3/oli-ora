@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "20261207T062129Z-pc-public-eam-repo-stays-anonymous-credit-e",
+  "ts": "2026-12-07T06:21:29Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Public EAM repo stays anonymous: credit 'EAM contributors', no personal or firm names",
+  "why": "Principal's decision 12/7",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "github eam-toolkit@main"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "ca2e740c8d9a8f7c02a12e0fc80692caec153a9008477cc7c629e2e78c0ab3e7"
+}
