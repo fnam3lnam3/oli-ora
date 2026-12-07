@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T092311Z-pc-pivot-doc-new-early-section-eam-simbiot-",
+  "ts": "2026-12-07T09:23:11Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "knowledge",
+  "status": "done",
+  "what": "PIVOT Doc: new early section 'EAM Simbiot Community Core Fundamentals' (draft status, 13 numbered points) after the Simbiot key term, with a link to the public eam-toolkit repo",
+  "why": "Principal's direction 12/7",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "https://docs.google.com/document/d/17qdqCKr9tHBMIhk37oPnjZ8z47pt7DKibUVPMhMGDhE/edit"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Update the Doc's draft status once the principal adopts the fundamentals"
+  ],
+  "tags": [],
+  "sha256": "e49166dece5f02f693cc7aa96f69ee5bcd80a4fce700d4cd48fc44322aff3e3c"
+}
