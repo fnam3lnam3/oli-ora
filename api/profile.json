@@ -33,12 +33,12 @@
       "url": "https://nationbuilder.pro"
     },
     {
-      "name": "Mosaic Zipper",
+      "name": "MOSAIC IAM + ROLM",
       "kind": "provisional patent application",
       "status": "experiment"
     },
     {
-      "name": "ROLM",
+      "name": "ZIPPER Permissioning + ROLM",
       "kind": "provisional patent application",
       "status": "experiment"
     },
@@ -72,12 +72,16 @@
       "url": "https://bit.camp"
     },
     {
-      "name": "PIVoT",
-      "role": "Board"
+      "name": "PIVOT",
+      "description": "AI policy think tank and research lab",
+      "role": "Board",
+      "url": "https://thepivot.org/about"
     },
     {
       "name": "Dare to Dream",
-      "role": "Board"
+      "description": "Workforce training and empowerment programs",
+      "role": "Board",
+      "url": "https://www.idaretodream.org/"
     },
     {
       "name": "Hackathon legal clinics (Bitcamp, HackGT, Technica)",
@@ -194,8 +198,8 @@
   "research": [
     {
       "name": "Paleoflora Research Grant",
-      "role": "Fellow",
-      "outcome": "Helped discover Lepidodendron viroyensis",
+      "role": "Undergraduate research fellow",
+      "outcome": "Helped discover a new fossil lycopsid from Viroy, Peru (field name Lepidodendron viroyensis, renamed for publication)",
       "url": "https://juliananeelbauer.com/worlds/quarry.html#lepidodendron"
     },
     {

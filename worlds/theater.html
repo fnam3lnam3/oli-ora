@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Green Room | Juliana Neelbauer</title>
+<title>Green Room | Juliana Neelbauer</title>
 <meta name="description" content="Theater and the stage in the life of Juliana Neelbauer: from Pinocchio to Penn&#x27;s Arts House, UTV13, Social Matchbox, and the lecture hall.">
 <meta name="author" content="Juliana Neelbauer">
 <meta name="theme-color" content="#3a2410">
 <link rel="canonical" href="https://juliananeelbauer.com/worlds/theater.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Green Room | Juliana Neelbauer">
+<meta property="og:title" content="Green Room | Juliana Neelbauer">
 <meta property="og:description" content="Theater and the stage in the life of Juliana Neelbauer: from Pinocchio to Penn&#x27;s Arts House, UTV13, Social Matchbox, and the lecture hall.">
 <meta property="og:url" content="https://juliananeelbauer.com/worlds/theater.html">
 <meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
@@ -33,28 +33,28 @@ a { color: #ffd089; }
 .bulbs { position: absolute; inset: -40px; pointer-events: none; z-index: 4; }
 .bulbs i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fffbe8, #ffd88a 50%, #c98a2a); box-shadow: 0 0 18px 6px #ffcf7a99, 0 0 50px 10px #ffb14a44; }
 .bulbs i.out { background: #6b5a40; box-shadow: none; }
-.snaps { position: absolute; inset: 0; padding: 4% 4%; display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; gap: 3%; z-index: 2; }
-.snap { all: unset; cursor: pointer; position: relative; background: #f4f1ea; padding: 5px 5px 16px; box-shadow: 0 4px 10px #0009; transform: rotate(var(--r)); transition: transform .3s, z-index 0s; }
-.snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.35); z-index: 5; }
+.snaps { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.reflection { position: absolute; left: 27%; width: 46%; bottom: 0; height: 100%; object-fit: cover; object-position: center 22%; z-index: 1;
+  -webkit-mask-image: radial-gradient(ellipse 62% 78% at 50% 50%, #000 66%, #0000 100%); mask-image: radial-gradient(ellipse 62% 78% at 50% 50%, #000 66%, #0000 100%); }
+.reflection[hidden] { display: none; }
+/* old prints tucked around the glass: aged paper, lifted and curled corners */
+.snap { all: unset; box-sizing: border-box; cursor: pointer; pointer-events: auto; position: absolute; width: 14.5%; transform: rotate(var(--r)); transition: transform .3s; }
+.snap::before, .snap::after { content: ""; position: absolute; z-index: -1; bottom: 7px; width: 44%; height: 22%; box-shadow: 0 10px 9px #000d; }
+.snap::before { left: 5%; transform: rotate(-6deg) skewX(-8deg); } .snap::after { right: 5%; transform: rotate(6deg) skewX(8deg); }
+.snap .paper { display: block; position: relative; padding: 6% 6% 3%; border-radius: 2px 3px 16px 4px / 2px 3px 9px 7px;
+  background: radial-gradient(ellipse 45% 30% at 0% 100%, #fffdf2 0, #cdbd98 45%, #0000 70%), radial-gradient(ellipse 30% 22% at 100% 0%, #fffaf0 0, #c9b68c 50%, #0000 72%), linear-gradient(140deg, #efe4c8, #e2d2ac 60%, #cdb98c);
+  box-shadow: 0 2px 5px #0008, inset 0 0 14px #8a6a3466; }
+.snap .paper::after { content: ""; position: absolute; right: 0; bottom: 0; width: 17%; aspect-ratio: 1; background: linear-gradient(315deg, #2a1a0c 0 46%, #8d7a55 50%, #fbf3dc 66%, #d8c699 100%); border-top-left-radius: 70%; box-shadow: -3px -3px 5px #0005; }
+.snap figure.slot { aspect-ratio: 4/3; background: radial-gradient(ellipse at 45% 40%, #b49c74, #7d6544 60%, #4c3a26); filter: sepia(.45) contrast(.94) saturate(.8); }
+.snap figure.slot.missing::after { content: ""; position: absolute; inset: 0; padding: 0; border: 0; background: radial-gradient(ellipse at 50% 45%, #0000 45%, #1c120899 100%); }
+.snap figure.slot::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: .35; mix-blend-mode: multiply; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.snap .cap { display: block; text-align: center; font-family: "Snell Roundhand", "Apple Chancery", var(--serif); font-size: clamp(.45rem, .75vw, .68rem); color: #3c2c18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-top: 2px; }
+.snap:hover, .snap:focus-visible { transform: rotate(0) scale(1.5); z-index: 5; }
 .snap:focus-visible { outline: 2px solid #ffd089; }
-.snap::before { content: ""; position: absolute; top: -7px; left: 50%; width: 38%; height: 12px; transform: translateX(-50%) rotate(-3deg); background: #f3e7b8cc; box-shadow: 0 1px 2px #0003; }
-.snap figure.slot { height: 100%; }
-.snap span { position: absolute; bottom: 2px; left: 0; right: 0; text-align: center; font-family: "Marker Felt", "Comic Sans MS", var(--sans); font-size: .55rem; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; }
-figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index: 2; }
-.corner.tl { left: -3%; top: -4%; transform: rotate(-12deg); } .corner.br { right: -3%; bottom: -5%; transform: rotate(10deg); }
-.corner.tr { right: -2%; top: -5%; transform: rotate(8deg); } .corner.bl { left: -2%; bottom: -4%; transform: rotate(-7deg); }
 
-
-.portrait-pin { all: unset; cursor: pointer; position: absolute; right: -9%; bottom: -16%; width: 27%; z-index: 6; background: #f8f4ea; padding: 7px 7px 26px; box-shadow: 0 18px 36px #000c; transform: rotate(3.5deg); transition: transform .35s var(--ease); }
-.portrait-pin:hover, .portrait-pin:focus-visible { transform: rotate(0) scale(1.06); }
-.portrait-pin:focus-visible { outline: 2px solid #ffd089; outline-offset: 4px; }
-.portrait-pin::before { content: ""; position: absolute; top: -9px; left: 50%; width: 40%; height: 15px; transform: translateX(-50%) rotate(-2deg); background: #f3e7b8cc; box-shadow: 0 1px 2px #0003; }
-.portrait-pin figure.slot { aspect-ratio: 3/4; }
-.portrait-pin span { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-family: "Marker Felt", "Comic Sans MS", var(--sans); font-size: .72rem; color: #333; }
-@media (max-width: 700px) { .portrait-pin { right: -4%; bottom: -22%; width: 34%; } }
 .table-items { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4%; display: flex; gap: 2.4rem; align-items: flex-end; z-index: 6; }
-.charm { all: unset; cursor: pointer; opacity: .75; transition: opacity .3s, transform .3s; }
-.charm:hover, .charm:focus-visible { opacity: 1; transform: translateY(-4px); }
+.charm { all: unset; cursor: pointer; opacity: 1; filter: drop-shadow(0 6px 6px #000b); transition: opacity .3s, transform .3s; }
+.charm:hover, .charm:focus-visible { filter: drop-shadow(0 8px 8px #000c) brightness(1.12); transform: translateY(-4px); }
 .charm:focus-visible { outline: 1px dashed #ffd089; outline-offset: 4px; }
 .charm svg { display: block; }
 
@@ -79,13 +79,13 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
 .callboard { position: absolute; right: 12%; top: 18%; width: 260px; background: #6b4a2a; padding: 14px; border: 6px solid #3a2410; box-shadow: 0 10px 30px #000a; transform: rotate(1.5deg); }
 .callboard div { background: #fff8e6; color: #222; padding: .6rem; font-size: .78rem; margin-bottom: 8px; font-family: var(--mono); }
 .side-note { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); font-style: italic; font-size: .92rem; opacity: .8; text-align: center; width: 80%; }
-@media (max-width: 700px) { .turn { top: auto; bottom: 1rem; transform: none; writing-mode: horizontal-tb; padding: .7rem 1rem; } .turn.l { transform: none; } .table-items { bottom: 5.5rem; } .mirror-wrap { width: 88vw; top: 60%; } .title-card { top: 3.6rem; } .title-card p { display: none; } .snaps { grid-template-columns: repeat(3, 1fr); } .title-card { max-width: 70vw; } .call { display: none; } .corner { width: 20%; } }
+@media (max-width: 700px) { .turn { top: auto; bottom: 1rem; transform: none; writing-mode: horizontal-tb; padding: .7rem 1rem; } .turn.l { transform: none; } .table-items { bottom: 5.5rem; } .mirror-wrap { width: 88vw; top: 60%; } .title-card { top: 3.6rem; } .title-card p { display: none; } .snap { width: 18%; } .snap .cap { display: none; } .mirror { aspect-ratio: 4/3.4; } .title-card { max-width: 70vw; } .call { display: none; } }
 </style>
 </head>
 <body class="world world-theater">
 <a class="skip" href="#main">Skip to content</a>
 <header class="world-bar">
-  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <a class="return" href="../index.html" title="Return to the hill (press H)">Hill</a>
   <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
 </header>
 <main id="main">
@@ -107,23 +107,19 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
       <div class="mirror-wrap">
         <div class="bulbs" id="bulbs" aria-hidden="true"></div>
         <div class="mirror">
+          <img class="reflection" src="../assets/photos/theater/me-in-mirror.jpg" alt="Juliana smiling in the dressing-room mirror, in a blue and gold period bodice with lace sleeves, before the powdered wig goes on" onerror="this.hidden=true">
           <div class="snaps" id="snaps"></div>
-          <button class="portrait-pin" id="pin" aria-label="Open portraits from the dressing table"><figure class="slot" data-slot="theater/dressing-table-1.jpg" data-label="At the dressing table" data-alt="Smiling at the dressing table in a blue and gold period costume, vanity bulbs glowing behind"></figure><span>five minutes</span></button>
-          <figure class="slot corner tl" data-slot="theater/date-1.jpg" data-label="Date night"></figure>
-          <figure class="slot corner br" data-slot="theater/date-2.jpg" data-label="Date night"></figure>
-          <figure class="slot corner tr" data-slot="theater/date-3.jpg" data-label="Date night"></figure>
-          <figure class="slot corner bl" data-slot="theater/date-4.jpg" data-label="Date night"></figure>
         </div>
       </div>
-      <div class="table-items" aria-label="Three small charms on the dressing table">
-        <a class="charm" href="https://www.youtube.com/results?search_query=Try+to+Remember+The+Fantasticks+original+cast" target="_blank" rel="noopener" aria-label="A fallen leaf" title="Try to remember the kind of September...">
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3 C27 8 30 20 18 31 C6 22 7 9 17 3Z" fill="#c8641e"/><path d="M17 5 L18 31 M17 14 L23 11 M17 20 L11 16 M18 25 L23 22" stroke="#7a3410" stroke-width="1.2" fill="none"/></svg>
+      <div class="table-items" aria-label="Three gold amulets on the dressing table">
+        <a class="charm" href="https://www.youtube.com/results?search_query=Try+to+Remember+The+Fantasticks+original+cast" target="_blank" rel="noopener" aria-label="A gold amulet with a fallen leaf" title="Try to remember the kind of September...">
+          <svg width="58" height="70" viewBox="0 0 58 70" aria-hidden="true"><defs><radialGradient id="g0" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff1bd"/><stop offset=".38" stop-color="#d9b35c"/><stop offset=".72" stop-color="#a67a2c"/><stop offset="1" stop-color="#5c4012"/></radialGradient></defs><ellipse cx="29" cy="9" rx="5" ry="7" fill="none" stroke="url(#g0)" stroke-width="3"/><circle cx="29" cy="41" r="27" fill="url(#g0)"/><circle cx="29" cy="41" r="23.5" fill="none" stroke="#6e4e18" stroke-width="1"/><circle cx="29" cy="41" r="25.4" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 4.2"/><g transform="translate(.9 1)" opacity=".85"><path d="M29 24C39 30 43 43 30 55C17 45 19 32 29 24Z" fill="#5a3d10"/><path d="M29 29L30 60M29.3 38L35 34M29.5 45L22 40M29.8 50L35 46" fill="none" stroke="#8a6420" stroke-width="1.2"/></g><g transform="translate(-.5 -.6)"><path d="M29 24C39 30 43 43 30 55C17 45 19 32 29 24Z" fill="#f8dd92"/><path d="M29 29L30 60M29.3 38L35 34M29.5 45L22 40M29.8 50L35 46" fill="none" stroke="#8a6420" stroke-width="1.2"/></g></svg>
         </a>
-        <a class="charm" href="https://www.youtube.com/results?search_query=Lempicka+Broadway+cast+recording+Speed" target="_blank" rel="noopener" aria-label="A chrome roadster" title="Art Deco, at speed">
-          <svg width="52" height="26" viewBox="0 0 52 26" aria-hidden="true"><path d="M3 18 C6 10 16 8 24 8 L34 9 C40 10 46 13 49 18 Z" fill="#2a8a8a"/><path d="M18 9 L22 4 L32 5 L35 9Z" fill="#9adada"/><circle cx="13" cy="19" r="4.5" fill="#111"/><circle cx="40" cy="19" r="4.5" fill="#111"/><path d="M0 12 H8 M0 15 H5" stroke="#ffd089" stroke-width="1.2"/></svg>
+        <a class="charm" href="https://www.youtube.com/results?search_query=Lempicka+Broadway+cast+recording+Speed" target="_blank" rel="noopener" aria-label="A gold amulet with an industrial machine gear" title="Lempicka: art in the age of the machine">
+          <svg width="58" height="70" viewBox="0 0 58 70" aria-hidden="true"><defs><radialGradient id="g1" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff1bd"/><stop offset=".38" stop-color="#d9b35c"/><stop offset=".72" stop-color="#a67a2c"/><stop offset="1" stop-color="#5c4012"/></radialGradient></defs><ellipse cx="29" cy="9" rx="5" ry="7" fill="none" stroke="url(#g1)" stroke-width="3"/><circle cx="29" cy="41" r="27" fill="url(#g1)"/><circle cx="29" cy="41" r="23.5" fill="none" stroke="#6e4e18" stroke-width="1"/><circle cx="29" cy="41" r="25.4" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 4.2"/><g transform="translate(.9 1)" opacity=".85"><path d="M41.04 37.63 L45.80 38.38 L45.80 43.62 L41.04 44.37 L40.72 45.34 L44.13 48.75 L41.05 52.99 L36.75 50.80 L35.93 51.40 L36.68 56.16 L31.70 57.78 L29.51 53.49 L28.49 53.49 L26.30 57.78 L21.32 56.16 L22.07 51.40 L21.25 50.80 L16.95 52.99 L13.87 48.75 L17.28 45.34 L16.96 44.37 L12.20 43.62 L12.20 38.38 L16.96 37.63 L17.28 36.66 L13.87 33.25 L16.95 29.01 L21.25 31.20 L22.07 30.60 L21.32 25.84 L26.30 24.22 L28.49 28.51 L29.51 28.51 L31.70 24.22 L36.68 25.84 L35.93 30.60 L36.75 31.20 L41.05 29.01 L44.13 33.25 L40.72 36.66Z" fill="#5a3d10"/><circle cx="29" cy="41" r="7.5" fill="#9a7128"/><circle cx="29" cy="41" r="3" fill="#5a3d10"/></g><g transform="translate(-.5 -.6)"><path d="M41.04 37.63 L45.80 38.38 L45.80 43.62 L41.04 44.37 L40.72 45.34 L44.13 48.75 L41.05 52.99 L36.75 50.80 L35.93 51.40 L36.68 56.16 L31.70 57.78 L29.51 53.49 L28.49 53.49 L26.30 57.78 L21.32 56.16 L22.07 51.40 L21.25 50.80 L16.95 52.99 L13.87 48.75 L17.28 45.34 L16.96 44.37 L12.20 43.62 L12.20 38.38 L16.96 37.63 L17.28 36.66 L13.87 33.25 L16.95 29.01 L21.25 31.20 L22.07 30.60 L21.32 25.84 L26.30 24.22 L28.49 28.51 L29.51 28.51 L31.70 24.22 L36.68 25.84 L35.93 30.60 L36.75 31.20 L41.05 29.01 L44.13 33.25 L40.72 36.66Z" fill="#f8dd92"/><circle cx="29" cy="41" r="7.5" fill="#9a7128"/><circle cx="29" cy="41" r="3" fill="#f8dd92"/></g></svg>
         </a>
-        <a class="charm" href="https://www.youtube.com/results?search_query=Water+for+Elephants+Broadway+Wild" target="_blank" rel="noopener" aria-label="A small elephant" title="Wild">
-          <svg width="40" height="32" viewBox="0 0 40 32" aria-hidden="true"><path d="M8 12 C8 5 16 3 22 4 C30 5 34 10 34 16 L34 27 L29 27 L29 21 L17 21 L17 27 L12 27 L12 19 C9 19 6 22 6 27 L3 27 C3 20 6 16 8 15Z" fill="#9a8f86"/><path d="M14 8 C10 8 9 13 12 15" fill="#b5aba2"/><circle cx="12" cy="10" r="1" fill="#222"/><path d="M34 14 L38 18" stroke="#9a8f86" stroke-width="1.6"/></svg>
+        <a class="charm" href="https://www.youtube.com/results?search_query=Water+for+Elephants+Broadway+Wild" target="_blank" rel="noopener" aria-label="A gold amulet with a small elephant" title="Wild">
+          <svg width="58" height="70" viewBox="0 0 58 70" aria-hidden="true"><defs><radialGradient id="g2" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff1bd"/><stop offset=".38" stop-color="#d9b35c"/><stop offset=".72" stop-color="#a67a2c"/><stop offset="1" stop-color="#5c4012"/></radialGradient></defs><ellipse cx="29" cy="9" rx="5" ry="7" fill="none" stroke="url(#g2)" stroke-width="3"/><circle cx="29" cy="41" r="27" fill="url(#g2)"/><circle cx="29" cy="41" r="23.5" fill="none" stroke="#6e4e18" stroke-width="1"/><circle cx="29" cy="41" r="25.4" fill="none" stroke="#ffe9a8" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0 4.2"/><g transform="translate(.9 1)" opacity=".85"><path d="M18 38C18 31 25 29 31 30C39 31 43 36 43 42V53H39V47H28V53H24V45C21 45 19 48 19 53H16C16 46 17 42 18 41Z" fill="#5a3d10"/><path d="M24 33C20 34 20 40 23 41" fill="none" stroke="#8a6420" stroke-width="1.4"/><circle cx="21.5" cy="36" r="1.1" fill="#6e4e18"/><path d="M43 40L46 45" stroke="#5a3d10" stroke-width="1.6" fill="none"/></g><g transform="translate(-.5 -.6)"><path d="M18 38C18 31 25 29 31 30C39 31 43 36 43 42V53H39V47H28V53H24V45C21 45 19 48 19 53H16C16 46 17 42 18 41Z" fill="#f8dd92"/><path d="M24 33C20 34 20 40 23 41" fill="none" stroke="#8a6420" stroke-width="1.4"/><circle cx="21.5" cy="36" r="1.1" fill="#6e4e18"/><path d="M43 40L46 45" stroke="#f8dd92" stroke-width="1.6" fill="none"/></g></svg>
         </a>
       </div>
     </div>
@@ -132,6 +128,7 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
     <div class="panel" aria-label="To your right: the call board and more of the cast">
       <div class="callboard">
         <div><b>NOTICE</b><br>Friends&rsquo; upcoming shows are taped to the mirror. Go see them.</div>
+        <div><b><a href="https://www.atlantaopera.org/person/john-arnold/" target="_blank" rel="noopener" style="color:inherit">JOHN ARNOLD &#8599;</a></b><br>Atlanta opera baritone, writer, actor, editor, multi-instrumentalist.</div>
         <div>Notes after the show. Do not touch the props table.</div>
         <div>Whoever took the ghost light: we know.</div>
       </div>
@@ -144,7 +141,7 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
   </div>
 
   <div class="title-card">
-    <div class="eyebrow">IX. The Green Room</div>
+    <div class="eyebrow">IX. Green Room</div>
     <h1>Five minutes to places</h1>
     <p>Before I argued for clients I played Pinocchio, a puppet who wanted to be accountable for his own actions. The theme has followed me. Turn from the mirror to either side; the room is busy.</p>
   </div>
@@ -153,10 +150,10 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
   <button class="turn r" id="turnR">Turn right</button>
 </section>
 </main>
-<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="music.html" style="text-decoration:none">&larr; The Floor</a><a href="trails.html" style="text-decoration:none">The Forest &rarr;</a></nav>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="music.html" style="text-decoration:none">&larr; Floor</a><a href="trails.html" style="text-decoration:none">Forest &rarr;</a></nav>
 <footer class="colophon">
   <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
-  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+  <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
 <script>
@@ -175,22 +172,18 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
     ["friend-show-1.jpg", "A friend's upcoming show", "Go see it."]
   ];
   var wrap = document.getElementById("snaps");
+  /* [x, y] in % of the mirror; negative x is measured from the right. The middle stays clear for her reflection. */
+  var SPOTS = [[2,3],[17,9],[1,36],[16,43],[6,70],[-2,4],[-17,10],[-1,37],[-16,44],[-6,70]];
   snaps.forEach(function (s, i) {
-    var b = document.createElement("button"); b.className = "snap"; b.style.setProperty("--r", (((i * 37) % 11) - 5) + "deg");
+    var b = document.createElement("button"); b.className = "snap"; b.style.setProperty("--r", (((i * 37) % 11) - 5) + "deg"); var p = SPOTS[i]; b.style[p[0] < 0 ? "right" : "left"] = Math.abs(p[0]) + "%"; b.style.top = p[1] + "%";
     b.setAttribute("aria-label", s[1]);
-    b.innerHTML = '<figure class="slot" data-slot="theater/' + s[0] + '" data-label="' + s[1] + '"></figure><span>' + s[1] + '</span>';
+    b.innerHTML = '<span class="paper"><figure class="slot" data-slot="theater/' + s[0] + '" data-label="' + s[1] + '"></figure><span class="cap">' + s[1] + '</span></span>';
     b.addEventListener("click", function () {
       JN.openLightbox('<figure class="slot" style="width:min(80vw,820px);aspect-ratio:4/3" data-slot="theater/' + s[0] + '" data-label="' + s[1] + '"></figure><h2 style="margin:.8rem 0 .2rem">' + s[1] + '</h2><p>' + s[2] + '</p>');
     });
     wrap.appendChild(b);
   });
   JN.hydrateSlots(wrap);
-
-  document.getElementById("pin").addEventListener("click", function () {
-    var g = '<h2 style="margin:0 0 .6rem">Five minutes to places</h2><div class="lb-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">';
-    [1, 2, 3].forEach(function (n) { g += '<figure class="slot" style="aspect-ratio:3/4" data-slot="theater/dressing-table-' + n + '.jpg" data-label="Dressing table ' + n + '" data-alt="Portrait at the dressing table in costume"></figure>'; });
-    JN.openLightbox(g + "</div>");
-  });
 
   /* vanity bulbs around the mirror, one of them out, as is tradition */
   var bulbs = document.getElementById("bulbs");

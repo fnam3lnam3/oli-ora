@@ -22,6 +22,7 @@ body { --bar-ink: #1b1a17; }
 @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
 .portrait { position: sticky; top: 5rem; align-self: start; }
 .portrait figure.slot { aspect-ratio: 4/5; }
+.portrait figure.slot img { object-position: center top; }
 .portrait p { font-family: var(--mono); font-size: .72rem; margin-top: .6rem; opacity: .7; }
 .story { max-width: 62ch; }
 .story .lede { font-size: 1.22em; line-height: 1.5; }
@@ -36,13 +37,13 @@ body { --bar-ink: #1b1a17; }
 <body class="world world-about">
 <a class="skip" href="#main">Skip to content</a>
 <header class="world-bar">
-  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <a class="return" href="../index.html" title="Return to the hill (press H)">Hill</a>
   <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
   <aside class="portrait">
-    <figure class="slot" data-slot="about/portrait.jpg" data-label="Portrait"></figure>
+    <figure class="slot" data-slot="about/portrait.jpg" data-label="Portrait" data-alt="Sepia portrait of Juliana Neelbauer with arms folded and a slight closed-mouth smile"></figure>
     <p>Pictured: a person, not a persona.</p>
   </aside>
   <article class="story">
@@ -88,7 +89,7 @@ body { --bar-ink: #1b1a17; }
 
 <footer class="colophon">
   <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
-  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+  <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
 

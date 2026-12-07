@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Night Shift | Juliana Neelbauer</title>
+<title>Night Shift | Juliana Neelbauer</title>
 <meta name="description" content="Amateur radio station KB3TAG, mesh networks, and remote sensing: a rig by the window under Orion.">
 <meta name="author" content="Juliana Neelbauer">
 <meta name="theme-color" content="#050816">
 <link rel="canonical" href="https://juliananeelbauer.com/worlds/radio.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Night Shift | Juliana Neelbauer">
+<meta property="og:title" content="Night Shift | Juliana Neelbauer">
 <meta property="og:description" content="Amateur radio station KB3TAG, mesh networks, and remote sensing: a rig by the window under Orion.">
 <meta property="og:url" content="https://juliananeelbauer.com/worlds/radio.html">
 <meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
@@ -20,19 +20,34 @@
 body { background: #050816; color: #dde3f2; --bar-ink: #dde3f2; }
 a { color: #8fd3ff; }
 .wrap { max-width: 1200px; margin: 0 auto; padding: 5rem clamp(.6rem, 3vw, 2rem) 2rem; }
-.panel { position: relative; border: 6px solid #f2f2f2; outline: 3px solid #000; box-shadow: 0 0 0 9px #000, 0 30px 80px #000; background: #070b18; overflow: hidden; }
+.panel { position: relative; margin: 0; background: #040a1f; overflow: hidden; box-shadow: 0 30px 80px #000; border-radius: 4px; }
 .panel svg { display: block; width: 100%; height: auto; }
-.panel::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle, #ffffff10 1px, transparent 1.4px); background-size: 5px 5px; mix-blend-mode: screen; }
-.knob { transform-box: fill-box; transform-origin: center; animation: tune 14s ease-in-out infinite; }
-.wrist { transform-box: view-box; transform-origin: 862px 520px; animation: wrist 14s ease-in-out infinite; }
-@keyframes tune { 0%,100% { transform: rotate(-35deg); } 50% { transform: rotate(40deg); } }
-@keyframes wrist { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(7deg); } }
-.needle { transform-origin: 712px 512px; animation: smeter 3.2s ease-in-out infinite; }
-@keyframes smeter { 0%,100% { transform: rotate(-30deg); } 20% { transform: rotate(-10deg); } 45% { transform: rotate(-24deg); } 70% { transform: rotate(8deg); } }
+.neon { fill: #ff8a1f; font-family: ui-monospace, Menlo, monospace; filter: drop-shadow(0 0 4px #ff7a00) drop-shadow(0 0 10px #ff5e0099); }
+.needle { transform-origin: 975px 590px; animation: smeter 3.2s ease-in-out infinite; }
+@keyframes smeter { 0%,100% { transform: rotate(-38deg); } 20% { transform: rotate(-8deg); } 45% { transform: rotate(-28deg); } 70% { transform: rotate(24deg); } }
+#knob { cursor: grab; touch-action: none; outline: none; }
+#knob:focus-visible .knob-ring { stroke: #ffd2a0; stroke-width: 5; }
+.knob-face { transform-box: view-box; transform-origin: 742px 612px; transition: transform .25s var(--ease); }
 .iss { animation: pulseiss 2.8s ease-in-out infinite; }
-@keyframes pulseiss { 50% { opacity: .35; } }
-.rig-link { cursor: pointer; }
-.rig-link:hover .rig-body, .rig-link:focus .rig-body { stroke: #8fd3ff; stroke-width: 3; }
+@keyframes pulseiss { 50% { opacity: .45; } }
+.iss-link text { fill: #dbe7ff; font-family: ui-monospace, Menlo, monospace; font-size: 15px; text-decoration: underline; paint-order: stroke; stroke: #040a1f; stroke-width: 4px; }
+.iss-link:hover text, .iss-link:focus text { fill: #ffb060; }
+.zap { opacity: 0; filter: drop-shadow(0 0 5px #ff7a00); animation: zap 3.6s linear infinite; }
+.zap.b { animation-delay: .45s; }
+@keyframes zap { 0%, 100% { opacity: 0; } 3% { opacity: 1; } 6% { opacity: .15; } 9% { opacity: 1; } 18% { opacity: 0; } }
+.wave { transform-box: fill-box; transform-origin: center; opacity: 0; animation: wave 3.6s ease-out infinite; }
+.wave.w2 { animation-delay: .25s; } .wave.w3 { animation-delay: .5s; }
+@keyframes wave { 0% { opacity: .9; transform: scale(.3); } 35% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+.beacon { animation: beacon 2s steps(1) infinite; } @keyframes beacon { 50% { opacity: .15; } }
+.tw { animation: tw 4s ease-in-out infinite; } @keyframes tw { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .zap, .wave { animation: none; opacity: .5; } .needle, .tw, .beacon, .iss { animation: none; } }
+.rig-link:hover text, .rig-link:focus text { fill: #fff; }
+.dialbar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin-top: .9rem; font-family: var(--mono); color: #ffb060; }
+.dialbar button { all: unset; cursor: pointer; border: 1px solid #ff8a1f88; padding: .35em .9em; border-radius: 3px; }
+.dialbar button:hover, .dialbar button:focus-visible { background: #ff8a1f22; }
+.dialbar input { flex: 1 1 180px; accent-color: #ff8a1f; }
+.dialbar output { flex: 1 1 100%; font-size: .82rem; letter-spacing: .06em; }
+.night-caption { font-style: italic; opacity: .75; margin: .6rem 0 0; font-size: .92rem; }
 .caption-box { font-family: "Hiragino Mincho ProN", var(--serif); }
 .below { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; margin-top: 2.5rem; }
 @media (max-width: 820px) { .below { grid-template-columns: 1fr; } }
@@ -50,93 +65,136 @@ a { color: #8fd3ff; }
 <body class="world world-radio">
 <a class="skip" href="#main">Skip to content</a>
 <header class="world-bar">
-  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <a class="return" href="../index.html" title="Return to the hill (press H)">Hill</a>
   <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
 </header>
 <main id="main">
 <div class="wrap">
-  <figure class="panel" aria-label="A manga panel: a woman seen from behind at an amateur radio set at night. Through the window, Orion and the passing space station.">
+  <figure class="panel" aria-label="A woman with long brown hair, seen from behind in a burgundy leather chair, tuning an amateur radio before a picture window of stars, with a repeater tower on the far mountain.">
     <svg viewBox="0 0 1200 800" id="scene">
       <defs>
-        <clipPath id="win"><rect x="290" y="60" width="620" height="390"/></clipPath>
-        <linearGradient id="nightsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02040c"/><stop offset="1" stop-color="#0b1838"/></linearGradient>
-        <radialGradient id="screenglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7fe0ff" stop-opacity=".35"/><stop offset="1" stop-color="#7fe0ff" stop-opacity="0"/></radialGradient>
-        <pattern id="tone" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#1a2238"/></pattern>
-        <pattern id="tone2" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#2a3456"/></pattern>
+        <clipPath id="win"><rect x="60" y="34" width="1080" height="496"/></clipPath>
+        <linearGradient id="nightsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020720"/><stop offset=".6" stop-color="#0a1a4a"/><stop offset="1" stop-color="#27467f"/></linearGradient>
+        <linearGradient id="room" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1c"/><stop offset="1" stop-color="#0a1230"/></linearGradient>
+        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2550"/><stop offset=".08" stop-color="#0f1736"/><stop offset="1" stop-color="#050918"/></linearGradient>
+        <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3246"/><stop offset=".12" stop-color="#151a29"/><stop offset="1" stop-color="#070a12"/></linearGradient>
+        <radialGradient id="orange" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff7a00" stop-opacity=".42"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
+        <radialGradient id="metal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7d869c"/><stop offset=".45" stop-color="#2b3143"/><stop offset="1" stop-color="#0a0d16"/></radialGradient>
+        <radialGradient id="leather" cx=".5" cy=".18" r=".95"><stop offset="0" stop-color="#74202f"/><stop offset=".55" stop-color="#4a0f1c"/><stop offset="1" stop-color="#1e050b"/></radialGradient>
+        <radialGradient id="stud" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff0bc"/><stop offset=".45" stop-color="#c79c45"/><stop offset="1" stop-color="#5a3f12"/></radialGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#140a06"/><stop offset=".3" stop-color="#4a2817"/><stop offset=".5" stop-color="#2c160c"/><stop offset=".72" stop-color="#53301c"/><stop offset="1" stop-color="#120905"/></linearGradient>
+        <linearGradient id="knit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2752"/><stop offset=".5" stop-color="#34447c"/><stop offset="1" stop-color="#202b58"/></linearGradient>
       </defs>
-      <!-- the room -->
-      <rect width="1200" height="800" fill="#060a16"/>
-      <rect width="1200" height="800" fill="url(#tone)" opacity=".7"/>
-      <!-- the window and its sky -->
-      <rect x="290" y="60" width="620" height="390" fill="url(#nightsky)"/>
-      <g clip-path="url(#win)" id="stars"></g>
-      <g clip-path="url(#win)"><circle class="iss" id="iss" cx="300" cy="420" r="3.2" fill="#fff"><title>The International Space Station. In truth it does not blink; it glints, steadily, at about 7.66 km/s.</title></circle></g>
-      <!-- window frame: mullions -->
-      <g fill="none" stroke="#000" stroke-width="14"><rect x="290" y="60" width="620" height="390"/><line x1="450" y1="60" x2="450" y2="450"/><line x1="290" y1="335" x2="910" y2="335"/></g>
-      <g fill="none" stroke="#e8ecf5" stroke-width="2"><rect x="282" y="52" width="636" height="406"/></g>
-      <!-- speed lines from the rig: manga emphasis -->
-      <g stroke="#ffffff" stroke-opacity=".07" stroke-width="2" id="speed"></g>
-      <!-- desk -->
-      <rect x="0" y="560" width="1200" height="240" fill="#0b0f1c"/>
-      <rect x="0" y="560" width="1200" height="240" fill="url(#tone2)" opacity=".8"/>
-      <line x1="0" y1="560" x2="1200" y2="560" stroke="#e8ecf5" stroke-width="2.5"/>
-      <!-- the rig (a link) -->
-      <a class="rig-link" href="https://duckduckgo.com/?q=UMBC+mesh+network+team" target="_blank" rel="noopener" aria-label="The radio: visit the UMBC mesh network team" data-todo="umbc-meshnet-url">
-        <ellipse cx="760" cy="505" rx="210" ry="90" fill="url(#screenglow)"/>
-        <rect class="rig-body" x="600" y="452" width="330" height="108" rx="6" fill="#111624" stroke="#e8ecf5" stroke-width="2"/>
-        <rect x="620" y="470" width="150" height="46" rx="3" fill="#0d2a33" stroke="#7fe0ff" stroke-width="1.2"/>
-        <text x="630" y="502" font-family="ui-monospace,Menlo,monospace" font-size="22" fill="#9ff0ff">146.520</text>
-        <text x="735" y="486" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#9ff0ff">FM</text>
-        <text x="735" y="510" font-family="ui-monospace,Menlo,monospace" font-size="9" fill="#9ff0ff">MHz</text>
-        <path d="M672 528 A50 50 0 0 1 752 528" stroke="#e8ecf5" stroke-width="1" fill="none"/>
-        <line class="needle" x1="712" y1="548" x2="712" y2="512" stroke="#ff6a5a" stroke-width="1.6"/>
-        <circle cx="800" cy="500" r="9" fill="#1d2436" stroke="#e8ecf5"/><circle cx="830" cy="500" r="9" fill="#1d2436" stroke="#e8ecf5"/>
-        <g class="knob"><circle cx="880" cy="508" r="26" fill="#1a2030" stroke="#e8ecf5" stroke-width="2"/><line x1="880" y1="508" x2="880" y2="486" stroke="#e8ecf5" stroke-width="3"/></g>
-        <!-- antenna lead -->
-        <path d="M925 470 C980 430 990 300 960 120" stroke="#e8ecf5" stroke-width="1.6" fill="none"/>
-      </a>
-      <!-- her: seen from behind, rim-lit by starlight -->
-      <g id="her">
-        <!-- chair back -->
-        <path d="M380 800 L398 600 C400 585 640 585 642 600 L660 800Z" fill="#000"/>
-        <!-- torso and shoulders -->
-        <path d="M410 800 C404 700 412 600 440 556 C468 520 520 512 540 512 C560 512 616 520 646 552 C676 590 676 700 668 800Z" fill="#05070d" stroke="#e8ecf5" stroke-width="2.2"/>
-        <!-- neck -->
-        <path d="M520 515 C522 492 522 478 524 470 L558 470 C560 480 560 494 562 515Z" fill="#05070d"/>
-        <!-- head and hair, a loose knot held with a pencil -->
-        <path d="M494 430 C492 380 520 352 542 352 C568 352 594 380 590 432 C588 462 570 482 542 484 C514 482 496 462 494 430Z" fill="#000" stroke="#e8ecf5" stroke-width="2.2"/>
-        <circle cx="544" cy="356" r="24" fill="#000" stroke="#e8ecf5" stroke-width="2"/>
-        <line x1="512" y1="370" x2="578" y2="338" stroke="#c9a24a" stroke-width="3"/>
-        <path d="M502 448 C500 470 512 488 520 496" stroke="#e8ecf5" stroke-width="1" fill="none" opacity=".6"/>
-        <path d="M584 448 C588 470 576 488 566 496" stroke="#e8ecf5" stroke-width="1" fill="none" opacity=".6"/>
-        <!-- headphones band -->
-        <path d="M500 420 C500 360 584 360 586 420" stroke="#8fd3ff" stroke-width="5" fill="none" opacity=".9"/>
-        <rect x="490" y="412" width="16" height="30" rx="6" fill="#111" stroke="#8fd3ff" stroke-width="1.5"/>
-        <rect x="580" y="412" width="16" height="30" rx="6" fill="#111" stroke="#8fd3ff" stroke-width="1.5"/>
-        <!-- right arm reaching to the knob -->
-        <path d="M640 560 C690 560 760 548 830 526" stroke="#05070d" stroke-width="34" stroke-linecap="round" fill="none"/>
-        <path d="M640 543 C690 543 760 532 830 509" stroke="#e8ecf5" stroke-width="2" fill="none"/>
-        <g class="wrist">
-          <path d="M826 514 C846 506 866 500 880 502 C890 506 892 520 880 528 C864 534 846 536 830 538Z" fill="#05070d" stroke="#e8ecf5" stroke-width="2"/>
-          <rect x="818" y="510" width="10" height="28" rx="2" fill="#c9a24a" transform="rotate(-16 823 524)"/>
+      <rect width="1200" height="800" fill="url(#room)"/>
+      <rect x="60" y="34" width="1080" height="496" fill="url(#nightsky)"/>
+      <g clip-path="url(#win)">
+        <g id="stars"></g>
+        <!-- the station overhead, named and linked -->
+        <a class="iss-link" id="isslink" href="https://en.wikipedia.org/wiki/International_Space_Station" target="_blank" rel="noopener" aria-label="International Space Station: specifications on Wikipedia">
+          <g id="iss"><circle r="16" fill="transparent"/><circle class="iss" r="3.6" fill="#fff"/><path d="M-11 0H-5M5 0H11" stroke="#cfe0ff" stroke-width="3"/><text id="isstext" x="16" y="5">ISS &#8599;</text></g>
+        </a>
+        <!-- far ranges -->
+        <path d="M60 452 L150 430 L230 446 L330 408 L420 440 L520 424 L640 458 L760 420 L850 436 L945 372 L1000 410 L1070 396 L1140 428 V530 H60Z" fill="#101f4c"/>
+        <path d="M60 492 L180 468 L300 494 L430 462 L560 490 L700 474 L820 496 L930 470 L1040 488 L1140 466 V530 H60Z" fill="#071030"/>
+        <!-- repeater tower on the neighboring peak -->
+        <g stroke="#01030c" stroke-width="2.2" fill="none"><path d="M935 380 L944 300 M955 380 L946 300 M937 362 L953 346 M953 362 L937 346 M939 344 L951 330 M951 344 L939 330 M941 326 L949 314 M949 326 L941 314 M945 300 V280"/></g>
+        <circle class="beacon" cx="945" cy="278" r="2.6" fill="#ff3b2f"/>
+        <g fill="none" stroke="#ff9a3c" stroke-width="1.6">
+          <circle class="wave" cx="945" cy="292" r="30"/><circle class="wave w2" cx="945" cy="292" r="44"/><circle class="wave w3" cx="945" cy="292" r="58"/>
         </g>
+        <g fill="none" stroke="#ffb35c" stroke-width="2.6" stroke-linejoin="round">
+          <path class="zap" d="M930 290 L906 280 L914 276 L882 262"/><path class="zap b" d="M960 290 L984 276 L976 273 L1010 256"/>
+        </g>
+        <g fill="#ffd0a0" font-family="ui-monospace,Menlo,monospace" font-size="15" font-style="italic">
+          <text class="zap" x="842" y="258">zap!</text><text class="zap b" x="1014" y="252">zap!</text>
+        </g>
+        <!-- antenna at the far left of the window: a Yagi on its mast -->
+        <g stroke="#01030c" fill="none" stroke-linecap="round">
+          <path d="M126 530 V128" stroke-width="7"/><path d="M84 176 L184 148" stroke-width="4"/>
+          <path d="M90 152 L100 198 M114 146 L123 190 M138 140 L147 182 M161 135 L169 174 M180 131 L188 166" stroke-width="3"/>
+          <path d="M126 300 L78 530 M126 300 L180 530" stroke-width="1"/>
+        </g>
+        <path d="M127 128 V530" stroke="#8fb0ff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        <path d="M70 70 L250 34 L300 34 L100 520 L60 520Z" fill="#ffffff" opacity=".025"/>
       </g>
-      <!-- caption boxes, manga style -->
-      <g class="caption-box">
-        <rect x="40" y="40" width="210" height="88" fill="#fff" stroke="#000" stroke-width="3"/>
-        <text x="56" y="74" font-size="20" fill="#000">02:14.</text>
-        <text x="56" y="104" font-size="18" fill="#000">Nothing yet.</text>
-        <rect x="960" y="660" width="210" height="96" fill="#fff" stroke="#000" stroke-width="3"/>
-        <text x="976" y="694" font-size="18" fill="#000">Then: a station,</text>
-        <text x="976" y="722" font-size="18" fill="#000">passing overhead.</text>
-        <text x="976" y="746" font-size="13" fill="#555">(It always is.)</text>
+      <!-- picture window frame -->
+      <g fill="none" stroke="#050917" stroke-width="16"><rect x="60" y="34" width="1080" height="496"/><path d="M228 34 V530 M972 34 V92" stroke-width="7"/></g>
+      <rect x="51" y="25" width="1098" height="514" fill="none" stroke="#5a78c8" stroke-opacity=".35" stroke-width="1.5"/>
+      <rect x="30" y="530" width="1140" height="18" fill="#141e46"/>
+      <!-- desk and the orange light the rig throws on it -->
+      <rect x="0" y="650" width="1200" height="150" fill="url(#desk)"/>
+      <ellipse cx="880" cy="640" rx="360" ry="130" fill="url(#orange)"/>
+      <ellipse cx="880" cy="690" rx="300" ry="36" fill="url(#orange)"/>
+      <!-- antenna feed line -->
+      <path d="M126 530 C130 640 420 662 690 648" stroke="#01030c" stroke-width="4" fill="none"/>
+      <!-- the rig -->
+      <g>
+        <rect x="684" y="552" width="436" height="124" rx="10" fill="url(#case)" stroke="#8fa6e0" stroke-opacity=".5"/>
+        <path d="M692 556 H1112" stroke="#c9d6ff" stroke-opacity=".35"/>
+        <rect x="804" y="568" width="118" height="62" rx="4" fill="#120700" stroke="#ff8a1f" stroke-opacity=".7"/>
+        <text class="neon" id="freq" x="812" y="602" font-size="23">146.520</text>
+        <text class="neon" id="bandlabel" x="812" y="622" font-size="11">2 m &#183; FM</text>
+        <text class="neon" x="890" y="622" font-size="11">MHz</text>
+        <rect x="934" y="568" width="82" height="42" rx="4" fill="#120700" stroke="#ff8a1f" stroke-opacity=".5"/>
+        <path d="M946 604 A36 36 0 0 1 1004 604" fill="none" stroke="#ff8a1f" stroke-width="1.2"/>
+        <line class="needle" x1="975" y1="590" x2="975" y2="574" stroke="#ffd2a0" stroke-width="2"/>
+        <g fill="#ff8a1f" style="filter:drop-shadow(0 0 4px #ff7a00)"><circle cx="1038" cy="578" r="4"/><circle class="tw" cx="1056" cy="578" r="4"/><circle cx="1074" cy="578" r="4" opacity=".45"/></g>
+        <g fill="url(#metal)" stroke="#ff8a1f" stroke-opacity=".6"><circle cx="1052" cy="620" r="17"/><circle cx="1096" cy="620" r="13"/><circle cx="944" cy="646" r="10"/><circle cx="980" cy="646" r="10"/></g>
+        <g class="neon" font-size="9"><text x="934" y="670">VOL</text><text x="968" y="670">SQL</text></g>
+        <a class="rig-link" href="http://arc.umbc.edu/" target="_blank" rel="noopener" aria-label="Visit the UMBC Amateur Radio Club"><text class="neon" x="1008" y="664" font-size="12">UMBC ARC &#8599;</text></a>
+      </g>
+      <!-- the tuning dial: drag it, scroll over it, or use the arrow keys -->
+      <g id="knob" tabindex="0" role="slider" aria-label="Band dial" aria-valuemin="1" aria-valuemax="10" aria-valuenow="6">
+        <circle cx="742" cy="612" r="50" fill="url(#orange)"/>
+        <circle class="knob-ring" cx="742" cy="612" r="44" fill="#080b13" stroke="#ff8a1f" stroke-width="2.5" style="filter:drop-shadow(0 0 5px #ff7a00)"/>
+        <g class="knob-face" id="knobface"><circle cx="742" cy="612" r="36" fill="url(#metal)"/><circle cx="742" cy="612" r="36" fill="none" stroke="#000" stroke-width="5" stroke-dasharray="2.4 4.2"/><circle cx="742" cy="587" r="5" fill="#ff8a1f"/></g>
+      </g>
+      <!-- her, from behind: upright shoulders, long brown hair, settled into the chair -->
+      <g id="her" pointer-events="none">
+        <!-- far arm resting -->
+        <path d="M372 590 C332 612 318 670 340 720 L388 720 L402 620Z" fill="url(#knit)"/>
+        <!-- torso -->
+        <path d="M368 800 C360 660 366 590 398 566 C428 546 450 540 466 522 L538 522 C556 540 580 546 606 564 C640 590 646 660 636 800Z" fill="url(#knit)"/>
+        <path d="M398 566 C428 546 450 540 466 522" stroke="#7fa2ff" stroke-opacity=".6" stroke-width="2.5" fill="none"/>
+        <path d="M540 528 C560 544 586 550 610 568" stroke="#ff9a3c" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
+        <!-- reaching arm and long fingers on the dial -->
+        <path d="M590 578 C622 590 644 628 668 642 C682 648 694 642 708 634" stroke="#2b3868" stroke-width="30" stroke-linecap="round" fill="none"/>
+        <path d="M594 564 C628 576 650 614 674 628 C686 632 696 628 706 622" stroke="#ff9a3c" stroke-opacity=".45" stroke-width="2" fill="none"/>
+        <g stroke="#e9c3ad" stroke-linecap="round" fill="none">
+          <path d="M702 636 L716 630" stroke-width="17"/><path d="M714 624 C722 612 730 606 742 604" stroke-width="5.5"/><path d="M718 630 C728 620 738 616 750 618" stroke-width="5.5"/><path d="M718 637 C728 632 736 630 746 632" stroke-width="5"/><path d="M714 643 C722 644 728 646 734 650" stroke-width="5"/>
+        </g>
+        <!-- head -->
+        <ellipse cx="502" cy="448" rx="50" ry="60" fill="url(#hair)"/>
+        <!-- long hair falling past the shoulders -->
+        <path d="M454 438 C454 398 480 384 504 384 C532 384 554 404 553 442 C552 486 566 516 576 552 C588 592 570 620 584 668 C558 650 556 676 540 692 C536 664 522 690 504 700 C498 672 482 700 462 690 C456 668 446 672 424 676 C444 640 422 608 432 566 C440 530 455 500 454 438Z" fill="url(#hair)"/>
+        <g stroke="#8a5636" stroke-opacity=".45" stroke-width="1.4" fill="none">
+          <path d="M498 392 C470 440 478 520 452 600 C444 630 446 650 436 668"/><path d="M508 392 C500 470 512 560 492 690"/><path d="M516 394 C540 450 522 540 546 610 C554 636 548 660 544 680"/><path d="M488 396 C468 470 492 540 470 676"/><path d="M524 400 C556 460 548 520 566 590 C574 620 566 640 576 660"/>
+        </g>
+        <path d="M464 410 C476 390 520 380 540 404" stroke="#7fa2ff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+        <path d="M552 446 C552 488 574 524 578 566" stroke="#ff9a3c" stroke-opacity=".55" stroke-width="2" fill="none"/>
+      </g>
+      <!-- burgundy leather chair with gold buttons, closest to us -->
+      <g id="chair" pointer-events="none" transform="translate(0 44)">
+        <path d="M322 800 V668 C322 640 346 628 372 636 C420 612 580 612 630 636 C656 628 680 640 680 668 V800Z" fill="url(#leather)" stroke="#9a3a4a" stroke-opacity=".5" stroke-width="1.5"/>
+        <path d="M372 636 C360 690 360 750 366 800 M630 636 C642 690 642 750 636 800" stroke="#150308" stroke-width="5" fill="none"/>
+        <path d="M376 642 C440 620 562 620 626 642" stroke="#c0566a" stroke-opacity=".45" stroke-width="3" fill="none"/>
+        <path d="M410 664 L455 710 L410 756 M455 710 L501 664 L547 710 L592 664 M455 710 L501 756 L547 710 L592 756" stroke="#2a0710" stroke-width="3" fill="none" opacity=".8"/>
+        <g id="studs" fill="url(#stud)"></g>
+        <path d="M670 664 C680 700 672 760 676 800" stroke="#ff9a3c" stroke-opacity=".35" stroke-width="3" fill="none"/>
       </g>
     </svg>
   </figure>
+  <div class="dialbar" aria-label="Technician-class band dial">
+    <button type="button" id="banddown" aria-label="Lower band">&#9664;</button>
+    <input type="range" id="bandrange" min="1" max="10" step="1" value="6" aria-label="Band">
+    <button type="button" id="bandup" aria-label="Higher band">&#9654;</button>
+    <output id="bandinfo" aria-live="polite"></output>
+  </div>
+  <p class="night-caption">02:14. Nothing yet. Then: a station, passing overhead. (It always is.) Turn the dial.</p>
 
   <div class="below">
     <div>
-      <div class="eyebrow">XI. The Night Shift</div>
+      <div class="eyebrow">XI. Night Shift</div>
       <h1>Listening, with permission from the FCC</h1>
       <button class="call-plate" id="plate" aria-label="Callsign KB3TAG: play it in Morse code">KB3TAG</button>
       <p>Amateur radio is the original decentralized network: licensed individuals, shared spectrum, a culture of mutual aid, and protocols that still work when everything else is down. It is also how I think about resilient infrastructure for AI and civic systems. If the cloud fails, what is left that can still talk?</p>
@@ -148,18 +206,18 @@ a { color: #8fd3ff; }
       </div>
     </div>
     <div class="btns">
-      <a href="https://duckduckgo.com/?q=UMBC+mesh+network+team" target="_blank" rel="noopener" data-todo="umbc-meshnet-url"><b>UMBC mesh network team</b><span>Click the radio, or here. Student-built mesh infrastructure.</span></a>
-      <a href="https://duckduckgo.com/?q=Maryland+mesh+network+Meshtastic" target="_blank" rel="noopener" data-todo="maryland-mesh-url"><b>Maryland mesh</b><span>The statewide mesh community: page, wiki, and repository.</span></a>
+      <a href="http://arc.umbc.edu/" target="_blank" rel="noopener"><b>UMBC HAM + mesh network team</b><span>Click the radio, or here. Student-built mesh infrastructure.</span></a>
+      <a href="https://marylandmesh.org/index.html" target="_blank" rel="noopener"><b>Maryland Mesh</b><span>The statewide community radio network.</span></a>
       <a href="https://github.com/search?q=maryland+mesh&amp;type=repositories" target="_blank" rel="noopener" data-todo="maryland-mesh-github"><b>The code</b><span>Repositories on GitHub.</span></a>
-      <a href="https://duckduckgo.com/?q=amateur+radio+club+Maryland" target="_blank" rel="noopener" data-todo="amateur-radio-club-url"><b>Amateur radio club</b><span>Where the elmers are.</span></a>
+      <a href="http://arc.umbc.edu/" target="_blank" rel="noopener"><b>UMBC Amateur Radio Club</b><span>Where the elmers are.</span></a>
     </div>
   </div>
 </div>
 </main>
-<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="trails.html" style="text-decoration:none">&larr; The Forest</a><a href="boards.html" style="text-decoration:none">The Table &rarr;</a></nav>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="trails.html" style="text-decoration:none">&larr; Forest</a><a href="boards.html" style="text-decoration:none">Table &rarr;</a></nav>
 <footer class="colophon">
   <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
-  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+  <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
 <script>
@@ -175,7 +233,7 @@ a { color: #8fd3ff; }
     ["Mu Ori",6.040,9.65,4.12],["Xi Ori",6.198,14.21,4.48],["Nu Ori",6.126,14.77,4.42],["Chi1 Ori",5.906,20.28,4.39],
     ["Elnath",5.438,28.61,1.65],["Mirzam",6.378,-17.96,1.98],["Arneb",5.546,-17.82,2.58],["Nihal",5.471,-20.76,2.84],["Cursa",5.131,-5.09,2.79]
   ];
-  var cx = 740, cy = 198, k = 7.5, ra0 = 5.604, de0 = -1.2, g = document.getElementById("stars"), pos = {};
+  var cx = 760, cy = 196, k = 8.6, ra0 = 5.604, de0 = -1.2, g = document.getElementById("stars"), pos = {};
   S.forEach(function (s) {
     var x = cx - (s[1] - ra0) * 15 * Math.cos(s[2] * Math.PI / 180) * k, y = cy - (s[2] - de0) * k;
     pos[s[0]] = [x, y];
@@ -194,20 +252,58 @@ a { color: #8fd3ff; }
     g.insertBefore(l, g.firstChild);
   });
   /* background field stars */
-  for (var i = 0; i < 160; i++) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 290 + Math.random() * 620); c.setAttribute("cy", 60 + Math.random() * 390); c.setAttribute("r", (Math.random() * 0.7 + 0.2).toFixed(2)); c.setAttribute("fill", "#fff"); c.setAttribute("opacity", (Math.random() * 0.5 + 0.15).toFixed(2)); g.insertBefore(c, g.firstChild); }
+  for (var i = 0; i < 380; i++) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + Math.random() * 1080); c.setAttribute("cy", 34 + Math.random() * 420); c.setAttribute("r", (Math.random() * 0.9 + 0.25).toFixed(2)); c.setAttribute("fill", "#fff"); c.setAttribute("opacity", (Math.random() * 0.55 + 0.2).toFixed(2)); if (i % 9 === 0) { c.setAttribute("class", "tw"); c.style.animationDelay = (-Math.random() * 4).toFixed(1) + "s"; } g.insertBefore(c, g.firstChild); }
 
-  /* manga speed lines radiating from the rig */
-  var sp = document.getElementById("speed");
-  for (var j = 0; j < 44; j++) { var a = j / 44 * Math.PI * 2, l = document.createElementNS(NS, "line"); l.setAttribute("x1", 760 + Math.cos(a) * 240); l.setAttribute("y1", 505 + Math.sin(a) * 160); l.setAttribute("x2", 760 + Math.cos(a) * 900); l.setAttribute("y2", 505 + Math.sin(a) * 900); sp.appendChild(l); }
+  /* gold nailheads around the chair, and the tuft buttons */
+  var studs = document.getElementById("studs");
+  function stud(x, y, r) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r); studs.appendChild(c); }
+  for (var n = 0; n <= 16; n++) { var u = n / 16; stud((1-u)*(1-u)*(1-u)*378 + 3*(1-u)*(1-u)*u*440 + 3*(1-u)*u*u*562 + u*u*u*624, (1-u)*(1-u)*(1-u)*648 + 3*(1-u)*(1-u)*u*627 + 3*(1-u)*u*u*627 + u*u*u*648, 3.4); }
+  for (var y = 668; y < 756; y += 17) { stud(344, y, 3.4); stud(658, y, 3.4); }
+  [[410,664],[501,664],[592,664],[455,710],[547,710],[410,756],[501,756],[592,756]].forEach(function (p) { stud(p[0], p[1], 6.5); });
 
   /* the station: a slow pass, west to east across the window, about 45 s */
-  var iss = document.getElementById("iss"), t0 = performance.now();
-  function fly(t) {
-    var p = ((t - t0) / 45000) % 1, x = 900 - p * 620, y = 430 - Math.sin(p * Math.PI) * 300;
-    iss.setAttribute("cx", x.toFixed(1)); iss.setAttribute("cy", y.toFixed(1));
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(fly);
+  var iss = document.getElementById("iss"), isstext = document.getElementById("isstext"), t0 = performance.now(), hold = false;
+  var link = document.getElementById("isslink");
+  ["mouseenter","focus"].forEach(function (e) { link.addEventListener(e, function () { hold = performance.now(); }); });
+  ["mouseleave","blur"].forEach(function (e) { link.addEventListener(e, function () { if (hold) t0 += performance.now() - hold; hold = false; }); });
+  function place(p) { var x = 1090 - p * 960, y = 300 - Math.sin(p * Math.PI) * 220; iss.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); isstext.setAttribute("x", x > 960 ? -62 : 16); }
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fly(t) { if (!hold) place((((t - t0) / 45000) + 0.45) % 1); requestAnimationFrame(fly); }
+  place(0.45); if (!still) requestAnimationFrame(fly);
+
+  /* Technician-class bands (US), each shown at a customary frequency inside Technician privileges */
+  var B = [
+    ["80 m","3.560","CW","3.525\u20133.600 MHz, CW only"],
+    ["40 m","7.030","CW","7.025\u20137.125 MHz, CW only"],
+    ["15 m","21.060","CW","21.025\u201321.200 MHz, CW only"],
+    ["10 m","28.400","SSB","28.000\u201328.500 MHz: CW and data below 28.300, SSB phone above"],
+    ["6 m","52.525","FM","50\u201354 MHz"],
+    ["2 m","146.520","FM","144\u2013148 MHz"],
+    ["1.25 m","223.500","FM","222\u2013225 MHz (also 219\u2013220 MHz data)"],
+    ["70 cm","446.000","FM","420\u2013450 MHz"],
+    ["33 cm","927.500","FM","902\u2013928 MHz"],
+    ["23 cm","1294.500","FM","1240\u20131300 MHz"]
+  ];
+  var at = 5, knob = document.getElementById("knob"), face = document.getElementById("knobface"), range = document.getElementById("bandrange");
+  function tune(i) {
+    at = Math.max(0, Math.min(B.length - 1, i)); var b = B[at];
+    document.getElementById("freq").textContent = b[1];
+    document.getElementById("bandlabel").textContent = b[0] + " \u00b7 " + b[2];
+    document.getElementById("bandinfo").textContent = b[0] + " band \u00b7 " + b[1] + " MHz " + b[2] + " \u00b7 Technician: " + b[3];
+    face.style.transform = "rotate(" + (-135 + at * 30) + "deg)";
+    range.value = at + 1; knob.setAttribute("aria-valuenow", at + 1); knob.setAttribute("aria-valuetext", b[0] + ", " + b[1] + " megahertz");
   }
-  requestAnimationFrame(fly);
+  range.addEventListener("input", function () { tune(+range.value - 1); });
+  document.getElementById("banddown").addEventListener("click", function () { tune(at - 1); });
+  document.getElementById("bandup").addEventListener("click", function () { tune(at + 1); });
+  knob.addEventListener("keydown", function (e) { var d = /ArrowRight|ArrowUp/.test(e.key) ? 1 : /ArrowLeft|ArrowDown/.test(e.key) ? -1 : 0; if (d) { e.preventDefault(); tune(at + d); } });
+  knob.addEventListener("wheel", function (e) { var d = e.deltaY > 0 ? -1 : 1; if (at + d >= 0 && at + d < B.length) { e.preventDefault(); tune(at + d); } }, { passive: false });
+  var drag = null;
+  knob.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY, at: at, moved: false }; knob.setPointerCapture(e.pointerId); });
+  knob.addEventListener("pointermove", function (e) { if (!drag) return; var d = Math.round((e.clientX - drag.x - (e.clientY - drag.y)) / 22); if (d) drag.moved = true; tune(drag.at + d); });
+  knob.addEventListener("pointerup", function () { if (drag && !drag.moved) tune((at + 1) % B.length); drag = null; });
+  knob.addEventListener("pointercancel", function () { drag = null; });
+  tune(at);
 
   document.getElementById("plate").addEventListener("click", function () { JN.playMorse("KB3TAG"); JN.toast('<span class="mono">-.- -... ...-- - .- --.</span><br>KB3TAG. 73.'); });
 })();

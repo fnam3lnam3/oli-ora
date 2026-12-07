@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Library | Juliana Neelbauer</title>
+<title>Library | Juliana Neelbauer</title>
 <meta name="description" content="Writing by Juliana Neelbauer: short fiction, speeches, a personal statement, working notes, and Seasons, a four-volume novel series arriving in early 2028.">
 <meta name="author" content="Juliana Neelbauer">
 <meta name="theme-color" content="#22180f">
 <link rel="canonical" href="https://juliananeelbauer.com/worlds/writing.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Library | Juliana Neelbauer">
+<meta property="og:title" content="Library | Juliana Neelbauer">
 <meta property="og:description" content="Writing by Juliana Neelbauer: short fiction, speeches, a personal statement, working notes, and Seasons, a four-volume novel series arriving in early 2028.">
 <meta property="og:url" content="https://juliananeelbauer.com/worlds/writing.html">
 <meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
@@ -64,33 +64,59 @@ a { color: #f0c987; }
 .notes h3 { margin: .2em 0 .4em; color: #fff3dc; }
 .burn { font-style: italic; opacity: .55; text-align: center; margin: 3rem 0 1rem; font-size: .9em; }
 </style>
+<link rel="stylesheet" href="../css/library-atrium.css">
 </head>
 <body class="world world-writing">
 <a class="skip" href="#main">Skip to content</a>
 <header class="world-bar">
-  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <a class="return" href="../index.html" title="Return to the hill (press H)">Hill</a>
   <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
 </header>
 <main id="main">
-<div class="wrap">
+<div class="atrium">
+  <div class="atrium-view">
   <header class="hero">
-    <div class="eyebrow">VI. The Library</div>
+    <div class="eyebrow">VI. Library</div>
     <h1>The rules of a story are called character<span class="candle" aria-hidden="true"></span></h1>
     <p>Fiction is the oldest simulation environment we have. Put people under pressure inside a system, run it forward, and see what they do. Here are the stories, the speeches, and the long project: four novels, four seasons, one family of questions about justice.</p>
   </header>
+  </div>
+  <div class="bookcase" aria-label="Bookshelves">
+    <section class="case-shelf" id="seasons" aria-labelledby="seasons-h">
+      <h2 id="seasons-h">Seasons &middot; a novel quartet</h2>
+      <div class="shelf" role="group" aria-label="The four volumes of Seasons. Select a spine to open it.">
+        <button class="spine fall" aria-expanded="false" aria-controls="vol-fall">Fall<small>VOL. I</small></button>
+        <button class="spine winter" aria-expanded="false" aria-controls="vol-winter">Winter<small>VOL. II</small></button>
+        <button class="spine spring" aria-expanded="false" aria-controls="vol-spring">Spring<small>VOL. III</small></button>
+        <button class="spine summer" aria-expanded="false" aria-controls="vol-summer">Summer<small>VOL. IV</small></button>
+        <div class="bookend" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="case-shelf" id="stories" aria-labelledby="stories-h">
+      <h2 id="stories-h">Short stories</h2>
+      <div class="shelf">
+        <a class="spine story s1" href="../assets/docs/story-1.pdf">Story title one</a>
+        <a class="spine story s2" href="../assets/docs/story-2.pdf">Story title two</a>
+        <a class="spine story s3" href="../assets/docs/story-3.pdf">Story title three</a>
+        <div class="bookend" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="case-shelf" id="speeches" aria-labelledby="essays-h">
+      <h2 id="essays-h">Essays &amp; speeches</h2>
+      <div class="shelf">
+        <a class="spine essay e1" href="../assets/docs/speech-high-school-graduation.pdf">High school address</a>
+        <a class="spine essay e2" href="../assets/docs/speech-graduation-at-40.pdf">Address at forty</a>
+        <a class="spine essay e3" href="../assets/docs/college-personal-statement.pdf">The essay that got me in</a>
+        <div class="bookend" aria-hidden="true"></div>
+      </div>
+    </section>
+    <p class="case-note">Pull a volume from the shelf</p>
+  </div>
+</div>
 
-  <section class="shelf-wrap" id="seasons" aria-labelledby="seasons-h">
-    <h2 id="seasons-h" style="margin-bottom:.2em">Seasons</h2>
+<div class="wrap">
+  <div class="reading">
     <p style="max-width:62ch;opacity:.9">A novel quartet arriving in early 2028. Tchaikovsky needed twelve months for <cite>The Seasons</cite>; Vivaldi needed four concertos. I needed four volumes, ninety years, and one question: what does a system owe the people it breaks? <span class="status forthcoming">Forthcoming 2028</span></p>
-    <div class="shelf" role="group" aria-label="The four volumes of Seasons. Select a spine to open it.">
-      <button class="spine fall" aria-expanded="false" aria-controls="vol-fall">Fall<small>VOL. I</small></button>
-      <button class="spine winter" aria-expanded="false" aria-controls="vol-winter">Winter<small>VOL. II</small></button>
-      <button class="spine spring" aria-expanded="false" aria-controls="vol-spring">Spring<small>VOL. III</small></button>
-      <button class="spine summer" aria-expanded="false" aria-controls="vol-summer">Summer<small>VOL. IV</small></button>
-      <div class="bookend" aria-hidden="true"></div>
-    </div>
-    <div class="shelf-label">Pull a volume from the shelf</div>
-
     <article class="volume" id="vol-fall" style="--vc:#b24a1e">
       <div class="meta">Volume I &middot; Fall &middot; New York, the present</div>
       <h3>Fall</h3>
@@ -111,33 +137,7 @@ a { color: #f0c987; }
       <h3>Summer</h3>
       <p>In 2082, engineered realities and new economics are remaking human society faster than families can adapt. Over eight days at a palatial home on the cliffs of the San Gregorio coast, one family gathers for its patriarch&rsquo;s eightieth birthday, and finds unlikely adversaries and unlikely friends among its own.</p>
     </article>
-  </section>
-
-  <div class="stacks">
-    <div class="ms" style="--r:-1.2deg">
-      <div class="eyebrow" style="color:#7a5a3a">Short fiction</div>
-      <h3>Selected stories</h3>
-      <ul>
-        <li><a href="../assets/docs/story-1.pdf">Story title one</a></li>
-        <li><a href="../assets/docs/story-2.pdf">Story title two</a></li>
-        <li><a href="../assets/docs/story-3.pdf">Story title three</a></li>
-      </ul>
-    </div>
-    <div class="ms" style="--r:.8deg" id="speeches">
-      <div class="eyebrow" style="color:#7a5a3a">Speeches</div>
-      <h3>Two commencements, decades apart</h3>
-      <ul>
-        <li><a href="../assets/docs/speech-high-school-graduation.pdf">High school graduation address</a></li>
-        <li><a href="../assets/docs/speech-graduation-at-40.pdf">Graduation address, at forty</a></li>
-      </ul>
-      <p class="small" style="margin-top:.8em">Read them back to back: the same person, two vantage points, one long conversation with herself. (In between: a graduation speaker finalist, and the speech that was almost given.)</p>
-    </div>
-    <div class="ms" style="--r:-.4deg">
-      <div class="eyebrow" style="color:#7a5a3a">Juvenilia</div>
-      <h3>College personal statement</h3>
-      <ul><li><a href="../assets/docs/college-personal-statement.pdf">The essay that got me in</a></li></ul>
-      <p class="small" style="margin-top:.8em">Preserved here as a specimen. Every builder should keep the first draft of who they meant to become.</p>
-    </div>
+    <p style="max-width:62ch;opacity:.8" class="small">The two graduation addresses are the same person at two vantage points, decades apart: one long conversation with herself. (In between: a graduation speaker finalist, and the speech that was almost given.) The college personal statement is preserved as a specimen; every builder should keep the first draft of who they meant to become.</p>
   </div>
 
   <section class="notes" id="notes">
@@ -152,15 +152,15 @@ a { color: #f0c987; }
   <p class="burn">&ldquo;Manuscripts don&rsquo;t burn.&rdquo;</p>
 </div>
 </main>
-<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="space.html" style="text-decoration:none">&larr; The Orbit</a><a href="gallery.html" style="text-decoration:none">The Gallery &rarr;</a></nav>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="space.html" style="text-decoration:none">&larr; Orbit</a><a href="gallery.html" style="text-decoration:none">Gallery &rarr;</a></nav>
 <footer class="colophon">
   <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
-  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+  <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
 <script>
 (function () {
-  var spines = document.querySelectorAll(".spine");
+  var spines = document.querySelectorAll("button.spine");
   spines.forEach(function (s) {
     s.addEventListener("click", function () {
       var id = s.getAttribute("aria-controls"), open = s.getAttribute("aria-expanded") === "true";

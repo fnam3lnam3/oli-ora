@@ -1,0 +1,87 @@
+/* The Workshop, bench edition: code-editor windows resting on a craftsman's table.
+   Everything here is an overlay on the classic page; unlink this file to go back. */
+body.world-systems {
+  --g: #8ab4ff; --g2: #7fd3a8; --paper: #d7d9df; --win: #1b1c20; --win2: #232429; --line: #36383f;
+  background: #4a2f1a url(../assets/workshop/bench.jpg) repeat; background-size: 1600px 1200px;
+  color: var(--paper); --bar-ink: #fff4e2; position: relative; overflow-x: hidden;
+}
+body.world-systems::before {  /* lamp light from the upper left, shade at the edges */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 22% 0%, #ffd9a03d, transparent 55%), radial-gradient(ellipse at 50% 50%, transparent 45%, #0a0502b3 100%);
+}
+.world-systems main, .world-systems .ring-nav, .world-systems .colophon { position: relative; z-index: 1; }
+.world-systems .world-bar { text-shadow: 0 1px 4px #000; }
+
+/* ---- the windows ---- */
+.world-systems .hero.wrap, .world-systems section.band > .wrap {
+  position: relative; max-width: 1080px; background: var(--win); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 2px 3px #0008, 18px 26px 40px -8px #000b, 40px 60px 90px -30px #000a, inset 0 1px 0 #ffffff14;
+  padding: 3.8rem clamp(1rem, 3.5vw, 2.6rem) 2rem;
+}
+.world-systems .hero.wrap { margin: 6rem auto 2.5rem; padding-left: clamp(3.2rem, 6vw, 5rem); }
+.world-systems section.band { border: 0; padding: 2rem clamp(.6rem, 2vw, 1.5rem); scroll-margin-top: 3rem; }
+/* title bar with window buttons and the open file's tab */
+.world-systems .hero.wrap::before, .world-systems section.band > .wrap::before {
+  content: "README.md"; position: absolute; left: 0; right: 0; top: 0; height: 40px; padding-left: 92px;
+  font: 12px/40px var(--mono); color: #c9ccd4; border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0;
+  background:
+    radial-gradient(circle 6px at 20px 20px, #ff5f57 98%, transparent),
+    radial-gradient(circle 6px at 40px 20px, #febc2e 98%, transparent),
+    radial-gradient(circle 6px at 60px 20px, #28c840 98%, transparent),
+    linear-gradient(90deg, transparent 80px, var(--win) 80px, var(--win) 280px, transparent 280px),
+    var(--win2);
+}
+.world-systems #agents > .wrap::before { content: "agents.md"; }
+.world-systems #patents > .wrap::before { content: "patents.docket"; }
+.world-systems #series > .wrap::before { content: "series/index.md"; }
+.world-systems #launches > .wrap::before { content: "launches.log"; }
+.world-systems #technica > .wrap::before { content: "technica.tsx"; }
+.world-systems #bitcamp > .wrap::before { content: "bitcamp-ama.tsx"; }
+.world-systems #shell > .wrap::before { content: "startup-shell/"; }
+/* line numbers down the first window */
+.world-systems .hero.wrap::after {
+  content: "1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10\A 11\A 12\A 13\A 14"; white-space: pre; position: absolute;
+  left: 0; top: 56px; bottom: 12px; width: clamp(2.2rem, 4vw, 3.2rem); overflow: hidden; text-align: right;
+  font: 12px/2.2 var(--mono); color: #5f636e; padding-right: .6rem; border-right: 1px solid var(--line);
+}
+.world-systems .hero h1 { color: #f4f5f8; }
+.world-systems section.band > .wrap > h2 { color: #f4f5f8; }
+.world-systems .toc a { border-color: var(--line); background: var(--win2); border-radius: 6px; text-transform: none; letter-spacing: .02em; }
+.world-systems .toc a::before { content: "# "; color: var(--g2); }
+.world-systems .toc a:hover { background: #2d3140; border-color: var(--g); }
+.world-systems .spec { background: var(--win2); border-color: var(--line); border-radius: 8px; }
+.world-systems .spec:target { outline-color: var(--g); box-shadow: 0 0 0 3px #8ab4ff33; }
+.world-systems .spec h3 { color: #f4f5f8; }
+.world-systems .docket { background: #141518; border-color: var(--line); border-radius: 8px; }
+.world-systems .docket div, .world-systems .frame, .world-systems .frame .reel, .world-systems .frame .cap { border-color: var(--line); }
+.world-systems .frame { background: #141518; border-radius: 8px; overflow: hidden; }
+.world-systems .btn { border-radius: 6px; }
+.world-systems .btn:hover { color: #0d1220; }
+
+/* ---- on the bench ---- */
+.world-systems section.band > .wrap::after, .world-systems main::before, .world-systems main::after {
+  content: ""; position: absolute; width: 170px; height: 130px; background: url(../assets/workshop/shaving1.png) center / contain no-repeat; pointer-events: none; z-index: 3;
+}
+.world-systems section.band > .wrap::after { right: -70px; bottom: -62px; }
+.world-systems #patents > .wrap::after { right: auto; left: -84px; background-image: url(../assets/workshop/shaving2.png); transform: rotate(24deg); }
+.world-systems #series > .wrap::after { background-image: url(../assets/workshop/shaving3.png); transform: rotate(-18deg); }
+.world-systems #launches > .wrap::after { right: auto; left: -76px; transform: rotate(150deg); }
+.world-systems #technica > .wrap::after { background-image: url(../assets/workshop/shaving2.png); transform: rotate(-35deg); }
+.world-systems #bitcamp > .wrap::after { right: auto; left: -80px; background-image: url(../assets/workshop/shaving3.png); transform: rotate(80deg); }
+.world-systems #shell > .wrap::after { transform: rotate(40deg); }
+.world-systems main::before { top: 90px; left: 1%; width: 210px; height: 160px; background-image: url(../assets/workshop/shaving2.png); transform: rotate(-20deg); }
+.world-systems main::after { top: 430px; right: 0; width: 190px; height: 146px; background-image: url(../assets/workshop/shaving3.png); transform: rotate(34deg); }
+.world-systems .ring-nav a, .world-systems .colophon { color: #fff4e2; text-shadow: 0 1px 4px #000; }
+.world-systems .colophon { opacity: .9; }
+
+@media (max-width: 700px) {
+  .world-systems .hero.wrap, .world-systems section.band > .wrap { margin-left: .6rem; margin-right: .6rem; }
+  .world-systems .hero.wrap { margin-top: 4rem; }
+  .world-systems main::before, .world-systems main::after, .world-systems section.band > .wrap::after { width: 90px; height: 70px; }
+  .world-systems section.band > .wrap::after { right: -14px; bottom: -42px; }
+  .world-systems #patents > .wrap::after, .world-systems #launches > .wrap::after, .world-systems #bitcamp > .wrap::after { left: -16px; }
+}
+/* keep the loose shavings off the text */
+.world-systems main::before { left: 0; top: 560px; width: max(0px, calc((100vw - 1080px) / 2)); height: 90px; }
+.world-systems main::after { width: max(0px, calc((100vw - 1080px) / 2)); }
+@media (max-width: 700px) { .world-systems main::before, .world-systems main::after { display: none; } }

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Floor | Juliana Neelbauer</title>
+<title>Floor | Juliana Neelbauer</title>
 <meta name="description" content="Music: playlists by Juliana Neelbauer, a photo with Imogen Heap, and a Halloween dance floor lit in ultraviolet.">
 <meta name="author" content="Juliana Neelbauer">
 <meta name="theme-color" content="#1d0630">
 <link rel="canonical" href="https://juliananeelbauer.com/worlds/music.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Floor | Juliana Neelbauer">
+<meta property="og:title" content="Floor | Juliana Neelbauer">
 <meta property="og:description" content="Music: playlists by Juliana Neelbauer, a photo with Imogen Heap, and a Halloween dance floor lit in ultraviolet.">
 <meta property="og:url" content="https://juliananeelbauer.com/worlds/music.html">
 <meta property="og:image" content="https://juliananeelbauer.com/assets/og.png">
@@ -19,25 +19,17 @@
 <style>
 body { background: #0c0214; color: #f6e9ff; --bar-ink: #f6e9ff; overflow-x: hidden; }
 a { color: #6ff3ff; }
-.lights { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, #5a0f8a 0%, #1d0630 45%, #0c0214 80%); }
-.haze { position: absolute; inset: -20%; background: radial-gradient(circle at 30% 60%, #ff2bd633, transparent 40%), radial-gradient(circle at 75% 40%, #2bf3ff2b, transparent 40%); filter: blur(30px); animation: drift 18s ease-in-out infinite alternate; }
-@keyframes drift { to { transform: translate(6%, -4%) scale(1.1); } }
-.laser { position: absolute; bottom: -10%; left: 50%; width: 3px; height: 140vh; transform-origin: 50% 100%; background: linear-gradient(transparent, var(--lc) 40%, transparent); opacity: .55; filter: blur(.6px) drop-shadow(0 0 6px var(--lc)); animation: sweep var(--t) ease-in-out infinite alternate; }
-@keyframes sweep { from { transform: rotate(var(--a1)); } to { transform: rotate(var(--a2)); } }
-.spots { position: absolute; inset: -50%; background-image: radial-gradient(circle, #ffffffcc 0 2px, transparent 3px), radial-gradient(circle, #ff8cf0aa 0 1.5px, transparent 2.5px); background-size: 120px 90px, 170px 130px; background-position: 0 0, 60px 40px; animation: spin 40s linear infinite; opacity: .5; }
-@keyframes spin { to { transform: rotate(360deg); } }
-body.dim .laser, body.dim .spots { opacity: .12; }
-
+.lights { position: fixed; inset: 0; z-index: -1; background: #05020d; }
+.lights canvas { display: block; width: 100%; height: 100%; }
 .wrap { max-width: 1100px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 .hero { min-height: 92vh; display: grid; align-content: center; justify-items: center; text-align: center; padding-top: 4rem; }
-.hero h1 { font-size: clamp(3rem, 9vw, 7rem); color: #fff; text-shadow: 0 0 20px #ff2bd6, 0 0 60px #b02bff; letter-spacing: .02em; margin: .2em 0; }
-.hero p { max-width: 54ch; font-size: 1.1em; }
-.ball { all: unset; cursor: pointer; width: 90px; height: 90px; border-radius: 50%; background: conic-gradient(from 0deg, #ddd, #888, #fff, #777, #eee, #999, #fff, #888, #ddd); box-shadow: 0 0 40px #fff6, inset -10px -10px 20px #0006; position: relative; animation: spin 8s linear infinite; }
-.ball::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-linear-gradient(0deg, transparent 0 8px, #0004 8px 9px), repeating-linear-gradient(90deg, transparent 0 8px, #0004 8px 9px); }
-.ball:focus-visible { outline: 2px solid #6ff3ff; outline-offset: 6px; }
-.string { width: 2px; height: 60px; background: #ccc6; margin: 0 auto -4px; }
-
-.booth { padding: 4rem 0; }
+.hero h1 { font-size: clamp(2.4rem, 6.4vw, 5.2rem); line-height: 1.12; color: #fff; text-shadow: 0 0 3px #000, 0 0 20px #ff2bd6, 0 0 60px #b02bff; letter-spacing: .02em; margin: .2em 0; }
+.hero p { max-width: 54ch; font-size: 1.1em; text-shadow: 0 0 4px #000, 0 1px 14px #000; }
+.hero p.sub { margin: 0 0 .6em; font-family: var(--display); font-size: clamp(1.4rem, 3.2vw, 2.2rem); }
+.switch { all: unset; cursor: pointer; margin-top: 1.4rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; padding: .6em 1.1em; border: 1px solid #6ff3ff88; border-radius: 99px; background: #05020dcc; }
+.switch:hover, .switch:focus-visible { background: #6ff3ff; color: #0c0214; }
+.booth { padding: 4rem 1.2rem; background: #05020dc4; }
+.floor { background: #05020dc4; padding-left: 1.2rem !important; padding-right: 1.2rem !important; }
 .booth h2 { color: #fff; text-shadow: 0 0 14px #2bf3ff; }
 .decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.4rem; }
 .deck { display: block; text-decoration: none; color: inherit; background: #14062299; border: 1px solid #b02bff66; padding: 1.2rem; position: relative; overflow: hidden; transition: border-color .3s, box-shadow .3s; }
@@ -61,28 +53,23 @@ body.dim .laser, body.dim .spots { opacity: .12; }
 <body class="world world-music">
 <a class="skip" href="#main">Skip to content</a>
 <header class="world-bar">
-  <a class="return" href="../index.html" title="Return to the hill (press H)">The hill</a>
+  <a class="return" href="../index.html" title="Return to the hill (press H)">Hill</a>
   <nav aria-label="Utility"><a href="about.html">About</a><a href="contact.html">Collaborate</a></nav>
 </header>
 <main id="main">
-<div class="lights" aria-hidden="true">
-  <div class="haze"></div><div class="spots"></div>
-  <div class="laser" style="--lc:#ff2bd6;--a1:-38deg;--a2:22deg;--t:7s;left:20%"></div>
-  <div class="laser" style="--lc:#2bf3ff;--a1:30deg;--a2:-25deg;--t:9s;left:50%"></div>
-  <div class="laser" style="--lc:#b02bff;--a1:-12deg;--a2:40deg;--t:6s;left:80%"></div>
-  <div class="laser" style="--lc:#7dff6a;--a1:18deg;--a2:-30deg;--t:11s;left:65%"></div>
-</div>
+<div class="lights" aria-hidden="true"><canvas id="rig"></canvas></div>
 
 <header class="hero wrap">
-  <div><div class="string" aria-hidden="true"></div><button class="ball" id="ball" aria-label="Mirror ball: toggle the lights"></button></div>
-  <div class="eyebrow" style="margin-top:2rem">VIII. The Floor</div>
-  <h1>Drop the needle</h1>
+  <div class="eyebrow">VIII. Floor</div>
+  <h1>Life OST</h1>
+  <p class="sub">Shall we dance? Shall we sing?</p>
   <p>I think in playlists. Each one is an argument about a mood, sequenced. Come in, find the booth, stay for the floor.</p>
+  <button type="button" class="switch" id="houselights" aria-pressed="false">Lights down</button>
 </header>
 
 <div class="wrap">
   <section class="booth" id="booth">
-    <h2>The booth: playlists</h2>
+    <h2>Booth: playlists</h2>
     <div class="decks" id="decks"></div>
     <div class="elsewhere">
       <a href="https://open.spotify.com/" target="_blank" rel="noopener" data-todo="spotify-profile">Spotify</a>
@@ -94,7 +81,7 @@ body.dim .laser, body.dim .spots { opacity: .12; }
   </section>
 
   <section class="floor" id="floor">
-    <h2 style="color:#fff;text-shadow:0 0 14px #ff2bd6">The floor</h2>
+    <h2 style="color:#fff;text-shadow:0 0 14px #ff2bd6">Floor</h2>
     <div class="polaroids">
       <div class="pol" style="--r:-2deg"><figure class="slot" data-slot="music/imogen-heap.jpg" data-label="With Imogen Heap"></figure><p>with Imogen Heap</p></div>
       <div class="pol" style="--r:1.6deg"><figure class="slot" data-slot="music/mushroom-costume.jpg" data-label="Halloween: the mushroom"></figure><p>Halloween: fully mycelial</p></div>
@@ -104,12 +91,13 @@ body.dim .laser, body.dim .spots { opacity: .12; }
   </section>
 </div>
 </main>
-<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="gallery.html" style="text-decoration:none">&larr; The Gallery</a><a href="theater.html" style="text-decoration:none">The Green Room &rarr;</a></nav>
+<nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="gallery.html" style="text-decoration:none">&larr; Gallery</a><a href="theater.html" style="text-decoration:none">Green Room &rarr;</a></nav>
 <footer class="colophon">
   <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
-  <span><a href="../index.html">The hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
+  <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
+<script src="../js/floor-lights.js"></script>
 <script>
 (function () {
   /* Replace url with each playlist's share link. Colors set the record label. */
@@ -125,7 +113,6 @@ body.dim .laser, body.dim .spots { opacity: .12; }
     a.innerHTML = '<div class="vinyl" style="--vc:' + p.color + '" aria-hidden="true"></div><h3>' + p.name + '</h3><p>' + p.note + '</p>';
     decks.appendChild(a);
   });
-  document.getElementById("ball").addEventListener("click", function () { document.body.classList.toggle("dim"); });
 })();
 </script>
 </body>

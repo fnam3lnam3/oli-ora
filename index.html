@@ -114,122 +114,117 @@
   .directory a { font-family: var(--display); font-size: 1.2rem; text-decoration: none; }
   .directory a:hover { text-decoration: underline; }
   .directory p { margin: .2em 0 0; font-size: .86em; color: var(--ink-soft); }
+
+  /* the portrait above the hill */
+  .crest { position: relative; text-align: center; color: #f4efe6; background: #111112; padding: 4.5rem 1rem 3rem; }
+  .crest-portrait { display: block; margin: 0 auto 1.8rem; width: min(100%, 760px, 68vh); height: auto; clip-path: circle(47.2% at 50.4% 49.7%); }
+  .crest .eyebrow { color: #f2d3a8; opacity: .85; }
+  .crest h1 { margin: .2em 0 .15em; font-size: clamp(2.4rem, min(6vw, 9vh), 5rem); }
+  .crest p { margin: 0 auto; max-width: 46ch; font-style: italic; opacity: .9; }
+
+  /* the hilltop: calculated sky behind the figures, one fixed shape so they stay aligned */
+  .hill-wrap { background: #050506; }
+  .hill { height: auto; min-height: 0; max-width: 1280px; margin: 0 auto; aspect-ratio: 2250 / 2320; background: #050506; }
+  .sky-layer { position: absolute; left: 0; top: 7.8%; width: 100%; height: auto; }
+  .figure-layer { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+  .scene .owl { position: absolute; left: 92%; top: 90%; width: 30px; height: 42px; }
+  .whisper { top: 73%; }
+  .descend { left: 50%; top: 88%; }
+  .descend .mouth { display: grid; place-items: center; width: 54px; height: 60px; border-radius: 27px 27px 3px 3px; }
+  .descend .mouth .key { width: 24px; height: 45px; filter: drop-shadow(0 0 5px #d3ad5f66); }
+  .way { background: rgba(10,12,22,.66); }
+  @media (min-width: 761px) and (max-width: 1000px) { .way { font-size: .6rem; letter-spacing: .1em; padding: .35em .5em; } .whisper { font-size: .8rem; width: 300px; } }
+  @media (max-width: 760px) {
+    .hill { aspect-ratio: auto; overflow: hidden; padding-bottom: 1rem; }
+    .scene { position: relative; inset: auto; aspect-ratio: 2250 / 2320; }
+    .signposts { position: static; margin: 1rem 1rem 0; }
+    .scroll-cue { position: static; transform: none; display: block; text-align: center; margin-top: 1.2rem; }
+  }
+
+  /* the crowd photo: every path floats around her, at every width. Positions are percentages of the photo. */
+  .hill { aspect-ratio: 1414 / 1560; container-type: inline-size; }
+  .sky-layer { top: -5.1%; }
+  .dial { display: block; }
+  .way { box-sizing: border-box; height: 7.3%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0;
+    background: #0a0a0b; border: 1px solid rgba(244,239,230,.24); font-family: var(--display); font-size: clamp(8px, 2.15cqw, 28px); letter-spacing: .04em; line-height: 1.15; }
+  .way .num { font-family: var(--mono); font-size: .55em; margin-top: .35em; }
+  .way:hover, .way:focus-visible { background: #2c2416; }
+  .descend { left: 50.28%; top: 74.8%; box-sizing: border-box; width: 17.9%; height: 12.4%; justify-content: center;
+    background: #0a0a0b; border: 1px solid rgba(244,239,230,.24); border-radius: 999px 999px 3px 3px; }
+  .descend .mouth { width: 4.2cqw; height: 4.9cqw; min-width: 15px; min-height: 17px; }
+  .descend .mouth .key { width: 45%; height: 76%; }
+  .descend .lbl { font-family: var(--display); font-size: clamp(8px, 1.75cqw, 22px); letter-spacing: .05em; margin-top: .5em; opacity: 1; }
+  .descend .num { font-family: var(--mono); font-size: max(7px, .65em); margin-top: .3em; }
+  .whisper { top: 93%; display: none; }
+  .signposts, .scroll-cue { display: none; }
+  .hill { padding: 0; position: relative; }
+  .scene { position: absolute; inset: 0; aspect-ratio: auto; }
+  .descend .lbl, .descend .num { white-space: nowrap; }
+  @media (max-width: 560px) { .descend .num { font-size: 0; } .descend .num::before { content: "xiii"; font-size: 7px; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#intro">Skip to introduction</a>
 
-<header class="hill" id="hill">
-  <div class="scene" id="scene">
-    <svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#141a33"/>
-          <stop offset=".38" stop-color="#3a3a63"/>
-          <stop offset=".62" stop-color="#8a5a72"/>
-          <stop offset=".78" stop-color="#e09a6a"/>
-          <stop offset=".86" stop-color="#f2c48d"/>
-        </linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#c88a6f"/><stop offset="1" stop-color="#4a3f5c"/>
-        </linearGradient>
-        <linearGradient id="hillnear" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#2c2a3c"/><stop offset="1" stop-color="#14131d"/>
-        </linearGradient>
-        <radialGradient id="sunglow" cx=".5" cy=".5" r=".5">
-          <stop offset="0" stop-color="#ffe2b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <rect width="1600" height="900" fill="url(#sky)"/>
-      <!-- stars of early evening -->
-      <g fill="#fff">
-        <circle cx="180" cy="90" r="1.2" class="star-tw"/><circle cx="420" cy="60" r="1"/><circle cx="640" cy="130" r="1.3" class="star-tw" style="animation-delay:1s"/>
-        <circle cx="980" cy="70" r="1"/><circle cx="1210" cy="120" r="1.4" class="star-tw" style="animation-delay:2s"/><circle cx="1420" cy="50" r="1.1"/>
-        <circle cx="300" cy="200" r=".8"/><circle cx="1500" cy="210" r=".9"/><circle cx="820" cy="40" r=".9"/><circle cx="1080" cy="190" r=".7"/>
-        <!-- Hesperus: the evening star, which is also the morning star. Frege would like a word. -->
-        <circle cx="1185" cy="470" r="2.6" fill="#fff6dc"><title>Hesperus, which is Phosphorus, which is Venus</title></circle>
-      </g>
-      <!-- the set sun's afterglow over the sea -->
-      <ellipse cx="1100" cy="610" rx="420" ry="120" fill="url(#sunglow)"/>
-      <rect y="600" width="1600" height="300" fill="url(#sea)"/>
-      <!-- far islands -->
-      <path d="M0 610 C120 585 220 590 330 602 C420 590 470 575 560 600 L560 612 L0 612Z" fill="#5d4a66" opacity=".85"/>
-      <path d="M1250 612 C1320 590 1380 585 1460 598 C1520 590 1570 596 1600 600 L1600 614 L1250 614Z" fill="#5d4a66" opacity=".8"/>
-      <!-- middle ridges -->
-      <path d="M0 700 C200 640 360 650 520 676 C640 690 700 660 800 640 C900 660 1000 690 1120 676 C1300 650 1450 640 1600 690 L1600 900 L0 900Z" fill="#3a3550"/>
-      <!-- the hill -->
-      <path d="M-50 900 C150 760 420 640 640 560 C700 535 760 520 800 518 C840 520 900 535 960 560 C1180 640 1450 760 1650 900Z" fill="url(#hillnear)"/>
-      <!-- the stoa on the summit -->
-      <g transform="translate(728 438)" fill="#d9c6a8" opacity=".92">
-        <polygon points="-6,26 150,26 72,0"/>
-        <rect x="-4" y="26" width="152" height="6"/>
-        <rect x="4" y="32" width="9" height="46"/><rect x="34" y="32" width="9" height="46"/><rect x="64" y="32" width="9" height="46"/>
-        <rect x="94" y="32" width="9" height="46"/><rect x="124" y="32" width="9" height="46"/>
-        <rect x="-8" y="78" width="160" height="6"/><rect x="-14" y="84" width="172" height="5"/>
-      </g>
-      <!-- the olive tree, gnarled, and its owl -->
-      <g transform="translate(905 430)">
-        <path d="M18 92 C14 70 22 58 16 40 C26 50 30 62 30 92Z" fill="#1d1a22"/>
-        <ellipse cx="22" cy="30" rx="44" ry="22" fill="#3a4630"/>
-        <ellipse cx="-2" cy="42" rx="26" ry="14" fill="#465338"/>
-        <ellipse cx="46" cy="40" rx="28" ry="14" fill="#34402c"/>
-        <g class="owl" id="owl" transform="translate(34 16)" role="button" tabindex="0" aria-label="An owl">
-          <title>An owl, at dusk</title>
-          <ellipse cx="0" cy="8" rx="6" ry="8" fill="#22202a"/>
-          <circle cx="0" cy="0" r="5" fill="#22202a"/>
-          <circle class="owl-eye" cx="-2" cy="-.5" r="1.3" fill="#c9a24a"/><circle class="owl-eye" cx="2" cy="-.5" r="1.3" fill="#c9a24a"/>
-          <rect x="-12" y="-14" width="24" height="34" fill="transparent"/>
-        </g>
-      </g>
-      <!-- cypress on the left shoulder -->
-      <path d="M590 585 C584 540 588 500 596 470 C604 500 608 540 602 585Z" fill="#1c2420"/>
-    </svg>
-  </div>
-
+<header class="crest">
   <nav class="top-nav" aria-label="Utility">
     <a href="worlds/about.html">About</a>
     <a href="worlds/contact.html">Collaborate</a>
   </nav>
+  <img class="crest-portrait" src="assets/images/summit.jpg" width="1024" height="996" alt="Portrait of Juliana Neelbauer in dark draped clothing, framed by a circle of flowing silver lines with a gold maze behind her head">
+  <div class="eyebrow">A hilltop. Twelve paths, and one way down.</div>
+  <h1>Juliana Neelbauer</h1>
+  <p>attorney, builder, and student of systems: agents, institutions, stories, and the rules that move them.</p>
+</header>
 
-  <div class="masthead">
-    <div class="eyebrow">A hilltop. Twelve paths, and one way down.</div>
-    <h1>Juliana Neelbauer</h1>
-    <p>Attorney, builder, and student of systems: agents, institutions, stories, and the rules that move them.</p>
+<div class="hill-wrap">
+<header class="hill" id="hill">
+  <div class="scene" id="scene">
+    <img class="sky-layer" src="assets/images/hilltop-sky.svg" alt="The pre-dawn sky over Mount Olympus on 10 September 2026, with Orion, Mars and Jupiter">
+    <img class="figure-layer" src="assets/images/hilltop-crowd.png" alt="A woman in a fur mantle points at the sky from a rocky hilltop while a large crowd gathers below">
+    <svg class="owl" id="owl" viewBox="-12 -14 24 34" role="button" tabindex="0" aria-label="An owl">
+      <title>An owl, before dawn</title>
+      <ellipse cx="0" cy="8" rx="6" ry="8" fill="#3b3946"/><circle cx="0" cy="0" r="5" fill="#3b3946"/>
+      <circle class="owl-eye" cx="-2" cy="-.5" r="1.3" fill="#c9a24a"/><circle class="owl-eye" cx="2" cy="-.5" r="1.3" fill="#c9a24a"/>
+    </svg>
   </div>
+
+  
 
   <div class="dial" id="dial" aria-label="Paths down the hill">
     <svg class="rays" viewBox="0 0 100 100" preserveAspectRatio="none" id="rays"></svg>
     <!-- data-color: the color the world will greet you in -->
-    <a class="way" href="worlds/career.html"  data-color="#1f2a44" data-hint="The record: practice, firms, faculty, and the long arc of a career.">The Ledger<span class="num">i</span></a>
-    <a class="way" href="worlds/systems.html" data-color="#0b1510" data-hint="Agent charters, patents, platforms, hackathons, and the incubator that taught me to build.">The Workshop<span class="num">ii</span></a>
-    <a class="way" href="worlds/voices.html"  data-color="#2a0c18" data-hint="Podcasts, talks, and the press: thinking out loud, on the record.">The Studio<span class="num">iii</span></a>
-    <a class="way" href="worlds/energy.html"  data-color="#140f04" data-hint="Compute needs power. Power needs capital. A ladder named for Kardashev.">The Grid<span class="num">iv</span></a>
-    <a class="way" href="worlds/space.html"   data-color="#03040b" data-hint="Water on the Moon, law in orbit, and capital for the launch pad.">The Orbit<span class="num">v</span></a>
-    <a class="way" href="worlds/writing.html" data-color="#22180f" data-hint="Stories, speeches, working notes, and a quartet of novels named for the seasons.">The Library<span class="num">vi</span></a>
-    <a class="way" href="worlds/gallery.html" data-color="#5a3024" data-hint="Paintings from a life, hung under industrial beams. Pastels from the garden.">The Gallery<span class="num">vii</span></a>
-    <a class="way" href="worlds/music.html"   data-color="#1d0630" data-hint="Playlists, a mushroom costume, and a dance floor lit in ultraviolet.">The Floor<span class="num">viii</span></a>
-    <a class="way" href="worlds/theater.html" data-color="#3a2410" data-hint="A warm green room, a mirror full of memories, and five minutes to places.">The Green Room<span class="num">ix</span></a>
-    <a class="way" href="worlds/trails.html"  data-color="#0c1a10" data-hint="Cities circled on foot. Maps nailed to trees that do not belong there.">The Forest<span class="num">x</span></a>
-    <a class="way" href="worlds/radio.html"   data-color="#050816" data-hint="KB3TAG. A rig by the window, Orion overhead, and the station passing at 28,000 km/h.">The Night Shift<span class="num">xi</span></a>
-    <a class="way" href="worlds/boards.html"  data-color="#121212" data-hint="The tables where I sit, and the missions they serve.">The Table<span class="num">xii</span></a>
-    <a class="descend" href="worlds/quarry.html" data-color="#1a1410" data-hint="Not away from the hill but into it: down through the strata to a fossil forest and a new species."><span class="mouth" aria-hidden="true"></span><span class="lbl">The Quarry<span class="num">xiii &middot; the way down</span></span></a>
+    <a class="way" href="worlds/career.html"  data-color="#1f2a44" data-hint="The record: practice, firms, faculty, and the long arc of a career.">Ledger<span class="num">i</span></a>
+    <a class="way" href="worlds/systems.html" data-color="#0b1510" data-hint="Agent charters, patents, platforms, hackathons, and the incubator that taught me to build.">Workshop<span class="num">ii</span></a>
+    <a class="way" href="worlds/voices.html"  data-color="#2a0c18" data-hint="Podcasts, talks, and the press: thinking out loud, on the record.">Studio<span class="num">iii</span></a>
+    <a class="way" href="worlds/energy.html"  data-color="#140f04" data-hint="Compute needs power. Power needs capital. A ladder named for Kardashev.">Grid<span class="num">iv</span></a>
+    <a class="way" href="worlds/space.html"   data-color="#03040b" data-hint="Water on the Moon, law in orbit, and capital for the launch pad.">Orbit<span class="num">v</span></a>
+    <a class="way" href="worlds/writing.html" data-color="#22180f" data-hint="Stories, speeches, working notes, and a quartet of novels named for the seasons.">Library<span class="num">vi</span></a>
+    <a class="way" href="worlds/gallery.html" data-color="#5a3024" data-hint="Paintings from a life, hung under industrial beams. Pastels from the garden.">Gallery<span class="num">vii</span></a>
+    <a class="way" href="worlds/music.html"   data-color="#1d0630" data-hint="Playlists, a mushroom costume, and a dance floor lit in ultraviolet.">Floor<span class="num">viii</span></a>
+    <a class="way" href="worlds/theater.html" data-color="#3a2410" data-hint="A warm green room, a mirror full of memories, and five minutes to places.">Green Room<span class="num">ix</span></a>
+    <a class="way" href="worlds/trails.html"  data-color="#0c1a10" data-hint="Cities circled on foot. Maps nailed to trees that do not belong there.">Forest<span class="num">x</span></a>
+    <a class="way" href="worlds/radio.html"   data-color="#050816" data-hint="KB3TAG. A rig by the window, Orion overhead, and the station passing at 28,000 km/h.">Night Shift<span class="num">xi</span></a>
+    <a class="way" href="worlds/boards.html"  data-color="#121212" data-hint="Service is good work: boards, and the missions they serve.">Table<span class="num">xii</span></a>
+    <a class="descend" href="worlds/quarry.html" data-color="#1a1410" data-hint="Not away from the hill but into it: down through the strata to a fossil forest and a new species."><span class="mouth" aria-hidden="true"><svg class="key" viewBox="13 3.5 22 41" fill="none" stroke="url(#keyGold)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="keyGold" gradientUnits="userSpaceOnUse" x1="14" y1="5" x2="34" y2="43"><stop offset="0" stop-color="#f6e2a4"/><stop offset=".3" stop-color="#d3ad5f"/><stop offset=".55" stop-color="#a87f38"/><stop offset=".75" stop-color="#e2c176"/><stop offset="1" stop-color="#9a7232"/></linearGradient></defs><circle cx="24" cy="14" r="7.5"/><circle cx="24" cy="14" r="2.2" fill="url(#keyGold)" stroke="none"/><path d="M24 21.5V41M24 31h8M24 37h6"/></svg></span><span class="lbl">Quarry<span class="num">xiii &middot; the way down</span></span></a>
   </div>
 
   <div class="whisper" id="whisper" aria-live="polite"><b>Every road goes down the hill.</b>Each opens onto a different world. Hover to see where a path leads.</div>
 
   <nav class="signposts" aria-label="Paths (compact)">
-    <a href="worlds/career.html">I. The Ledger</a><a href="worlds/systems.html">II. The Workshop</a>
-    <a href="worlds/voices.html">III. The Studio</a><a href="worlds/energy.html">IV. The Grid</a>
-    <a href="worlds/space.html">V. The Orbit</a><a href="worlds/writing.html">VI. The Library</a>
-    <a href="worlds/gallery.html">VII. The Gallery</a><a href="worlds/music.html">VIII. The Floor</a>
-    <a href="worlds/theater.html">IX. The Green Room</a><a href="worlds/trails.html">X. The Forest</a>
-    <a href="worlds/radio.html">XI. The Night Shift</a><a href="worlds/boards.html">XII. The Table</a>
-    <a href="worlds/quarry.html" data-color="#1a1410" style="grid-column:1 / -1;text-align:center">XIII. The Quarry: the way down</a>
+    <a href="worlds/career.html">I. Ledger</a><a href="worlds/systems.html">II. Workshop</a>
+    <a href="worlds/voices.html">III. Studio</a><a href="worlds/energy.html">IV. Grid</a>
+    <a href="worlds/space.html">V. Orbit</a><a href="worlds/writing.html">VI. Library</a>
+    <a href="worlds/gallery.html">VII. Gallery</a><a href="worlds/music.html">VIII. Floor</a>
+    <a href="worlds/theater.html">IX. Green Room</a><a href="worlds/trails.html">X. Forest</a>
+    <a href="worlds/radio.html">XI. Night Shift</a><a href="worlds/boards.html">XII. Table</a>
+    <a href="worlds/quarry.html" data-color="#1a1410" style="grid-column:1 / -1;text-align:center">XIII. Quarry: the way down</a>
   </nav>
 
   <div class="veil" id="veil"></div>
   <a class="scroll-cue" href="#intro">Or stay a while &darr;</a>
 </header>
+</div>
 
 <main class="below" id="intro">
   <div class="intro">
@@ -251,7 +246,7 @@
       <ul>
         <li><a href="worlds/career.html">Outside counsel to IP-driven companies; admitted in Maryland and Georgia; UMD Law</a></li>
         <li><a href="worlds/career.html">Hackathon legal clinics since 2014: Bitcamp, HackGT, Technica</a></li>
-        <li><a href="worlds/quarry.html#lepidodendron">Paleoflora Research Grant Fellow: <i>Lepidodendron viroyensis</i></a></li>
+        <li><a href="worlds/quarry.html#lepidodendron">Paleoflora Research Grant Fellow: fossil lycopsids from Viroy, Peru</a></li>
         <li><a href="worlds/systems.html#shell">Founding Advisor and Alumni Advisory Board lead, Startup Shell</a></li>
         <li><a href="worlds/space.html">Cofounder, UMD Space Law Society</a></li>
         <li><a href="worlds/voices.html">The Mother Board, 2019 to 2021</a></li>
@@ -274,8 +269,8 @@
       <span class="status experiment">Experiment</span>
       <h3>In the field</h3>
       <ul>
-        <li><a href="worlds/systems.html#patents">Mosaic Zipper ROLM provisionals</a></li>
-        <li><a href="worlds/systems.html#series">Proof analysis and market economics series</a></li>
+        <li><a href="worlds/systems.html#patents">MOSAIC IAM + ROLM and ZIPPER Permissioning + ROLM provisionals</a></li>
+        <li><a href="worlds/systems.html#series">Proofs at Scale and Coevolutionary Market Economics series</a></li>
         <li><a href="worlds/radio.html">Mesh networks and remote sensing</a></li>
         <li><a href="worlds/trails.html">Circumnavigating New York and Philadelphia on foot</a></li>
       </ul>
@@ -285,24 +280,24 @@
   <nav class="directory" aria-label="All worlds">
     <div class="eyebrow" style="margin-bottom:1rem">The twelve paths and the way down, for those who prefer a map to a hill</div>
     <ol>
-      <li><a href="worlds/career.html">The Ledger</a><p>Career and practice.</p></li>
-      <li><a href="worlds/systems.html">The Workshop</a><p>Agent systems, IP, hackathons, Startup Shell.</p></li>
-      <li><a href="worlds/voices.html">The Studio</a><p>Podcasts, talks, press.</p></li>
-      <li><a href="worlds/energy.html">The Grid</a><p>Energy and compute.</p></li>
-      <li><a href="worlds/space.html">The Orbit</a><p>Space law and space finance.</p></li>
-      <li><a href="worlds/writing.html">The Library</a><p>Fiction, speeches, notes, Seasons.</p></li>
-      <li><a href="worlds/gallery.html">The Gallery</a><p>Paintings and pastels.</p></li>
-      <li><a href="worlds/music.html">The Floor</a><p>Playlists and the dance floor.</p></li>
-      <li><a href="worlds/theater.html">The Green Room</a><p>A life on and around the stage.</p></li>
-      <li><a href="worlds/trails.html">The Forest</a><p>Trail running and city circumnavigations.</p></li>
-      <li><a href="worlds/radio.html">The Night Shift</a><p>Amateur radio and mesh networks.</p></li>
-      <li><a href="worlds/boards.html">The Table</a><p>Boards and advisory roles.</p></li>
-      <li><a href="worlds/quarry.html">The Quarry</a><p>Science: paleobotany, research grants, a solar car.</p></li>
+      <li><a href="worlds/career.html">Ledger</a><p>Career and practice.</p></li>
+      <li><a href="worlds/systems.html">Workshop</a><p>Agent systems, IP, hackathons, Startup Shell.</p></li>
+      <li><a href="worlds/voices.html">Studio</a><p>Podcasts, talks, press.</p></li>
+      <li><a href="worlds/energy.html">Grid</a><p>Energy and compute.</p></li>
+      <li><a href="worlds/space.html">Orbit</a><p>Space law and space finance.</p></li>
+      <li><a href="worlds/writing.html">Library</a><p>Fiction, speeches, notes, Seasons.</p></li>
+      <li><a href="worlds/gallery.html">Gallery</a><p>Paintings and pastels.</p></li>
+      <li><a href="worlds/music.html">Floor</a><p>Playlists and the dance floor.</p></li>
+      <li><a href="worlds/theater.html">Green Room</a><p>A life on and around the stage.</p></li>
+      <li><a href="worlds/trails.html">Forest</a><p>Trail running and city circumnavigations.</p></li>
+      <li><a href="worlds/radio.html">Night Shift</a><p>Amateur radio and mesh networks.</p></li>
+      <li><a href="worlds/boards.html">Table</a><p>Boards and advisory roles.</p></li>
+      <li><a href="worlds/quarry.html">Quarry</a><p>Science: paleobotany, research grants, a solar car.</p></li>
     </ol>
   </nav>
 
   <footer class="colophon">
-    <span>&copy; <span id="yr">2026</span> Juliana Neelbauer. Hand-built. No trackers, no cookies, no frameworks.</span>
+    <span>&copy; <span id="yr">2026</span> Juliana Neelbauer. Hand-built. No trackers, no cookies, no frameworks. Sky: Mount Olympus, 10 September 2026, 05:45; star data HYG Database v4.1, CC BY-SA 4.0.</span>
     <span><a href="worlds/about.html">About</a> &middot; <a href="worlds/contact.html">Collaborate</a> &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="api/profile.json">profile.json</a> &middot; <a href="humans.txt">humans.txt</a></span>
   </footer>
 </main>
@@ -314,19 +309,15 @@
   var dial = document.getElementById("dial"), rays = document.getElementById("rays");
   var ways = Array.prototype.slice.call(dial.querySelectorAll(".way"));
   var whisper = document.getElementById("whisper"), defaultWhisper = whisper.innerHTML;
-  var CX = 50, CY = 61, RX = 41, RY = 27;
+  var CX = 50, CY = 55;
+  var SPOTS = [[39.60,4.23,22.07],[86.99,5.77,24.05],[82.89,30.51,21.64],[83.95,50.90,18.81],[81.90,70.00,20.01],[50.28,95.19,23.06],[70.65,85.58,23.69],[29.92,85.58,20.58],[18.67,70.00,28.08],[16.62,50.90,21.64],[17.61,30.51,27.02],[16.97,19.55,20.23]];
   var NS = "http://www.w3.org/2000/svg";
 
   function place() {
     while (rays.firstChild) rays.removeChild(rays.firstChild);
-    var hill = document.getElementById("hill").getBoundingClientRect();
-    var mh = document.querySelector(".masthead").getBoundingClientRect();
-    var minY = Math.max(35, (mh.bottom - hill.top + 34) / hill.height * 100);
-    ways.forEach(function (a, i) {
-      var th = -Math.PI / 2 + i * (2 * Math.PI / ways.length);
-      var x = CX + RX * Math.cos(th), y = CY + RY * Math.sin(th);
-      if (y < minY) y = minY + (y - (CY - RY)) * 0.35;   // compress the northern arc beneath the masthead
-      a.style.left = x + "%"; a.style.top = y + "%";
+        ways.forEach(function (a, i) {
+      var x = SPOTS[i][0], y = SPOTS[i][1];
+      a.style.left = x + "%"; a.style.top = y + "%"; a.style.width = SPOTS[i][2] + "%";
       var ln = document.createElementNS(NS, "line");
       ln.setAttribute("x1", CX); ln.setAttribute("y1", CY - 3); ln.setAttribute("x2", x); ln.setAttribute("y2", y);
       rays.appendChild(ln);
@@ -337,7 +328,7 @@
   window.addEventListener("resize", place);
 
   var down = dial.querySelector(".descend");
-  function litDown(on) { whisper.innerHTML = on ? "<b>The Quarry</b>" + down.getAttribute("data-hint") : defaultWhisper; }
+  function litDown(on) { whisper.innerHTML = on ? "<b>Quarry</b>" + down.getAttribute("data-hint") : defaultWhisper; }
   ["mouseenter","focus"].forEach(function (ev) { down.addEventListener(ev, function () { litDown(true); }); });
   ["mouseleave","blur"].forEach(function (ev) { down.addEventListener(ev, function () { litDown(false); }); });
 
@@ -363,7 +354,7 @@
       e.preventDefault();
       var hill = document.getElementById("hill"), scene = document.getElementById("scene");
       document.getElementById("veil").style.background = color;
-      var x = a._x || (a.classList.contains("descend") ? 38.5 : 50), y = a._y || (a.classList.contains("descend") ? 83 : 80);
+      var x = a._x || 50, y = a._y || (a.classList.contains("descend") ? 88 : 80);
       scene.style.transformOrigin = x + "% " + y + "%";
       scene.style.transform = "scale(2.6)";
       scene.style.filter = "blur(2px)";

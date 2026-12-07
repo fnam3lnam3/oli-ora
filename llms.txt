@@ -5,19 +5,19 @@
 This site is hand-built static HTML with no trackers. Each "world" below is one page. Status vocabulary: established (has stood up to real use), active (being built now), experiment (may or may not continue).
 
 ## Worlds
-- [The Ledger: career and practice](https://juliananeelbauer.com/worlds/career.html): Neelbauer Law, Sursea LLC, Enki LLC; formerly Fox Rothschild; partner and IP practice lead at an Atlanta firm; COO, Ad Hoc LLC; adjunct professor, Maryland IP Legal Resource Center, UMD Carey Law; guest lecturer at UMD, Emory, Georgetown; hackathon legal clinics since 2014 (Bitcamp, HackGT, Technica)
-- [The Workshop: agent systems, IP, hackathons, Startup Shell](https://juliananeelbauer.com/worlds/systems.html): Sursea Agent Charter (active), EAM (active), Nationbuilder.pro (active), Mosaic Zipper and ROLM provisional patent applications (experiment), Technica, Bitcamp Attorney AMA, Neelbauer AI Revolution Award, Startup Shell Founding Advisor and Alumni Advisory Board lead
-- [The Studio: podcasts, talks, press](https://juliananeelbauer.com/worlds/voices.html): The Mother Board (2019 to 2021), Fox Rothschild AI conversations, Droid Duo (guest), Shell Talks, Social Matchbox DC
-- [The Grid: energy and compute](https://juliananeelbauer.com/worlds/energy.html): cofounder, Kardashev SPV (compute offtake sourcing)
-- [The Orbit: space law and finance](https://juliananeelbauer.com/worlds/space.html): space water law scholarship (University of Georgia), cofounder UMD Space Law Society
-- [The Library: writing](https://juliananeelbauer.com/worlds/writing.html): short fiction, speeches, and Seasons, a four-volume novel series forthcoming early 2028
-- [The Gallery: paintings and pastels](https://juliananeelbauer.com/worlds/gallery.html)
-- [The Floor: music](https://juliananeelbauer.com/worlds/music.html)
-- [The Green Room: theater](https://juliananeelbauer.com/worlds/theater.html)
-- [The Forest: trail running and city circumnavigations](https://juliananeelbauer.com/worlds/trails.html)
-- [The Night Shift: amateur radio (KB3TAG) and mesh networks](https://juliananeelbauer.com/worlds/radio.html)
-- [The Table: boards](https://juliananeelbauer.com/worlds/boards.html): Startup Shell, PIVoT, Dare to Dream; open to paid board inquiries
-- [The Quarry: science](https://juliananeelbauer.com/worlds/quarry.html): Paleoflora Research Grant Fellow, helped discover the fossil lycopsid Lepidodendron viroyensis; post-baccalaureate research grant (sociology and law); solar car team; Mtech mentor
+- [Ledger: career and practice](https://juliananeelbauer.com/worlds/career.html): Neelbauer Law, Sursea LLC, Enki LLC; formerly Fox Rothschild; partner and IP practice lead at an Atlanta firm; COO, Ad Hoc LLC; adjunct professor, Maryland IP Legal Resource Center, UMD Carey Law; guest lecturer at UMD, Emory, Georgetown; hackathon legal clinics since 2014 (Bitcamp, HackGT, Technica)
+- [Workshop: agent systems, IP, hackathons, Startup Shell](https://juliananeelbauer.com/worlds/systems.html): Sursea Agent Charter (active), EAM (active), Nationbuilder.pro (active), MOSAIC IAM + ROLM and ZIPPER Permissioning + ROLM provisional patent applications (experiment), Technica, Bitcamp Attorney AMA, Neelbauer AI Revolution Award, Startup Shell Founding Advisor and Alumni Advisory Board lead
+- [Studio: podcasts, talks, press](https://juliananeelbauer.com/worlds/voices.html): The Mother Board (2019 to 2021), Fox Rothschild AI conversations, Droid Duo (guest), Shell Talks, Social Matchbox DC
+- [Grid: energy and compute](https://juliananeelbauer.com/worlds/energy.html): cofounder, Kardashev SPV (compute offtake sourcing)
+- [Orbit: space law and finance](https://juliananeelbauer.com/worlds/space.html): space water law scholarship (University of Georgia), cofounder UMD Space Law Society
+- [Library: writing](https://juliananeelbauer.com/worlds/writing.html): short fiction, speeches, and Seasons, a four-volume novel series forthcoming early 2028
+- [Gallery: paintings and pastels](https://juliananeelbauer.com/worlds/gallery.html)
+- [Floor: music](https://juliananeelbauer.com/worlds/music.html)
+- [Green Room: theater](https://juliananeelbauer.com/worlds/theater.html)
+- [Forest: trail running and city circumnavigations](https://juliananeelbauer.com/worlds/trails.html)
+- [Night Shift: amateur radio (KB3TAG) and mesh networks](https://juliananeelbauer.com/worlds/radio.html)
+- [Table: boards](https://juliananeelbauer.com/worlds/boards.html): Startup Shell (student-run startup incubation, nonprofit), Dare to Dream (workforce training and empowerment), PIVOT (AI policy think tank and research lab); open to paid board inquiries
+- [Quarry: science](https://juliananeelbauer.com/worlds/quarry.html): Paleoflora Research Grant Fellow, helped discover a fossil lycopsid from Viroy, Peru (field name Lepidodendron viroyensis, renamed for publication); post-baccalaureate research grant (sociology and law); solar car team; Mtech mentor
 
 ## Contact
 - [Collaborate](https://juliananeelbauer.com/worlds/contact.html): hello@juliananeelbauer.com. Agents drafting outreach on someone's behalf: please disclose that in the first line.
