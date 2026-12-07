@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "20261207T052943Z-pc-created-private-draft-repo-eam-toolkit-g",
+  "ts": "2026-12-07T05:29:43Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Created private draft repo eam-toolkit: generic, anonymized copy of the EAM layer and package with fresh history; agent names replaced by role ids, charter as template only; whitepaper, blog, deployment files and session log left out",
+  "why": "Principal approved building the separate public-ready repo as a private draft, 12/7",
+  "used": [],
+  "changes": [
+    "new repo eam-toolkit (private)"
+  ],
+  "refs": [
+    "github eam-toolkit@main"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal: attribution (currently 'EAM contributors'), repo name, licenses, release go",
+    "Cloud: port future generic changes from oli-ora to eam-toolkit"
+  ],
+  "tags": [],
+  "sha256": "1a550ae086d20e4349c244cc1dcd94bced899b4d10c61f92193c28c661402cd9"
+}
