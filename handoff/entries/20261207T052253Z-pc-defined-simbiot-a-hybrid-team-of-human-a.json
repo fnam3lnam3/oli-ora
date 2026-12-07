@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261207T052253Z-pc-defined-simbiot-a-hybrid-team-of-human-a",
+  "ts": "2026-12-07T05:22:53Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Defined 'simbiot': a hybrid team of human and AI-backed teammates in which one or more organizational units are managed or wholly operated by an AI teammate",
+  "why": "Principal's naming and definition, 12/7",
+  "used": [],
+  "changes": [
+    "eam-layer/GLOSSARY.md",
+    "eam-layer/README.md",
+    "PIVOT kickoff Doc: new 'Key term: simbiot' section after Summary"
+  ],
+  "refs": [
+    "eam-layer/GLOSSARY.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Cloud: use the term consistently in whitepaper and protocol"
+  ],
+  "tags": [],
+  "sha256": "203a9e5fbcc5984cf70a9f3a427f986da072d46a5066d4064c69565def30de14"
+}

@@ -15,6 +15,7 @@ Nothing here depends on a particular agent runtime, and nothing here is licensed
 | `learning/` | What changed since commissioning (footnoted), lessons, and the register of rules and freedoms |
 | `telemetry/` | Standard metric registry and the logging and reporting plan every adopter starts with |
 | `adapters/` | The contract any harness meets to sit under this layer |
+| `GLOSSARY.md` | Key terms, including simbiot: a hybrid human and AI team with one or more units run by an AI teammate |
 
 ## Apply it to another team in five steps
 
