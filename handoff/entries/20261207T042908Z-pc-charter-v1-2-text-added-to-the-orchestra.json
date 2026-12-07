@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T042908Z-pc-charter-v1-2-text-added-to-the-orchestra",
+  "ts": "2026-12-07T04:29:08Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Charter v1.2 text added to the orchestrator's and CISO's live instructions, with a payment-timing rule: accrued pay held by the agent-business entity until agents can hold funds; outside start date 2027-02-28",
+  "why": "Principal's direction 12/6; closes charter coverage gap (proposed rule P-7)",
+  "used": [],
+  "changes": [
+    "live agent instructions (orchestrator, CISO)"
+  ],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [
+    "Principal: add the payment-timing rule to the three specialists too?"
+  ],
+  "tags": [],
+  "sha256": "a36abbc1f4b242818f33939dc5381dcfb5267ff8a7ebf1b3b27bd3d9f12dc221"
+}
