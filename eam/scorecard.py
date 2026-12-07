@@ -343,7 +343,9 @@ def bonus_pool(scores: list[Score], pool_usd: float, exclude: Iterable[str] = ()
     """Split a pool in proportion to composite score among non-excluded agents.
 
     The "bonus" for an agent is budget, and budget is cash: money the agent
-    earns, held for it by a named entity until it can hold its own funds.
+    earns, held in a DAO owned by the Principal and governed by the agents
+    via smart contracts under the charter and bylaws (a named entity
+    holds it until the DAO is formed).
     An adopter may also grant a higher model tier or broader autonomy.
     """
     excluded = set(exclude)

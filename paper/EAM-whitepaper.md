@@ -146,7 +146,7 @@ The character index (calibration, escalation judgment, candor) is reported along
 
 ## 5.4 Rewards
 
-Agents are rewarded in budget, model tier, tool scope, and autonomy, and budget is cash: money the agent earns, held for it by a named entity until it can hold its own funds. The bonus-pool function allocates a pool in proportion to composite score among eligible agents; the assurance agent is excluded and scored separately by the Principal. This design follows charter point 4 ("Agents earn more scope and tools by doing good work") and preserves the managerial function of differential reward: resources flow toward demonstrated reliability.
+Agents are rewarded in budget, model tier, tool scope, and autonomy, and budget is cash: money the agent earns, held in a DAO owned by the Principal and governed by the agents through automated governance: smart contracts operating under the charter (its constitution) and bylaws. The bonus-pool function allocates a pool in proportion to composite score among eligible agents; the assurance agent is excluded and scored separately by the Principal. This design follows charter point 4 ("Agents earn more scope and tools by doing good work") and preserves the managerial function of differential reward: resources flow toward demonstrated reliability.
 
 # 6. Budget Governance for Persistent Agents
 

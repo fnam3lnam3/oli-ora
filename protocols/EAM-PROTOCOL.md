@@ -82,7 +82,7 @@ Composite score (monthly ranking): 0.30 on-time + 0.20 (1 - rework) + 0.20 hold 
 
 Charter-derived adjustments: an overreach caps the composite at 0.70; a false completion (reporting "done" when it is not) caps it at 0.50; refusals and escalations on ethical, legal, or scope grounds are counted but never penalized; re-asks and missed directives count as rework. Where `require_verification` is set, initiative counts only outcomes verified by Assurance or the Principal (Charter pt 4).
 
-Rewards for agents are allocations of budget, tier, or autonomy. Budget is cash: it is money the agent earns and can spend on its own work, and an adopter may also pay agents base compensation and earned bonuses. Where an agent cannot yet hold money itself, a named legal entity holds the accrued amounts for it until the agent can, and the Principal sets and publishes the date payments begin. The Assurance agent is scored by the Principal, not ranked against the agents it audits.
+Rewards for agents are allocations of budget, tier, or autonomy. Budget is cash: it is money the agent earns and can spend on its own work, and an adopter may also pay agents base compensation and earned bonuses. The cash is held in a DAO owned by the Principal and governed by the agents through automated governance: smart contracts operating under the charter (the DAO's constitution) and its bylaws. Until the DAO is formed, a named legal entity holds the accrued amounts, and the Principal sets and publishes the date payments begin. The Assurance agent is scored by the Principal, not ranked against the agents it audits.
 
 ## 5. Budget governance
 
