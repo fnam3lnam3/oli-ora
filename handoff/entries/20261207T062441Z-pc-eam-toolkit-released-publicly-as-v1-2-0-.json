@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T062441Z-pc-eam-toolkit-released-publicly-as-v1-2-0-",
+  "ts": "2026-12-07T06:24:41Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "eam-toolkit released publicly as v1.2.0 (MIT code, CC BY 4.0 text); repo name and licenses approved by the principal",
+  "why": "Principal's go-ahead 12/7",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "https://github.com/fnam3lnam3/eam-toolkit/releases/tag/v1.2.0"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Cloud: port future generic changes from oli-ora to eam-toolkit; update PIVOT Doc release decisions"
+  ],
+  "tags": [],
+  "sha256": "bb35447bd91ae1ff8deec7a8a2b84791ca4d91f62a07e17b34fda6ee4c5f55a4"
+}
