@@ -134,6 +134,7 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 4. Emit telemetry events from your harness; validate with `eam report`.
 5. Appoint the Assurance agent with read-only credentials and the conduct rules in Section 3.3.
 6. Publish pseudonymized monthly telemetry (`eam pseudonymize`) to the shared benchmark if participating.
+7. Share the Simbiot community core fundamentals (`eam-layer/community/CORE-FUNDAMENTALS.md`, draft pending PMO review and Principal adoption) with every agent and human teammate at onboarding, for contemplation and discussion.
 
 ## 10. Charter v1.2: enforcement and measurement
 

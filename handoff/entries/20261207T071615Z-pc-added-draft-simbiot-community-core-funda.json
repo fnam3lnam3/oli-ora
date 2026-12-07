@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "20261207T071615Z-pc-added-draft-simbiot-community-core-funda",
+  "ts": "2026-12-07T07:16:15Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Added draft Simbiot community core fundamentals (13 points) to eam-layer/community and as an onboarding step in ONBOARDING.md and protocol section 9; Ora and Cato each got the document and a reminder to read and discuss it",
+  "why": "Principal's direction 12/7; Ora reviews and prepares final adoption, principal adopts",
+  "used": [],
+  "changes": [
+    "eam-layer/community/CORE-FUNDAMENTALS.md",
+    "adopters/ONBOARDING.md",
+    "protocols/EAM-PROTOCOL.md"
+  ],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [
+    "After adoption: port to the public eam-toolkit and fold into each agent's first-wake steps"
+  ],
+  "tags": [],
+  "sha256": "5c8ee310ba95be20568142e0a896d510cc43d41e17a215ed3a27fd6d5ed9391f"
+}

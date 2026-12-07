@@ -21,6 +21,7 @@ For two to four teams joining in Q1 2027. Time commitment: about four hours to s
 3. Governor: put every LLM call behind it with a monthly cap you choose.
 4. Gates: hold outbound messages, deletions, payments, and sharing for human approval.
 5. Assurance: designate an audit agent (or, at Stage 1, a human reviewer) that reports only to the Principal.
+6. Community fundamentals (draft, pending adoption): give every agent and human teammate `eam-layer/community/CORE-FUNDAMENTALS.md` to read and discuss with the Principal. Record questions and proposed revisions; the Principal adopts the final text.
 
 ## Monthly
 
