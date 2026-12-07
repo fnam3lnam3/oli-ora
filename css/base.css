@@ -92,7 +92,7 @@ small, .small { font-size: .82em; }
 /* ---------- photo slots: drop a file at assets/photos/<slot> and it appears ---------- */
 figure.slot { margin: 0; position: relative; overflow: hidden; background: rgba(0,0,0,.06); }
 figure.slot img { width: 100%; height: 100%; object-fit: cover; }
-figure.slot.missing img { display: none; }
+figure.slot.missing img { opacity: 0; }
 figure.slot.missing::after {
   content: attr(data-label);
   position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
@@ -109,6 +109,7 @@ figure.slot figcaption { position: absolute; left: 0; right: 0; bottom: 0; paddi
 .lightbox.open { display: grid; }
 .lightbox .lb-inner { max-width: min(1100px, 92vw); max-height: 88vh; overflow: auto; color: #f4efe6; }
 .lightbox .lb-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: 0; color: #fff; font: 400 2rem/1 var(--serif); cursor: pointer; }
+.lightbox .lb-inner:has(.lb-grid) { width: min(1100px, 92vw); }
 .lightbox .lb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
 .lightbox .lb-grid figure.slot { aspect-ratio: 4/3; }
 

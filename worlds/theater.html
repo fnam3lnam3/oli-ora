@@ -44,6 +44,14 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
 .corner.tl { left: -3%; top: -4%; transform: rotate(-12deg); } .corner.br { right: -3%; bottom: -5%; transform: rotate(10deg); }
 .corner.tr { right: -2%; top: -5%; transform: rotate(8deg); } .corner.bl { left: -2%; bottom: -4%; transform: rotate(-7deg); }
 
+
+.portrait-pin { all: unset; cursor: pointer; position: absolute; right: -9%; bottom: -16%; width: 27%; z-index: 6; background: #f8f4ea; padding: 7px 7px 26px; box-shadow: 0 18px 36px #000c; transform: rotate(3.5deg); transition: transform .35s var(--ease); }
+.portrait-pin:hover, .portrait-pin:focus-visible { transform: rotate(0) scale(1.06); }
+.portrait-pin:focus-visible { outline: 2px solid #ffd089; outline-offset: 4px; }
+.portrait-pin::before { content: ""; position: absolute; top: -9px; left: 50%; width: 40%; height: 15px; transform: translateX(-50%) rotate(-2deg); background: #f3e7b8cc; box-shadow: 0 1px 2px #0003; }
+.portrait-pin figure.slot { aspect-ratio: 3/4; }
+.portrait-pin span { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-family: "Marker Felt", "Comic Sans MS", var(--sans); font-size: .72rem; color: #333; }
+@media (max-width: 700px) { .portrait-pin { right: -4%; bottom: -22%; width: 34%; } }
 .table-items { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4%; display: flex; gap: 2.4rem; align-items: flex-end; z-index: 6; }
 .charm { all: unset; cursor: pointer; opacity: .75; transition: opacity .3s, transform .3s; }
 .charm:hover, .charm:focus-visible { opacity: 1; transform: translateY(-4px); }
@@ -100,6 +108,7 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
         <div class="bulbs" id="bulbs" aria-hidden="true"></div>
         <div class="mirror">
           <div class="snaps" id="snaps"></div>
+          <button class="portrait-pin" id="pin" aria-label="Open portraits from the dressing table"><figure class="slot" data-slot="theater/dressing-table-1.jpg" data-label="At the dressing table" data-alt="Smiling at the dressing table in a blue and gold period costume, vanity bulbs glowing behind"></figure><span>five minutes</span></button>
           <figure class="slot corner tl" data-slot="theater/date-1.jpg" data-label="Date night"></figure>
           <figure class="slot corner br" data-slot="theater/date-2.jpg" data-label="Date night"></figure>
           <figure class="slot corner tr" data-slot="theater/date-3.jpg" data-label="Date night"></figure>
@@ -176,6 +185,12 @@ figure.slot.corner { position: absolute; width: 13%; aspect-ratio: 3/4; z-index:
     wrap.appendChild(b);
   });
   JN.hydrateSlots(wrap);
+
+  document.getElementById("pin").addEventListener("click", function () {
+    var g = '<h2 style="margin:0 0 .6rem">Five minutes to places</h2><div class="lb-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">';
+    [1, 2, 3].forEach(function (n) { g += '<figure class="slot" style="aspect-ratio:3/4" data-slot="theater/dressing-table-' + n + '.jpg" data-label="Dressing table ' + n + '" data-alt="Portrait at the dressing table in costume"></figure>'; });
+    JN.openLightbox(g + "</div>");
+  });
 
   /* vanity bulbs around the mirror, one of them out, as is tradition */
   var bulbs = document.getElementById("bulbs");
