@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "20261207T062313Z-pc-supersedes-the-anonymous-credit-entry-pu",
+  "ts": "2026-12-07T06:23:13Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "superseded",
+  "what": "Supersedes the anonymous-credit entry: public EAM repo credits Juliana Neelbauer and Ora 1 and Ora 2 (AI agents), with support from Orin Labs, the PIVOT think tank and R&D, and Max Harris",
+  "why": "Principal's decision 12/7",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "github eam-toolkit@main"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "8a5f76d8e09326dd203c180f6e8844a6cec5e86a410db01897555c97b77a6bba"
+}
