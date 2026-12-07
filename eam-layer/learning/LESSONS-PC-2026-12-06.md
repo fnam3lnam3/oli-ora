@@ -9,9 +9,9 @@ Sanitized companion to `LESSONS.md` and `EVOLUTION.md`. Proposed rules are candi
 | Nov 21 | Cato commissioned as CISO on the shared backend, its own configuration, inbox and number | Fastest start; separate code and hosting proposed for later |
 | Nov 23 | Charter pt 9 amended and pt 10 added from Cato's text | Auditor independence |
 | Dec 3 | Luca, Hamilton, Carnegie launched | First specialists |
-| Dec 4 | Agent identities and texting registrations moved under the Enki entity | Keep the agent business apart from the principal's consulting firm |
+| Dec 4 | Agent identities and texting registrations moved under a separate agent-business entity (Enki) | Keep the agent business apart from the principal's other firms |
 | Dec 4 | Payroll access: Hamilton admin with an approval rule; Cato view-only | Payroll moves money; principal keeps approval, Cato audits |
-| Dec 4 | Instinct 1 (control) and Instinct 2 (EAM) added on a third-party platform | Control arm for the research comparison |
+| Dec 4 | Two external assistants added on a third-party platform, one as a non-EAM control and one under EAM | Control arm for the research comparison |
 | Dec 5 | Agents moved from Opus 5.5 to a Sonnet-class setting; runtime caching fix pushed | Spend spike, see incident below |
 | Dec 6 | Charter v1.2 ratified | Text of record |
 
@@ -44,6 +44,6 @@ Sanitized companion to `LESSONS.md` and `EVOLUTION.md`. Proposed rules are candi
 
 - Build and troubleshooting run in a developer session billed to a subscription, not through agents. Adopted in practice on December 5.
 
-## Workstation files referenced by path only
+## Sources
 
-Not copied because they contain contacts, identifiers, credentials guidance or licensed-runtime detail: `AGENT_ROSTER.md`, `AGENT_COST_RULES.md`, `CATO_PREP.md`, `ORA_HANDOFF.md`, `EAM_KICKOFF_CHANGES_2026-12-04.md`, `OPENROUTER_SPEND_PLAN.md`, all under the principal's `ora-source` folder. `CHARTER_v1.2_DRAFT.md` matches `charter/SURSEA-AGENT-CHARTER-v1.2.md` word for word; no newer charter file exists on the workstation.
+The internal roster, cost rules and setup notes stay outside this repository because they hold contacts, identifiers and licensed-runtime detail. The organization's working charter file matches `charter/SURSEA-AGENT-CHARTER-v1.2.md` word for word; no newer charter exists.
