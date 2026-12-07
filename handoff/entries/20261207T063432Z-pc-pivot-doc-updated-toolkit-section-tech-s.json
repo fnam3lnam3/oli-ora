@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "20261207T063432Z-pc-pivot-doc-updated-toolkit-section-tech-s",
+  "ts": "2026-12-07T06:34:32Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "knowledge",
+  "status": "done",
+  "what": "PIVOT Doc updated: toolkit section, tech stack row and kickoff decisions now record the public eam-toolkit v1.2.0 release and approved licenses; whitepaper preprint still open",
+  "why": "Principal's direction 12/7",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "https://docs.google.com/document/d/17qdqCKr9tHBMIhk37oPnjZ8z47pt7DKibUVPMhMGDhE/edit"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "72f213eb87d765e99c9d95b3742cce78026bf97cc3a97b48d3aa2382c5b89f73"
+}
