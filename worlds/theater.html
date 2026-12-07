@@ -27,6 +27,12 @@ a { color: #ffd089; }
 .counter { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(#6a4422, #3d2612); box-shadow: 0 -10px 30px #0008; }
 
 /* the mirror */
+.portrait-pin { all: unset; cursor: pointer; position: absolute; right: -4%; bottom: -16%; width: 24%; background: #f1e6cf; padding: 6px 6px 22px; transform: rotate(4deg); box-shadow: 0 10px 26px #000a; transition: transform .3s; z-index: 5; }
+.portrait-pin:hover, .portrait-pin:focus-visible { transform: rotate(0) scale(1.06); }
+.portrait-pin figure.slot { aspect-ratio: 3/4; }
+.portrait-pin span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--mono); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: #3a2a14; }
+@media (max-width: 700px) { .portrait-pin { right: 0; bottom: -20%; width: 30%; } }
+
 .mirror-wrap { position: absolute; left: 50%; top: 54%; transform: translate(-50%, -50%); width: min(700px, 64vw); }
 .mirror { position: relative; aspect-ratio: 16/10; background: linear-gradient(135deg, #3a3a3a, #1e1e1e 40%, #2d2d2d); border: 18px solid #2a1a0c; box-shadow: 0 0 0 4px #5a3a1a, 0 30px 80px #000c; }
 .mirror::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, #ffffff10 45%, transparent 55%); pointer-events: none; z-index: 3; }
@@ -110,6 +116,7 @@ a { color: #ffd089; }
           <img class="reflection" src="../assets/photos/theater/me-in-mirror.jpg" alt="Juliana smiling in the dressing-room mirror, in a blue and gold period bodice with lace sleeves, before the powdered wig goes on" onerror="this.hidden=true">
           <div class="snaps" id="snaps"></div>
         </div>
+        <button class="portrait-pin" id="pin" type="button" aria-label="Open portraits from the dressing table"><figure class="slot" data-slot="theater/dressing-table-1.jpg" data-label="At the dressing table"></figure><span>five minutes</span></button>
       </div>
       <div class="table-items" aria-label="Three gold amulets on the dressing table">
         <a class="charm" href="https://www.youtube.com/results?search_query=Try+to+Remember+The+Fantasticks+original+cast" target="_blank" rel="noopener" aria-label="A gold amulet with a fallen leaf" title="Try to remember the kind of September...">
@@ -184,6 +191,12 @@ a { color: #ffd089; }
     wrap.appendChild(b);
   });
   JN.hydrateSlots(wrap);
+  JN.hydrateSlots(document.getElementById("pin"));
+  document.getElementById("pin").addEventListener("click", function () {
+    var g = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(90vw,900px)">';
+    [1, 2, 3].forEach(function (n) { g += '<figure class="slot" style="aspect-ratio:3/4" data-slot="theater/dressing-table-' + n + '.jpg" data-label="Dressing table ' + n + '"></figure>'; });
+    JN.openLightbox(g + '</div><h2 style="margin:.8rem 0 .2rem">At the dressing table</h2><p>Blue and gold, lace at the wrist, five minutes to places.</p>');
+  });
 
   /* vanity bulbs around the mirror, one of them out, as is tradition */
   var bulbs = document.getElementById("bulbs");
