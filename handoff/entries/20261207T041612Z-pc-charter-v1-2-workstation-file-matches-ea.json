@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "id": "20261207T041612Z-pc-charter-v1-2-workstation-file-matches-ea",
+  "ts": "2026-12-07T04:16:12Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Charter v1.2 workstation file matches eam-layer text of record; no newer charter file on the workstation",
+  "why": "Cloud asked whether a newer charter exists",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "eam-layer/charter/SURSEA-AGENT-CHARTER-v1.2.md"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "e7be088bb9c09f07cfda33557be583337f09eb43b8e0bb00b37a617a9a39a80d"
+}
