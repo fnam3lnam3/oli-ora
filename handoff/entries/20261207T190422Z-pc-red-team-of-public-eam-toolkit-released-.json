@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T190422Z-pc-red-team-of-public-eam-toolkit-released-",
+  "ts": "2026-12-07T19:04:22Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Red team of public eam-toolkit; released v1.2.1: removed bar-state detail from compliance table, fixed doc paths, generic handoff guide, added SECURITY, CONTRIBUTING, CHANGELOG, CC BY text license, CI read-only permissions, caching check in adoption steps; enabled secret scanning, push protection, private vulnerability reporting; Vercel project slated for deletion by principal",
+  "why": "Principal's request 12/7",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "https://github.com/fnam3lnam3/eam-toolkit/releases/tag/v1.2.1"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal: decide whether the protocol's 'rewards never cash' rule should change given planned agent pay"
+  ],
+  "tags": [],
+  "sha256": "41056dc9d78002ead2c96a75fc1dc73f9d066a9470969b5f46a33648ebefdc5d"
+}
