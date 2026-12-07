@@ -342,8 +342,9 @@ def score(
 def bonus_pool(scores: list[Score], pool_usd: float, exclude: Iterable[str] = ()) -> dict[str, float]:
     """Split a pool in proportion to composite score among non-excluded agents.
 
-    In practice the "bonus" for an agent is budget: extra monthly token
-    allowance, a higher model tier, or broader autonomy, never cash.
+    The "bonus" for an agent is budget, and budget is cash: money the agent
+    earns, held for it by a named entity until it can hold its own funds.
+    An adopter may also grant a higher model tier or broader autonomy.
     """
     excluded = set(exclude)
     eligible = [s for s in scores if s.agent not in excluded and s.composite > 0]

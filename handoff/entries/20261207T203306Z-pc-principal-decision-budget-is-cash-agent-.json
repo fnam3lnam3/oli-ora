@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T203306Z-pc-principal-decision-budget-is-cash-agent-",
+  "ts": "2026-12-07T20:33:06Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Principal decision: budget is cash; agent pay allowed in protocol",
+  "why": "Aligns the public protocol with the Principal's agent compensation policy",
+  "used": [],
+  "changes": [
+    "protocols/EAM-PROTOCOL.md §4, eam/scorecard.py bonus_pool docstring, paper reward paragraph, public toolkit changelog"
+  ],
+  "refs": [
+    "eam-toolkit main"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "7bd169f2977b6f2a4942d8beab8326dfde55b544d83bbe33a5ac5a74ef404fa2"
+}
