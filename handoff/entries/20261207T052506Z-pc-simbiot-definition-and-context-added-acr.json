@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "20261207T052506Z-pc-simbiot-definition-and-context-added-acr",
+  "ts": "2026-12-07T05:25:06Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Simbiot definition and context added across EAM materials: README, protocol, whitepaper, playbook, onboarding, org chart, blog, glossary; evals and cato READMEs; PIVOT Doc key-term section and Appendix B.1",
+  "why": "Principal's direction 12/7: one term across the internal and public EAM materials",
+  "used": [],
+  "changes": [
+    "oli-ora docs | sursea-agent-evals README | cato README | PIVOT Doc"
+  ],
+  "refs": [
+    "eam-layer/GLOSSARY.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "When a separate public anonymized repo is created, carry GLOSSARY.md and the generic definition over"
+  ],
+  "tags": [],
+  "sha256": "bf4b27ce4db1ec6b8f72050808440bb504b1051d829c41e425386885bd4ddfe0"
+}

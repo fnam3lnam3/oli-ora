@@ -4,6 +4,8 @@ Status: Release for adoption. December 2026. License: MIT (code), CC BY 4.0 (tex
 
 EAM is the management system that operationalizes the Sursea Holdings Agent Charter v1.2 (`eam-layer/charter/`, ratified December 6, 2026), the Managing Agents Playbook v0.1 (`playbook/`), and the assurance function's rankings, rules, and loops. EAM is a management system for organizations staffed by humans and AI agents. It specifies who an agent reports to, what an agent may do without a human, how much it may spend, how its work is measured, and when the organization may add more agents. Every rule below is stated so that it can be enforced in code or verified from telemetry. A rule that exists only in a prompt is a preference, not a control.
 
+**Scope: Simbiots.** A Simbiot is a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate. A unit is AI-managed when an AI teammate directs work that people or other agents carry out, and wholly AI-operated when AI teammates do the work end to end under a human principal. This protocol applies to any Simbiot, from a single AI-managed unit to an organization whose units are mostly AI-operated.
+
 ## 1. Principles
 
 1. **Accountability stays human.** Exactly one human Principal is accountable for every agent. Licensed duties (legal advice, signed financial statements, medical judgment) are never delegated to an agent; agents assist under supervision.

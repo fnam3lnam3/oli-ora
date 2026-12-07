@@ -4,6 +4,7 @@ For two to four teams joining in Q1 2027. Time commitment: about four hours to s
 
 ## Eligibility
 
+- Your organization is a Simbiot, or will be within 30 days. A Simbiot is a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate. A unit is AI-managed when an AI teammate directs work that people or other agents carry out, and wholly AI-operated when AI teammates do the work end to end under a human principal.
 - At least one persistent agent in production, or a firm plan to deploy one within 30 days.
 - A named human Principal with authority to approve agent actions and data sharing.
 - Ability to route LLM calls through `eam-proxy` or to call the governor in-process.
