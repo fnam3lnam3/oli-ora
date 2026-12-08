@@ -2,7 +2,7 @@
 
 As of 2026-12-08. Shared copy: https://claude.ai/artifact/2SxDWJ4md9XbVkc1y5dbwd (private to the owner until shared). Update both together.
 
-A first-party OpenRouter-compatible gateway (ora-router) and two interim cost fixes are built, tested offline, and pushed to feature branches in three repositories. The harness and bedrock branches were merged to `main` on 2026-12-08 at the owner's direction (harness e8374a6, bedrock 2bf5c2b); the gateway itself is not deployed. Eight decisions below await the owner.
+A first-party OpenRouter-compatible gateway (ora-router) and two interim cost fixes are built, tested offline, and pushed to feature branches in three repositories. The harness and bedrock branches were merged to `main` on 2026-12-08 at the owner's direction (harness e8374a6, bedrock 2bf5c2b); the gateway itself is not deployed. Decisions 2 through 12 below remain open for the owner; decision 1 is closed.
 
 ## Links
 
@@ -48,7 +48,7 @@ Three facts remain unknown. Whether harness commit 7099fea (5 December caching f
 
 ## Open decisions
 
-Decisions 1 through 3 gate any savings. The remainder tune or extend the result.
+Decisions 2, 3 and 9 through 11 gate the Mac mini rollout. The remainder tune or extend the result.
 
 | # | Decision | Recommendation | Consequence of deferral |
 | --- | --- | --- | --- |
@@ -60,6 +60,10 @@ Decisions 1 through 3 gate any savings. The remainder tune or extend the result.
 | 6 | Routine model watch period | Review one week of Sonnet 5.5 check-ins for missed work; set `routine_model` to null per agent to opt out | Missed work, if any, goes unnoticed |
 | 7 | Provider clearance for client-confidential matter (Model Rule 1.6; ABA Formal Op. 512) | Keep privileged law-firm and mediation traffic on local models until provider terms are reviewed | Example config already routes privileged traffic local only |
 | 8 | Local model selection for Mac mini and Mac Studio | `qwen3:14b` is a placeholder; choose after measuring on the hardware | Privileged route has no working target |
+| 9 | Gateway exposure to Render-hosted agents: Tailscale Funnel (public HTTPS, gateway keys still enforced) or a tailnet-joined relay on Render | Funnel for the test phase; relay once stable, to keep the gateway off the public internet | Ora cannot reach the Mac mini gateway |
+| 10 | Redundancy design: standby gateway on Render, OpenRouter as fallback provider, or both | Both: Mac mini primary, Render standby, OpenRouter funded at a minimal balance until retirement criteria are met | A sleeping or offline mini takes Ora down |
+| 11 | Test plan and OpenRouter retirement criteria | Point one low-stakes agent at the gateway for several days; compare the gateway ledger with the OpenRouter invoice; cut Ora over; retire OpenRouter after one clean week. Rollback is unsetting `OPENROUTER_BASE_URL` | OpenRouter is retired without evidence, or never |
+| 12 | How Cato, Hamilton, Luca and Carnegie are billed (bedrock on OpenRouter, or Claude subscription sessions) | Check the OpenRouter Activity page by key and model, and Claude account usage; owner to confirm | Savings estimate and gateway scope stay uncertain |
 
 One further change was identified and not made: Changing where the harness places its tiered memory block relative to the cached instructions. It alters prompt structure and warrants its own review.
 
@@ -79,5 +83,5 @@ One further change was identified and not made: Changing where the harness place
 - The laptop folder `ora-source` was listed as not available to cloud sessions, so its files and logs were not reviewed.
 - Cost data reviewed ends in October 2026 (`sursea-agent-evals`, `data/ora1`).
 - Twilio, pCloud, Google Cloud storage and Google Workspace integration were not touched.
-- How the Cato, Hamilton, Luca and Carnegie agents are billed was not established. The Cato README says it runs on bedrock with Sonnet, which would bill OpenRouter under the organization key or its own `openrouter_key_env`; confirm on the OpenRouter Activity page by key.
+- How the Cato, Hamilton, Luca and Carnegie agents are billed was not established (decision 12). The Cato README says it runs on bedrock with Sonnet, which would bill OpenRouter under the organization key or its own `openrouter_key_env`; confirm on the OpenRouter Activity page by key.
 - The gateway is not deployed, and no agent has been repointed to it.
