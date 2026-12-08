@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "20261208T224925Z-pc-drive-access-by-agent-role-built-for-cat",
+  "ts": "2026-12-08T22:49:25Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "partial",
+  "what": "Drive access by agent role built for Cato review; overspend follow-ups filed as GitHub issues 2-6",
+  "why": "Cato's approve-with-conditions recommendation; morning gateway session left unmerged and undeployed work",
+  "used": [],
+  "changes": [
+    "bedrock PR: role table, drive_roles check/onboard/decommission, 14 tests; issues: harness re-pin rollout, Ora/Luca over target, move gateway to own repo, gateway decisions, memory block placement"
+  ],
+  "refs": [
+    "bedrock pull 3; harness issues 1-2; bedrock issue 4; oli-ora issues 1-2"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Cato code review; Principal: approve new gateway repo, Ora's full-scope Drive grant, Carnegie re-pin trial"
+  ],
+  "tags": [],
+  "sha256": "1d67108c7b37cd85d85bdcbbc2f0e81f18d342a50103ef25e7c8fa7378500fa1"
+}
