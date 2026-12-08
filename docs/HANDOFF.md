@@ -53,7 +53,7 @@ Decisions 1 through 3 gate any savings. The remainder tune or extend the result.
 | # | Decision | Recommendation | Consequence of deferral |
 | --- | --- | --- | --- |
 | 1 | Merge the harness branch, then the bedrock branch, to `main` | Merge harness first, bedrock second, watch one day between | No interim savings. Merging to `main` deploys to every agent tracking `main` |
-| 2 | Gateway host: Render private service or Mac mini over Tailscale | Render private service first; move to the Mac mini once local models matter | Gateway stays undeployed |
+| 2 | Gateway host (owner direction 2026-12-08: Mac mini over Tailscale, run redundantly and tested before OpenRouter is switched off) | Stage it: Gateway on the Mac mini with OpenRouter kept as a configured fallback provider and as the one-variable rollback (`OPENROUTER_BASE_URL` unset). Render-hosted agents are not on the tailnet, so they need Tailscale Funnel or a tailnet-joined relay to reach the mini | Gateway stays undeployed |
 | 3 | Issue an Anthropic Console API key for the gateway | Required. Consumer subscription tokens are not permitted in third-party harnesses | Gateway cannot call Claude directly |
 | 4 | Keep-warm window | Example is 08:00 to 19:00 Eastern, Monday to Friday, PMO key only; set to actual working hours | Pings run at placeholder hours or not at all |
 | 5 | PMO budget ceiling and Haiku summary route | Start at $2.00 an hour, $25 a day, downgrade to Sonnet 5.5 | Example defaults apply |
@@ -79,4 +79,5 @@ One further change was identified and not made: Changing where the harness place
 - The laptop folder `ora-source` was listed as not available to cloud sessions, so its files and logs were not reviewed.
 - Cost data reviewed ends in October 2026 (`sursea-agent-evals`, `data/ora1`).
 - Twilio, pCloud, Google Cloud storage and Google Workspace integration were not touched.
+- How the Cato, Hamilton, Luca and Carnegie agents are billed was not established. The Cato README says it runs on bedrock with Sonnet, which would bill OpenRouter under the organization key or its own `openrouter_key_env`; confirm on the OpenRouter Activity page by key.
 - The gateway is not deployed, and no agent has been repointed to it.
