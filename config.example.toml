@@ -1,0 +1,123 @@
+# ora-router configuration. Copy to config.toml (git-ignored) and edit.
+# No secret belongs in this file: provider keys come from the environment, and client
+# keys are stored only as SHA-256 digests (create them with `ora-router keygen NAME`).
+
+[server]
+host = "127.0.0.1"      # use "0.0.0.0" only behind Tailscale, a private network, or TLS termination
+port = 8788
+ledger = "ora-ledger.sqlite3"
+cache_ttl = "auto"      # "auto" | "5m" | "1h". Auto uses 1h for keys that wake every 5 to 60 minutes.
+
+# ---------------------------------------------------------------- providers
+# max_data_class is the most sensitive data a provider may receive:
+# public < internal < confidential < privileged. A key above the provider's clearance is refused.
+
+[providers.anthropic]           # direct to Anthropic: no aggregator fee, full prompt caching
+kind = "anthropic"
+api_key_env = "ANTHROPIC_API_KEY"
+max_data_class = "confidential" # raise to "privileged" only after your own Rule 1.6 review
+
+[providers.mini]                # Ollama, LM Studio or MLX on the Mac mini
+kind = "openai"
+base_url = "http://127.0.0.1:11434/v1"
+local = true
+max_data_class = "privileged"   # never leaves your hardware
+
+# [providers.studio]            # heavier open-weight models on the Mac Studio (reach it over Tailscale)
+# kind = "openai"
+# base_url = "http://mac-studio.tailnet-name.ts.net:11434/v1"
+# local = true
+# max_data_class = "privileged"
+
+[providers.openrouter]          # optional long tail and last-resort fallback
+kind = "openai"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+max_data_class = "internal"
+
+# ---------------------------------------------------------------- keys (one per agent)
+# Replace each token_sha256 with the digest printed by `ora-router keygen`.
+
+[keys.pmo]
+token_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+tenant = "operations"
+data_class = "confidential"
+allow_models = ["anthropic/*", "mini/*"]
+budget_usd_per_hour = 2.00      # hard ceiling; today's run rate is about 6.00
+budget_usd_per_day = 25.00
+on_budget = "downgrade"         # or "block" (returns HTTP 429)
+downgrade_to = "anthropic/claude-sonnet-5-5"
+
+[keys.law]
+token_sha256 = "1111111111111111111111111111111111111111111111111111111111111111"
+tenant = "law-firm"
+data_class = "privileged"       # with the clearances above: local models only
+allow_models = ["mini/*", "anthropic/*"]
+budget_usd_per_day = 20.00
+
+[keys.mediation]
+token_sha256 = "2222222222222222222222222222222222222222222222222222222222222222"
+tenant = "mediation"
+data_class = "privileged"
+allow_models = ["mini/*", "anthropic/*"]
+budget_usd_per_day = 10.00
+
+[keys.marketing]
+token_sha256 = "3333333333333333333333333333333333333333333333333333333333333333"
+tenant = "marketing"
+data_class = "internal"
+allow_models = ["anthropic/claude-haiku-5-5", "anthropic/claude-sonnet-5-5", "mini/*", "openrouter/*"]
+budget_usd_per_day = 10.00
+
+[keys.estate]
+token_sha256 = "4444444444444444444444444444444444444444444444444444444444444444"
+tenant = "family-estate"
+data_class = "confidential"
+allow_models = ["anthropic/*", "mini/*"]
+budget_usd_per_day = 5.00
+
+[keys.offtake]
+token_sha256 = "5555555555555555555555555555555555555555555555555555555555555555"
+tenant = "compute-offtake"
+data_class = "confidential"
+allow_models = ["anthropic/*", "mini/*"]
+budget_usd_per_day = 10.00
+
+[keys.admin]                    # reads the usage report for every key; cannot be used by agents
+token_sha256 = "9999999999999999999999999999999999999999999999999999999999999999"
+tenant = "operations"
+allow_models = []
+admin = true
+
+# ---------------------------------------------------------------- routes (first match wins)
+# match fields: key, tenant, model (globs), task (X-Ora-Task header), has_tools,
+#               min_input_chars, max_input_chars
+# actions:      to, effort (low|medium|high|xhigh|max), cache_ttl, max_tokens, fallbacks
+
+[[routes]]                      # memory summaries and other tool-free calls: Haiku 5.5 is 40x cheaper than Opus 5.5
+name = "pmo-summaries"
+match = { key = "pmo", has_tools = false }
+to = "anthropic/claude-haiku-5-5"
+effort = "low"
+
+[[routes]]                      # the PMO's agent turns keep the model the agent asks for
+name = "pmo-agent"
+match = { key = "pmo" }
+effort = "medium"
+fallbacks = ["anthropic/claude-sonnet-5-5"]
+
+[[routes]]                      # privileged work stays on your hardware regardless of the model requested
+name = "privileged-local"
+match = { tenant = "law-firm" }
+to = "mini/qwen3:14b"
+
+# ---------------------------------------------------------------- aliases and extra prices
+[aliases]
+"ora/fast" = "anthropic/claude-haiku-5-5"
+"ora/smart" = "anthropic/claude-opus-5-5"
+"ora/local" = "mini/qwen3:14b"
+
+# [prices."some-new-model-id"]  # USD per million tokens
+# input = 1.0
+# output = 5.0
+# cache_read = 0.1

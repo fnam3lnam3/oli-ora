@@ -1,0 +1,27 @@
+diff --git a/src/harness/core/llm.py b/src/harness/core/llm.py
+index e691b31..cab0c0d 100644
+--- a/src/harness/core/llm.py
++++ b/src/harness/core/llm.py
+@@ -383,6 +383,13 @@ def _http() -> httpx.Client:
+     return _client
+ 
+ 
++def _chat_url() -> str:
++    """Chat-completions endpoint. `OPENROUTER_BASE_URL` points the harness at any
++    OpenRouter-compatible gateway (e.g. `http://127.0.0.1:8788/api/v1`)."""
++    base = os.environ.get("OPENROUTER_BASE_URL", "").strip().rstrip("/")
++    return f"{base}/chat/completions" if base else _OPENROUTER_URL
++
++
+ def _api_key() -> str:
+     key = os.environ.get("OPENROUTER_API_KEY")
+     if not key:
+@@ -654,7 +661,7 @@ def _stream_chat_completion(body: dict, *, timeout: httpx.Timeout, model: str) -
+ 
+     with _http().stream(
+         "POST",
+-        _OPENROUTER_URL,
++        _chat_url(),
+         json=body,
+         headers={
+             "Authorization": f"Bearer {_api_key()}",

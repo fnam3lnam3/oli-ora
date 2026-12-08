@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd service. Replace REPLACE_USER, then:
+     cp deploy/com.ora.router.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.ora.router.plist
+     Provider keys are read from ~/ora-router/.env by the wrapper command below; keep that file chmod 600. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.ora.router</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>set -a; . /Users/REPLACE_USER/ora-router/.env; set +a; exec /Users/REPLACE_USER/ora-router/.venv/bin/python -m ora_router serve --config /Users/REPLACE_USER/ora-router/config.toml</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/REPLACE_USER/ora-router</string>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardErrorPath</key><string>/Users/REPLACE_USER/ora-router/router.log</string>
+</dict>
+</plist>
