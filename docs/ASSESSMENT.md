@@ -19,7 +19,7 @@ Build a small first-party gateway (this repository) on the official Anthropic SD
 
 Decisive fact: the `harness` client depends on OpenRouter-specific request and response fields. No candidate
 emits them, so every option required a translation layer. That layer is the bulk of the work, and once it
-exists the remaining gateway is roughly 1,000 lines with one pinned, hash-locked dependency.
+exists the remaining gateway is about 1,300 lines with one pinned, hash-locked dependency.
 
 ## 3. Where the money goes
 
