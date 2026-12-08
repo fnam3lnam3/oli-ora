@@ -2,7 +2,7 @@
 
 As of 2026-12-08. Shared copy: https://claude.ai/artifact/2SxDWJ4md9XbVkc1y5dbwd (private to the owner until shared). Update both together.
 
-A first-party OpenRouter-compatible gateway (ora-router) and two interim cost fixes are built, tested offline, and pushed to feature branches in three repositories. Nothing is merged or deployed. Eight decisions below await the owner.
+A first-party OpenRouter-compatible gateway (ora-router) and two interim cost fixes are built, tested offline, and pushed to feature branches in three repositories. The harness and bedrock branches were merged to `main` on 2026-12-08 at the owner's direction (harness e8374a6, bedrock 2bf5c2b); the gateway itself is not deployed. Eight decisions below await the owner.
 
 ## Links
 
@@ -28,8 +28,8 @@ The cost driver is cold cache wakes, not model routing. September 2026 logs show
 | oli-ora | Hourly and daily budgets per key with downgrade or block | PMO capped at $2.00 an hour and $25 a day in the example config, downgrading to Sonnet 5.5 |
 | oli-ora | Automatic 1-hour cache TTL for polling callers; keep-warm pings during set hours | Converts cold wakes into cache reads at 0.05x input price |
 | oli-ora | Tool-free summary route to Haiku 5.5; SQLite ledger holding metadata only | Cheaper summaries; spend reporting without storing prompt content |
-| harness | `OPENROUTER_BASE_URL` override; current model id map; tool schemas in stable sorted order; tool results clipped at 60,000 characters | Lets the harness point at the gateway; stops cache invalidation from tool reordering; bounds context growth |
-| bedrock | Idle backoff ceiling lowered from 120 to 50 minutes | Idle wakes land inside the 1-hour cache window |
+| harness (main e8374a6) | `OPENROUTER_BASE_URL` override; current model id map; tool schemas in stable sorted order; tool results clipped at 60,000 characters | Lets the harness point at the gateway; stops cache invalidation from tool reordering; bounds context growth |
+| bedrock (main 2bf5c2b) | Idle backoff ceiling lowered from 120 to 50 minutes | Idle wakes land inside the 1-hour cache window |
 | bedrock | Default routine model set to Sonnet 5.5 for agents whose main model is Opus, Fable or Mythos | Scheduled check-ins run on Sonnet and escalate to the main model for substantive work |
 
 Gateway selection: A first-party build was chosen over forking LiteLLM (two PyPI supply-chain compromises in 2026), Bifrost, Portkey, Helicone and TensorZero. Each would have needed the same OpenRouter-dialect translation layer. The reasoning is in `ASSESSMENT.md`.
@@ -52,7 +52,7 @@ Decisions 1 through 3 gate any savings. The remainder tune or extend the result.
 
 | # | Decision | Recommendation | Consequence of deferral |
 | --- | --- | --- | --- |
-| 1 | Merge the harness branch, then the bedrock branch, to `main` | Merge harness first, bedrock second, watch one day between | No interim savings. Merging to `main` deploys to every agent tracking `main` |
+| 1 | Merge the harness branch, then the bedrock branch, to `main` | Done 2026-12-08: harness e8374a6, then bedrock 2bf5c2b. Both fast-forwards. Watch Render deploys and one day of spend before further changes | Closed |
 | 2 | Gateway host (owner direction 2026-12-08: Mac mini over Tailscale, run redundantly and tested before OpenRouter is switched off) | Stage it: Gateway on the Mac mini with OpenRouter kept as a configured fallback provider and as the one-variable rollback (`OPENROUTER_BASE_URL` unset). Render-hosted agents are not on the tailnet, so they need Tailscale Funnel or a tailnet-joined relay to reach the mini | Gateway stays undeployed |
 | 3 | Issue an Anthropic Console API key for the gateway | Required. Consumer subscription tokens are not permitted in third-party harnesses | Gateway cannot call Claude directly |
 | 4 | Keep-warm window | Example is 08:00 to 19:00 Eastern, Monday to Friday, PMO key only; set to actual working hours | Pings run at placeholder hours or not at all |
