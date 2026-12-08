@@ -13,6 +13,7 @@ models on your own hardware, or (optionally) on to OpenRouter, and enforces per-
 | Local models | Any OpenAI-compatible runtime (Ollama, LM Studio, MLX server) on the Mac mini or Mac Studio. OpenRouter-only fields are stripped first. |
 | Routing | Ordered rules by agent key, tenant, requested model, task header and whether tools are present; per-route effort, token cap and fallback chain. |
 | Cost control | Prompt caching always on; one-hour cache TTL chosen automatically for agents that wake every 5 to 60 minutes; hourly and daily dollar ceilings per key that block or downgrade. |
+| Keep-warm | During configured hours, re-reads each active agent's cached instructions and tools before the cache expires, using a zero-output request. Held in memory only; stops when a prefix goes unused, when the budget is reached, or when nothing is cached. |
 | Segmentation | One key per agent, bound to a tenant, a model allowlist and a data class. A provider never receives data above its clearance. Fails closed. |
 | Ledger | SQLite, metadata only (tokens, cache reads and writes, cost, latency). Prompts and completions are never stored or logged. |
 
@@ -70,6 +71,7 @@ curl -H "Authorization: Bearer $ORA_ADMIN_TOKEN" 'http://127.0.0.1:8788/api/v1/u
 ## Limits
 
 - Segmentation covers model access, provider clearance and spend. It does not govern the agents' own data stores.
+- Keep-warm refreshes only the part of the system prompt the client marks with a cache breakpoint (the harness does this for its fixed instructions). Without one it replays the last request in full.
 - `cache_ttl = "auto"` is a spacing heuristic. Confirm its effect in the report before relying on it.
 - The price table is a snapshot (2026-11). Haiku 5.5's higher rate above 100K prompt tokens is not modeled.
 - Tested against simulated upstreams, not yet against live provider accounts.

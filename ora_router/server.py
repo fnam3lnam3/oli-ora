@@ -16,6 +16,7 @@ from urllib.parse import parse_qs, urlparse
 
 from ora_router import __version__
 from ora_router.config import Config, ConfigError, Key, Route, Target, data_rank, glob_any
+from ora_router.keepwarm import KeepWarm, send_ping
 from ora_router.ledger import Ledger
 from ora_router.pricing import cost_usd
 from ora_router.providers import (UpstreamError, anthropic_chunks, open_anthropic, open_openai,
@@ -98,6 +99,7 @@ class Gateway:
         self.cfg = cfg
         self.ledger = ledger or Ledger(cfg.ledger)
         self.clock = CacheClock()
+        self.keepwarm = KeepWarm(cfg.keepwarm, self.ledger, send_ping)
 
     def over_budget(self, key: Key) -> str | None:
         for limit, seconds, label in ((key.budget_usd_per_hour, 3600, "hour"),
@@ -153,6 +155,7 @@ class Gateway:
                         max_tokens_cap=route.max_tokens if route else None,
                         binding=prov.thinking_binding, refusal_fallback=prov.refusal_fallback)
                     stream = open_anthropic(prov, params, betas)
+                    self.keepwarm.note(key, target, params, betas)
                     return anthropic_chunks(target, stream, self.cfg.prices.get), info
                 out = openai_body(prov, body, target.upstream)
                 if route and route.max_tokens:
@@ -319,4 +322,5 @@ def build_server(cfg: Config, ledger: Ledger | None = None) -> ThreadingHTTPServ
     srv = ThreadingHTTPServer((cfg.host, cfg.port), make_handler(gw))
     srv.daemon_threads = True
     srv.gateway = gw  # type: ignore[attr-defined]
+    gw.keepwarm.start()
     return srv

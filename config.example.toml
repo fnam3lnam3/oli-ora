@@ -8,6 +8,19 @@ port = 8788
 ledger = "ora-ledger.sqlite3"
 cache_ttl = "auto"      # "auto" | "5m" | "1h". Auto uses 1h for keys that wake every 5 to 60 minutes.
 
+# ---------------------------------------------------------------- keep-warm
+# During these hours the gateway re-reads each active agent's cached instructions and
+# tools shortly before the cache would expire, with a request that generates nothing.
+# A refresh costs a cache read (about $0.01 for a 50,000-token prefix on Opus 5.5); the
+# rewrite it prevents costs about $0.40. Outside the window the cache is left to lapse.
+[keepwarm]
+enabled = true
+keys = ["pmo"]                  # key names or globs
+timezone = "America/New_York"
+hours = "08:00-19:00"
+days = ["mon", "tue", "wed", "thu", "fri"]
+max_idle_minutes = 180          # stop refreshing a prefix no real request has used for this long
+
 # ---------------------------------------------------------------- providers
 # max_data_class is the most sensitive data a provider may receive:
 # public < internal < confidential < privileged. A key above the provider's clearance is refused.

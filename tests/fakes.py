@@ -63,6 +63,7 @@ class FakeUpstream:
     def __init__(self):
         self.requests: list[dict] = []
         self.fail_with: list[tuple[int, str]] = []  # queued (status, message) failures
+        self.ping_cache_read = 50000
         outer = self
 
         class H(BaseHTTPRequestHandler):
@@ -76,6 +77,19 @@ class FakeUpstream:
                     status, message = outer.fail_with.pop(0)
                     data = json.dumps({"type": "error", "error": {"type": "api_error", "message": message}}).encode()
                     self.send_response(status)
+                    self.send_header("Content-Type", "application/json")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                    return
+                if self.path.startswith("/v1/messages") and not body.get("stream"):
+                    data = json.dumps({
+                        "id": "msg_ping", "type": "message", "role": "assistant", "model": body["model"],
+                        "content": [], "stop_reason": "max_tokens", "stop_sequence": None,
+                        "usage": {"input_tokens": 3, "output_tokens": 0,
+                                  "cache_read_input_tokens": outer.ping_cache_read,
+                                  "cache_creation_input_tokens": 0}}).encode()
+                    self.send_response(200)
                     self.send_header("Content-Type", "application/json")
                     self.send_header("Content-Length", str(len(data)))
                     self.end_headers()

@@ -40,6 +40,13 @@ kind = "openai"
 base_url = "{up}/v1"
 max_data_class = "internal"
 
+[keepwarm]
+enabled = true
+keys = ["pmo"]
+timezone = "America/New_York"
+hours = "08:00-19:00"
+days = ["mon", "tue", "wed", "thu", "fri"]
+
 [keys.pmo]
 token_sha256 = "{pmo}"
 tenant = "ops"
@@ -198,6 +205,68 @@ class GatewayTest(unittest.TestCase):
         self.assertIn("marketing", {r["key"] for r in json.loads(text)["data"]})
         status, text = self.call("marketing", None, path="/api/v1/usage", method="GET")
         self.assertEqual({r["key"] for r in json.loads(text)["data"]}, {"marketing"})
+
+    STABLE = dict(AGENT, messages=[
+        {"role": "system", "content": [
+            {"type": "text", "text": "FIXED INSTRUCTIONS", "cache_control": {"type": "ephemeral", "ttl": "1h"}},
+            {"type": "text", "text": "memory that changes"}]},
+        {"role": "user", "content": "confidential question"}])
+
+    def test_keepwarm_rereads_the_fixed_prefix_inside_working_hours(self):
+        import datetime as dt
+        import time
+        from zoneinfo import ZoneInfo
+
+        kw = self.srv.gateway.keepwarm
+        self.assertEqual(self.call("pmo", self.STABLE)[0], 200)
+        self.assertEqual(self.call("legal", {"model": "mini/qwen3:14b",
+                                             "messages": [{"role": "user", "content": "x"}]})[0], 200)
+        entry = kw._entries[("pmo", "claude-opus-5-5")]
+        self.assertEqual(len(kw._entries), 1)  # only keys named in [keepwarm], only Anthropic calls
+        tz = ZoneInfo("America/New_York")
+        tuesday_10am = dt.datetime(2026, 12, 8, 10, 0, tzinfo=tz).timestamp()
+        saturday = dt.datetime(2026, 12, 12, 10, 0, tzinfo=tz).timestamp()
+        night = dt.datetime(2026, 12, 8, 23, 0, tzinfo=tz).timestamp()
+
+        def idle(now, minutes):  # pretend the last use was `minutes` before `now`
+            entry.last_real = entry.last_touch = now - minutes * 60
+            entry.stopped = False
+
+        idle(tuesday_10am, 10)
+        self.assertEqual(kw.tick(tuesday_10am), 0)      # one-hour entry, used ten minutes ago: nothing to do
+        idle(saturday, 52)
+        self.assertEqual(kw.tick(saturday), 0)          # outside the configured days
+        idle(night, 52)
+        self.assertEqual(kw.tick(night), 0)             # outside the configured hours
+        idle(tuesday_10am, 52)
+        before = len(self.up.requests)
+        self.assertEqual(kw.tick(tuesday_10am), 1)      # 52 of 60 minutes gone: refresh
+        ping = self.up.requests[-1]["body"]
+        self.assertEqual(len(self.up.requests), before + 1)
+        self.assertEqual(ping["max_tokens"], 0)
+        self.assertNotIn("stream", ping)
+        self.assertNotIn("fallbacks", ping)
+        self.assertEqual([b["text"] for b in ping["system"]], ["FIXED INSTRUCTIONS"])
+        self.assertEqual(ping["messages"], [{"role": "user", "content": "."}])  # no conversation content
+        self.assertEqual(ping["tools"][0]["name"], "list_events")
+        self.assertEqual(ping["thinking"]["type"], "adaptive")
+        self.assertEqual(kw.tick(tuesday_10am), 0)      # timer restarted
+        rows = [r for r in self.srv.gateway.ledger.summary(key="pmo", hours=1)]
+        self.assertAlmostEqual(sum(r["cost_usd"] for r in rows), 0.0324 + (3 * 4 + 50000 * 0.2) / 1e6, places=4)
+
+        idle(tuesday_10am, 61)
+        self.assertEqual(kw.tick(tuesday_10am), 0)      # already expired: do not pay for a write
+        self.assertTrue(entry.stopped)
+
+        idle(tuesday_10am, 52)
+        self.up.ping_cache_read = 0
+        self.assertEqual(kw.tick(tuesday_10am), 1)
+        self.assertTrue(entry.stopped)                  # found nothing cached: pause until the next real call
+
+        idle(tuesday_10am, 52)
+        entry.last_real = tuesday_10am - 4 * 3600
+        self.assertEqual(kw.tick(tuesday_10am), 0)      # unused for hours: let it go cold
+        self.assertEqual(kw._entries, {})
 
     def test_thinking_rejection_recovers(self):
         self.up.fail_with = [(400, "messages.1.content.0: Invalid `signature` in `thinking` block.")]

@@ -91,6 +91,7 @@ class Config:
     routes: list[Route]
     aliases: dict[str, str]
     prices: dict[str, Price]
+    keepwarm: object = None  # KeepWarmConfig
 
     # -- model resolution ---------------------------------------------------
     def resolve(self, slug: str) -> Target:
@@ -184,6 +185,13 @@ def load(path: str) -> Config:
     for model, p in (raw.get("prices") or {}).items():
         prices[model] = Price(float(p["input"]), float(p["output"]), float(p.get("cache_read", 0)))
 
+    from ora_router.keepwarm import KeepWarmConfig
+
+    try:
+        keepwarm = KeepWarmConfig(**(raw.get("keepwarm") or {}))
+    except (TypeError, ValueError) as e:
+        raise ConfigError(str(e)) from None
+
     cfg = Config(
         host=server.get("host", "127.0.0.1"),
         port=int(server.get("port", 8788)),
@@ -195,6 +203,7 @@ def load(path: str) -> Config:
         routes=routes,
         aliases=dict(raw.get("aliases") or {}),
         prices=prices,
+        keepwarm=keepwarm,
     )
     # Fail at startup, not on the first request, if a route or key names an unknown model.
     for r in routes:
