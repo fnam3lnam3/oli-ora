@@ -19,7 +19,16 @@
 .bookcase .spine { box-sizing: border-box; text-align: center; text-decoration: none; flex: 0 0 auto; width: 54px; line-height: 1.15; font-size: 1rem; letter-spacing: .06em; padding: 8px 0; }
 .bookcase .spine.fall { height: 206px; } .bookcase .spine.winter { height: 218px; } .bookcase .spine.spring { height: 200px; } .bookcase .spine.summer { height: 222px; }
 .bookcase .spine.story { font-size: .88rem; width: 44px; }
-.bookcase .spine.canon { font-size: .74rem; width: 44px; color: #f4e9c8; overflow: hidden; padding: 6px 0; }
+.bookcase .spine.canon { width: 52px; padding: 7px 4px; color: #f6ecd0; overflow: hidden; box-sizing: border-box; }
+/* gold lattice, embossed in a rectangle around the title and the author */
+.spine.canon .lat { flex: 1 1 auto; align-self: stretch; display: flex; padding: 5px; border-radius: 2px;
+  background: repeating-linear-gradient(45deg, #0000 0 3px, #f3d98c 3px 4.2px), repeating-linear-gradient(-45deg, #0000 0 3px, #f3d98c 3px 4.2px), linear-gradient(135deg, #a8802f, #6e5018 55%, #8f6a24);
+  box-shadow: inset 1px 1px 0 #fff0b0cc, inset -1px -1px 0 #3a2808e6, 0 1px 2px #000a, 0 0 0 1px #5a4014; }
+.spine.canon .plate { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: .35em; padding: 4px 2px; border-radius: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 70%, #000), var(--c) 45%, color-mix(in srgb, var(--c) 70%, #000));
+  box-shadow: inset 0 0 0 1px #e6c566aa, inset 2px 2px 5px #000a, inset -1px -1px 0 #ffffff22, 0 0 0 1px #3a2808; }
+.spine.canon b { font: 400 .68rem/1.12 var(--display); letter-spacing: .03em; text-align: center; text-shadow: 0 1px 0 #0008; }
+.spine.canon i { font: 400 .5rem/1.2 var(--mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #f0d98f; opacity: .92; white-space: nowrap; }
 .canon-says { font-size: .92rem; line-height: 1.5; margin: .5rem 0 0; opacity: .92; min-height: 3em; } .canon-x { margin: .8rem 0 0; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; } .canon-x a { color: #e3c57e; }
 .canon-note { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #e3c57e; margin: 1.1rem 0 0; min-height: 1.2em; }
 .bookcase .spine.essay { font-size: .84rem; width: 52px; }

@@ -1,280 +1,280 @@
 [
  {
-  "t": "Klara and the Sun",
-  "a": "Kazuo Ishiguro",
-  "y": 2021,
-  "r": "2021-01",
-  "c": "#2b6f78",
-  "h": 208
- },
- {
-  "t": "How to Live Safely in a Science Fictional Universe",
-  "a": "Charles Yu",
-  "y": 2010,
-  "r": "2023-06",
-  "c": "#5c5f66",
-  "h": 196,
-  "n": "Useful, with added fun with relativity, all kinds."
- },
- {
-  "t": "Sea of Tranquility",
-  "a": "Emily St. John Mandel",
-  "y": 2022,
-  "r": "2023-06",
-  "c": "#3d5a4a",
-  "h": 214,
-  "n": "Time travel, pandemic, near-futurism, security versus transparency, the immigrant experience, and the realities of being out of place and out of time."
- },
- {
-  "t": "The Mountain in the Sea",
-  "a": "Ray Nayler",
-  "y": 2022,
-  "r": "2023-08",
-  "c": "#1f5fc4",
-  "h": 220,
-  "n": "Translation, negotiation, context and assumptions are the keys to data privacy law, prompt engineering and AI product management. Nayler shows how cross-species communication, or blockages in it, would affect everyone."
- },
- {
-  "t": "Tomorrow, and Tomorrow, and Tomorrow",
-  "a": "Gabrielle Zevin",
-  "y": 2022,
-  "r": "2023-09",
-  "c": "#c9a21a",
-  "h": 202,
-  "n": "It had me at a chance encounter in front of an autostereogram, perfectly capturing the wonder crowds felt at the time. A tidy reminder that not all wondrous innovations change civilization."
- },
- {
-  "t": "Stranger in a Strange Land",
-  "a": "Robert A. Heinlein",
-  "y": 1961,
-  "r": "2023-12",
-  "c": "#a8620c",
-  "h": 210,
-  "n": "Sci-fi for lawyers and policymakers: the space treaty, space law, estates and trusts, inheritance, resources, alien status, Mars."
- },
- {
-  "t": "Artemis",
-  "a": "Andy Weir",
-  "y": 2017,
-  "r": "2024-01",
-  "c": "#23262b",
-  "h": 190,
-  "n": "Read alongside The God of Small Things, for comparison and verisimilitude's sake."
- },
- {
-  "t": "The God of Small Things",
-  "a": "Arundhati Roy",
-  "y": 1997,
-  "r": "2024-01",
-  "c": "#9c3a2e",
-  "h": 204,
-  "n": "Read alongside Artemis, for comparison and verisimilitude's sake."
- },
- {
-  "t": "A Gentleman in Moscow",
-  "a": "Amor Towles",
-  "y": 2016,
-  "r": "2024-05",
-  "c": "#6b2d1a",
-  "h": 216,
-  "n": "There is ever much for an American to learn from looking back at the Russian revolution and its aftermath: regime change, resilience, survival, the power of charm, politics, strategy. And the Devil may in fact be an archetype of a sentient creature with a very clear sense of rational strategy, with less of the nostalgia or altruism of humans, and who is the most rational as a result?"
- },
- {
-  "t": "Mistborn",
-  "a": "Brandon Sanderson",
-  "y": 2006,
-  "r": "2025-06",
-  "c": "#5a3a63",
-  "h": 208,
-  "n": "Worldbuilding and surprise plot twists that deliver. Humans with infused metals become superhuman, and the series shows how that affects a society. It has shaped the thinking of many who are building our world now."
- },
- {
-  "t": "Intermezzo",
-  "a": "Sally Rooney",
-  "y": 2024,
-  "r": "2025-08",
-  "c": "#d8b21a",
-  "h": 212,
-  "n": "Brings an 1800s-to-mid-century observer's patience to modern human experience. Updikian, which is high praise from me. A woman builds a relationship with an emotionally walled-off autistic chess genius with a roboticism of his own, and shows how a community's and a romance's needs could be met by such an unlikely pair."
- },
- {
-  "t": "The Diamond Age",
-  "a": "Neal Stephenson",
-  "y": 1995,
-  "r": "2026-08",
-  "c": "#8a8a6a",
-  "h": 206,
-  "n": "An overdue read that was somehow perfectly timed: an examination of systemic AI micro-drones, robotics-integrated workplaces, neural links, Shanghai history, and near futurism."
- },
- {
-  "t": "Seveneves",
-  "a": "Neal Stephenson",
-  "y": 2015,
-  "r": "9999",
-  "c": "#4a5c78",
-  "h": 210
- },
- {
-  "t": "The Three-Body Problem",
-  "a": "Liu Cixin",
-  "y": 2008,
-  "r": "9999",
-  "c": "#7a1f2a",
-  "h": 214
- },
- {
-  "t": "Dune",
-  "a": "Frank Herbert",
-  "y": 1965,
-  "r": "9999",
-  "c": "#b88a3a",
-  "h": 218
- },
- {
-  "t": "Dune Messiah",
-  "a": "Frank Herbert",
-  "y": 1969,
-  "r": "9999",
-  "c": "#8a5a22",
-  "h": 200
- },
- {
-  "t": "Children of Dune",
-  "a": "Frank Herbert",
-  "y": 1976,
-  "r": "9999",
-  "c": "#6d4a2c",
-  "h": 206
- },
- {
-  "t": "God Emperor of Dune",
-  "a": "Frank Herbert",
-  "y": 1981,
-  "r": "9999",
-  "c": "#3a3a2e",
-  "h": 212
- },
- {
-  "t": "Snow Crash",
-  "a": "Neal Stephenson",
-  "y": 1992,
-  "r": "9999",
-  "c": "#2a4a6a",
-  "h": 208
- },
- {
-  "t": "Gödel, Escher, Bach",
-  "a": "Douglas R. Hofstadter",
-  "y": 1979,
-  "r": "9999",
-  "c": "#7a5a2a",
-  "h": 216
- },
- {
-  "t": "Growth",
-  "a": "Vaclav Smil",
-  "y": 2019,
-  "r": "9999",
-  "c": "#3f6a45",
-  "h": 204
- },
- {
-  "t": "Metamagical Themas",
-  "a": "Douglas R. Hofstadter",
-  "y": 1985,
-  "r": "9999",
-  "c": "#5a3a6a",
-  "h": 210
- },
- {
-  "t": "Team of Rivals",
-  "a": "Doris Kearns Goodwin",
-  "y": 2005,
-  "r": "9999",
-  "c": "#6a2a2a",
-  "h": 214,
-  "n": "It describes how to manage a disparate team of formidable, well-positioned adversaries, even ones who are smarter, wealthier and more talented, and get them to work together. We need to know how to do that with symbiont-coevolved teams of humans, AI, animals, and even designed biological beings like proteins."
- },
- {
-  "t": "Neuromancer",
-  "a": "William Gibson",
-  "y": 1984,
-  "r": "9999",
-  "c": "#1f3a3a",
-  "h": 212
- },
- {
-  "t": "Pattern Recognition",
-  "a": "William Gibson",
-  "y": 2003,
-  "r": "9999",
-  "c": "#4a4a52",
-  "h": 206
- },
- {
-  "t": "The Peripheral",
-  "a": "William Gibson",
-  "y": 2014,
-  "r": "9999",
-  "c": "#2a2f4a",
-  "h": 214
+  "t": "The Veldt",
+  "a": "Ray Bradbury",
+  "y": 1950,
+  "c": "#8a4a22",
+  "h": 178,
+  "s": "Bradbury"
  },
  {
   "t": "Stories of Your Life and Others",
   "a": "Ted Chiang",
   "y": 2002,
-  "r": "9999",
   "c": "#3a5a7a",
-  "h": 218
+  "h": 218,
+  "s": "Chiang"
  },
  {
   "t": "Exhalation: Stories",
   "a": "Ted Chiang",
   "y": 2019,
-  "r": "9999",
   "c": "#7a6a3a",
-  "h": 208
- },
- {
-  "t": "Piranesi",
-  "a": "Susanna Clarke",
-  "y": 2020,
-  "r": "9999",
-  "c": "#6a7a8a",
-  "h": 202,
-  "n": "For understanding memory and reality, and knowing who you are and what is true."
- },
- {
-  "t": "The Veldt",
-  "a": "Ray Bradbury",
-  "y": 1950,
-  "r": "9999",
-  "c": "#8a4a22",
-  "h": 178
+  "h": 208,
+  "s": "Chiang"
  },
  {
   "t": "2001: A Space Odyssey",
   "a": "Arthur C. Clarke",
   "y": 1968,
-  "r": "9999",
   "c": "#1a2438",
   "h": 216,
-  "n": "The series that opened my mind to space travel and physics, and to the idea that evolutionary mandates are real, possible and alive."
+  "n": "The series that opened my mind to space travel and physics, and to the idea that evolutionary mandates are real, possible and alive.",
+  "s": "Clarke"
  },
  {
   "t": "2010: Odyssey Two",
   "a": "Arthur C. Clarke",
   "y": 1982,
-  "r": "9999",
   "c": "#6a2218",
-  "h": 210
+  "h": 210,
+  "s": "Clarke"
  },
  {
   "t": "2061: Odyssey Three",
   "a": "Arthur C. Clarke",
   "y": 1987,
-  "r": "9999",
   "c": "#2a4a5a",
-  "h": 204
+  "h": 204,
+  "s": "Clarke"
+ },
+ {
+  "t": "Piranesi",
+  "a": "Susanna Clarke",
+  "y": 2020,
+  "c": "#6a7a8a",
+  "h": 202,
+  "n": "For understanding memory and reality, and knowing who you are and what is true.",
+  "s": "Clarke"
+ },
+ {
+  "t": "Neuromancer",
+  "a": "William Gibson",
+  "y": 1984,
+  "c": "#1f3a3a",
+  "h": 212,
+  "s": "Gibson"
+ },
+ {
+  "t": "Pattern Recognition",
+  "a": "William Gibson",
+  "y": 2003,
+  "c": "#4a4a52",
+  "h": 206,
+  "s": "Gibson"
+ },
+ {
+  "t": "The Peripheral",
+  "a": "William Gibson",
+  "y": 2014,
+  "c": "#2a2f4a",
+  "h": 214,
+  "s": "Gibson"
+ },
+ {
+  "t": "Team of Rivals",
+  "a": "Doris Kearns Goodwin",
+  "y": 2005,
+  "c": "#6a2a2a",
+  "h": 214,
+  "n": "It describes how to manage a disparate team of formidable, well-positioned adversaries, even ones who are smarter, wealthier and more talented, and get them to work together. We need to know how to do that with symbiont-coevolved teams of humans, AI, animals, and even designed biological beings like proteins.",
+  "s": "Goodwin"
+ },
+ {
+  "t": "Stranger in a Strange Land",
+  "a": "Robert A. Heinlein",
+  "y": 1961,
+  "c": "#a8620c",
+  "h": 210,
+  "n": "Sci-fi for lawyers and policymakers: the space treaty, space law, estates and trusts, inheritance, resources, alien status, Mars.",
+  "s": "Heinlein"
+ },
+ {
+  "t": "Dune",
+  "a": "Frank Herbert",
+  "y": 1965,
+  "c": "#b88a3a",
+  "h": 218,
+  "s": "Herbert"
+ },
+ {
+  "t": "Dune Messiah",
+  "a": "Frank Herbert",
+  "y": 1969,
+  "c": "#8a5a22",
+  "h": 200,
+  "s": "Herbert"
+ },
+ {
+  "t": "Children of Dune",
+  "a": "Frank Herbert",
+  "y": 1976,
+  "c": "#6d4a2c",
+  "h": 206,
+  "s": "Herbert"
+ },
+ {
+  "t": "God Emperor of Dune",
+  "a": "Frank Herbert",
+  "y": 1981,
+  "c": "#3a3a2e",
+  "h": 212,
+  "s": "Herbert"
+ },
+ {
+  "t": "Gödel, Escher, Bach",
+  "a": "Douglas R. Hofstadter",
+  "y": 1979,
+  "c": "#7a5a2a",
+  "h": 216,
+  "s": "Hofstadter"
+ },
+ {
+  "t": "Metamagical Themas",
+  "a": "Douglas R. Hofstadter",
+  "y": 1985,
+  "c": "#5a3a6a",
+  "h": 210,
+  "s": "Hofstadter"
+ },
+ {
+  "t": "Klara and the Sun",
+  "a": "Kazuo Ishiguro",
+  "y": 2021,
+  "c": "#2b6f78",
+  "h": 208,
+  "s": "Ishiguro"
+ },
+ {
+  "t": "The Three-Body Problem",
+  "a": "Liu Cixin",
+  "y": 2008,
+  "c": "#7a1f2a",
+  "h": 214,
+  "s": "Liu"
+ },
+ {
+  "t": "Sea of Tranquility",
+  "a": "Emily St. John Mandel",
+  "y": 2022,
+  "c": "#3d5a4a",
+  "h": 214,
+  "n": "Time travel, pandemic, near-futurism, security versus transparency, the immigrant experience, and the realities of being out of place and out of time.",
+  "s": "Mandel"
+ },
+ {
+  "t": "The Mountain in the Sea",
+  "a": "Ray Nayler",
+  "y": 2022,
+  "c": "#1f5fc4",
+  "h": 220,
+  "n": "Translation, negotiation, context and assumptions are the keys to data privacy law, prompt engineering and AI product management. Nayler shows how cross-species communication, or blockages in it, would affect everyone.",
+  "s": "Nayler"
+ },
+ {
+  "t": "Intermezzo",
+  "a": "Sally Rooney",
+  "y": 2024,
+  "c": "#d8b21a",
+  "h": 212,
+  "n": "Brings an 1800s-to-mid-century observer's patience to modern human experience. Updikian, which is high praise from me. A woman builds a relationship with an emotionally walled-off autistic chess genius with a roboticism of his own, and shows how a community's and a romance's needs could be met by such an unlikely pair.",
+  "s": "Rooney"
+ },
+ {
+  "t": "The God of Small Things",
+  "a": "Arundhati Roy",
+  "y": 1997,
+  "c": "#9c3a2e",
+  "h": 204,
+  "n": "Read alongside Artemis, for comparison and verisimilitude's sake.",
+  "s": "Roy"
+ },
+ {
+  "t": "Mistborn",
+  "a": "Brandon Sanderson",
+  "y": 2006,
+  "c": "#5a3a63",
+  "h": 208,
+  "n": "Worldbuilding and surprise plot twists that deliver. Humans with infused metals become superhuman, and the series shows how that affects a society. It has shaped the thinking of many who are building our world now.",
+  "s": "Sanderson"
+ },
+ {
+  "t": "Growth",
+  "a": "Vaclav Smil",
+  "y": 2019,
+  "c": "#3f6a45",
+  "h": 204,
+  "s": "Smil"
+ },
+ {
+  "t": "Snow Crash",
+  "a": "Neal Stephenson",
+  "y": 1992,
+  "c": "#2a4a6a",
+  "h": 208,
+  "s": "Stephenson"
+ },
+ {
+  "t": "The Diamond Age",
+  "a": "Neal Stephenson",
+  "y": 1995,
+  "c": "#8a8a6a",
+  "h": 206,
+  "n": "An overdue read that was somehow perfectly timed: an examination of systemic AI micro-drones, robotics-integrated workplaces, neural links, Shanghai history, and near futurism.",
+  "s": "Stephenson"
+ },
+ {
+  "t": "Seveneves",
+  "a": "Neal Stephenson",
+  "y": 2015,
+  "c": "#4a5c78",
+  "h": 210,
+  "s": "Stephenson"
+ },
+ {
+  "t": "A Gentleman in Moscow",
+  "a": "Amor Towles",
+  "y": 2016,
+  "c": "#6b2d1a",
+  "h": 216,
+  "n": "There is ever much for an American to learn from looking back at the Russian revolution and its aftermath: regime change, resilience, survival, the power of charm, politics, strategy. And the Devil may in fact be an archetype of a sentient creature with a very clear sense of rational strategy, with less of the nostalgia or altruism of humans, and who is the most rational as a result?",
+  "s": "Towles"
+ },
+ {
+  "t": "Artemis",
+  "a": "Andy Weir",
+  "y": 2017,
+  "c": "#23262b",
+  "h": 190,
+  "n": "Read alongside The God of Small Things, for comparison and verisimilitude's sake.",
+  "s": "Weir"
+ },
+ {
+  "t": "How to Live Safely in a Science Fictional Universe",
+  "a": "Charles Yu",
+  "y": 2010,
+  "c": "#5c5f66",
+  "h": 196,
+  "n": "Useful, with added fun with relativity, all kinds.",
+  "s": "Yu"
+ },
+ {
+  "t": "Tomorrow, and Tomorrow, and Tomorrow",
+  "a": "Gabrielle Zevin",
+  "y": 2022,
+  "c": "#c9a21a",
+  "h": 202,
+  "n": "It had me at a chance encounter in front of an autostereogram, perfectly capturing the wonder crowds felt at the time. A tidy reminder that not all wondrous innovations change civilization.",
+  "s": "Zevin"
  }
 ]

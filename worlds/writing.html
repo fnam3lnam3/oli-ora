@@ -176,14 +176,15 @@ a { color: #f0c987; }
     function say(b) { note.textContent = b.t + ", " + b.a + (b.y ? " (" + b.y + ")" : ""); says.textContent = b.n || ""; }
     function render() {
       /* fill each shelf with as many spines as fit before starting the one below */
-      var avail = rows.getBoundingClientRect().width - 26, per = Math.max(4, Math.floor(avail / 49));
+      var avail = rows.getBoundingClientRect().width - 26, per = Math.max(4, Math.floor(avail / 57));
       rows.innerHTML = "";
       for (var i = 0; i < list.length; i += per) {
         var shelf = document.createElement("div"); shelf.className = "shelf"; shelf.style.marginTop = i ? "1.1rem" : "0";
         list.slice(i, i + per).forEach(function (b) {
           var e = document.createElement("div"); e.className = "spine canon"; e.setAttribute("role", "listitem"); e.tabIndex = 0;
-          e.style.height = (b.h || 200) + "px"; e.style.background = "linear-gradient(90deg, " + b.c + "aa, " + b.c + " 40%, " + b.c + "aa)";
-          e.textContent = b.t; e.title = b.t + ", " + b.a;
+          e.style.height = (b.h || 200) + "px"; e.style.setProperty("--c", b.c); e.style.background = "linear-gradient(90deg, " + b.c + "aa, " + b.c + " 40%, " + b.c + "aa)";
+          e.innerHTML = '<span class="lat"><span class="plate"><b></b><i></i></span></span>';
+          e.querySelector("b").textContent = b.t; e.querySelector("i").textContent = b.a; e.title = b.t + ", " + b.a;
           e.addEventListener("click", function () { say(b); }); e.addEventListener("focus", function () { say(b); });
           shelf.appendChild(e);
         });
