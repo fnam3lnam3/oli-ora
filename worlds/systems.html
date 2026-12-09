@@ -210,23 +210,10 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 <section class="band" id="technica">
   <div class="wrap">
     <h2>Technica, every year since she was born</h2>
-    <p class="band-intro">Technica is the University of Maryland&rsquo;s hackathon for women and nonbinary hackers, and one of the legal clinic programs I have organized since 2014. My daughter has attended with me every year of her life.<span class="reel-hint"> The reel on the left is that tradition, year by year.</span></p>
+    <p class="band-intro">Technica is the University of Maryland&rsquo;s hackathon for women and nonbinary hackers, and one of the legal clinic programs I have organized since 2014. My daughter was born the year Technica was, came along with me from the start, and has taken part in at least one hackathon every year of her life. At Technica I run the Attorney Ask Me Anything, often alongside Lian Huang of Genentech&rsquo;s patent group.<span class="reel-hint"> The reel on the left is that tradition, in pictures.</span></p>
     <div class="frame">
-      <div class="reel" data-photos aria-label="Photos from Technica, one per year">
-        <div class="reel-track">
-          <figure class="slot" data-slot="technica/year-01.jpg" data-label="Technica: year one"></figure>
-          <figure class="slot" data-slot="technica/year-02.jpg" data-label="Technica: year two"></figure>
-          <figure class="slot" data-slot="technica/year-03.jpg" data-label="Technica: year three"></figure>
-          <figure class="slot" data-slot="technica/year-04.jpg" data-label="Technica: year four"></figure>
-          <figure class="slot" data-slot="technica/year-05.jpg" data-label="Technica: year five"></figure>
-          <figure class="slot" data-slot="technica/year-06.jpg" data-label="Technica: year six"></figure>
-          <figure class="slot" data-slot="technica/year-01.jpg" data-label="Technica: year one" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="technica/year-02.jpg" data-label="Technica: year two" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="technica/year-03.jpg" data-label="Technica: year three" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="technica/year-04.jpg" data-label="Technica: year four" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="technica/year-05.jpg" data-label="Technica: year five" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="technica/year-06.jpg" data-label="Technica: year six" aria-hidden="true"></figure>
-        </div>
+      <div class="reel" data-photos aria-label="Photos from Technica">
+        <div class="reel-track" id="reel-technica"></div>
       </div>
       <div class="embed">
         <iframe src="https://gotechnica.org" title="Technica hackathon website" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
@@ -242,19 +229,8 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
     <h2>Bitcamp: the Attorney AMA</h2>
     <p class="band-intro">Since 2014 I have organized free legal clinic programs for hackers at Bitcamp and Technica at the University of Maryland and at HackGT at Georgia Tech. At Bitcamp, the Attorney Ask Me Anything clinics let student builders can ask the questions they would otherwise learn the expensive way: who owns the code, what a SAFE actually says, when to incorporate. My daughter and I also sponsor and judge the <strong>Neelbauer AI Revolution Award</strong>.</p>
     <div class="frame">
-      <div class="reel" data-photos aria-label="Photos from Bitcamp clinics and award judging">
-        <div class="reel-track" style="animation-duration:38s">
-          <figure class="slot" data-slot="bitcamp/ama-1.jpg" data-label="Bitcamp AMA clinic"></figure>
-          <figure class="slot" data-slot="bitcamp/ama-2.jpg" data-label="Bitcamp AMA clinic"></figure>
-          <figure class="slot" data-slot="bitcamp/award-1.jpg" data-label="Neelbauer AI Revolution Award judging"></figure>
-          <figure class="slot" data-slot="bitcamp/award-2.jpg" data-label="Judging with my daughter"></figure>
-          <figure class="slot" data-slot="bitcamp/attendance-1.jpg" data-label="Bitcamp attendance"></figure>
-          <figure class="slot" data-slot="bitcamp/ama-1.jpg" data-label="Bitcamp AMA clinic" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="bitcamp/ama-2.jpg" data-label="Bitcamp AMA clinic" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="bitcamp/award-1.jpg" data-label="Neelbauer AI Revolution Award judging" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="bitcamp/award-2.jpg" data-label="Judging with my daughter" aria-hidden="true"></figure>
-          <figure class="slot" data-slot="bitcamp/attendance-1.jpg" data-label="Bitcamp attendance" aria-hidden="true"></figure>
-        </div>
+      <div class="reel" data-photos aria-label="Photos from Bitcamp">
+        <div class="reel-track" id="reel-bitcamp" style="animation-duration:30s"></div>
       </div>
       <div class="embed">
         <iframe src="https://bit.camp" title="Bitcamp hackathon website" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
@@ -287,6 +263,8 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 (function () {
   /* Photos live in assets/photos/shell/ and are listed in manifest.json there. */
   JN.gallery(document.getElementById("wall"), "shell");
+  JN.reel(document.getElementById("reel-technica"), "technica");
+  JN.reel(document.getElementById("reel-bitcamp"), "bitcamp");
 })();
 </script>
 </body>

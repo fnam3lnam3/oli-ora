@@ -116,6 +116,26 @@
   }
   window.JN.gallery = gallery;
 
+  /* A scrolling reel from the same kind of manifest: JN.reel(trackEl, "technica"). The track is filled
+     twice so the loop is seamless; the reel (its parent) appears once there is at least one photo. */
+  function reel(track, dir) {
+    if (!track || !window.fetch) return;
+    fetch(depth + "assets/photos/" + dir + "/manifest.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      if (!list.length) return;
+      var base = depth + "assets/photos/" + dir + "/";
+      [0, 1].forEach(function (pass) {
+        list.forEach(function (it) {
+          var fig = document.createElement("figure"); fig.className = "slot has-photo";
+          if (pass) fig.setAttribute("aria-hidden", "true");
+          var img = new Image(); img.decoding = "async"; img.alt = pass ? "" : it.alt; img.src = base + it.f;
+          fig.appendChild(img); track.appendChild(fig);
+        });
+      });
+      var box = track.closest(".reel"); if (box) box.classList.add("has-photos");
+    }).catch(function () {});
+  }
+  window.JN.reel = reel;
+
   /* ---------- 2c. The gold star amulet (v1.0) ----------
      A small gold star on a ring, the same one that sits in the sky over the hill. Each world that has
      something behind it gets one: JN.star("campfire.html", "Sit by the fire"). Put it in a container
