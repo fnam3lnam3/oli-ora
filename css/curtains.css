@@ -1,0 +1,45 @@
+/* Plush red velvet curtains over a page that is not ready yet, with an "Opening Soon!" sign hung where they meet. */
+body.curtain-closed { overflow: hidden; }
+body.curtain-closed .world-bar { z-index: 130; }
+.curtains { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #070103; pointer-events: auto; }
+.cur-panel { position: absolute; top: 0; bottom: 0; width: 51%; transition: transform 3.2s cubic-bezier(.65, 0, .25, 1);
+  background:
+    repeating-linear-gradient(90deg, #0000 0 18px, #ff9aa822 24px, #0000 34px, #00000066 46px, #0000 62px),
+    repeating-linear-gradient(90deg, #00000055 0 40px, #0000 52px 78px, #ff7a8c1c 92px, #0000 108px, #00000044 124px),
+    linear-gradient(180deg, #2a030c 0, #7a0d20 14%, #94122a 52%, #6a0a1a 88%, #3a0510 100%);
+  box-shadow: inset 0 0 90px #000a; }
+.cur-panel::before { content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: overlay; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cur-panel::after { content: ""; position: absolute; top: 0; bottom: 0; width: 46px; pointer-events: none; }
+.cur-l { left: 0; transform-origin: left center; }
+.cur-r { right: 0; }
+.cur-l::after { right: 0; background: linear-gradient(90deg, #0000, #000b); }
+.cur-r::after { left: 0; background: linear-gradient(270deg, #0000, #000b); }
+.cur-seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px; background: linear-gradient(90deg, #000, #000a 50%, #000); box-shadow: 0 0 16px 3px #000c; transition: opacity 1s; }
+/* the valance: swagged velvet with a gold braid */
+.cur-valance { position: absolute; left: 0; right: 0; top: 0; height: 11vh; min-height: 70px; z-index: 3; border-bottom: 5px solid #d9b45a;
+  background: repeating-linear-gradient(90deg, #00000055 0 26px, #0000 38px 64px, #ff8a9a22 80px, #0000 96px), linear-gradient(180deg, #4a0612, #8a1126 70%, #5e0a18);
+  box-shadow: 0 8px 22px #000b, inset 0 -3px 0 #f6dd8f66; transition: transform 2.4s ease .6s; }
+.cur-valance::after { content: ""; position: absolute; left: 0; right: 0; bottom: -34px; height: 34px;
+  background: radial-gradient(ellipse 80px 34px at 50% 0, #7a0e22 0 98%, transparent 100%) 0 0 / 160px 34px repeat-x; filter: drop-shadow(0 6px 6px #000a); }
+.cur-valance::before { content: ""; position: absolute; left: 0; right: 0; bottom: -39px; height: 5px; background: repeating-linear-gradient(90deg, #d9b45a 0 3px, #0000 3px 8px); opacity: .75; }
+/* the footlights */
+.cur-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 16vh; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 60% 100% at 50% 100%, #ffb45a66, #ff7a2a22 50%, transparent 75%); transition: opacity 1.2s; }
+.cur-foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: repeating-linear-gradient(90deg, #ffd08a 0 10px, #0000 10px 46px); opacity: .55; filter: blur(2px); }
+/* the sign, hung from the valance by two cords where the curtains meet */
+.cur-sign { position: absolute; left: 50%; top: calc(11vh + 24px); z-index: 4; width: min(80vw, 380px); margin-left: calc(min(80vw, 380px) / -2); transform-origin: 50% -24px; animation: cur-swing 5.5s ease-in-out infinite alternate; transition: opacity 1s; }
+.cur-sign::before, .cur-sign::after { content: ""; position: absolute; top: -30px; height: 34px; width: 2px; background: linear-gradient(#a8802f, #f0d27a, #a8802f); }
+.cur-sign::before { left: 16%; } .cur-sign::after { right: 16%; }
+.cur-plate { position: relative; padding: 1.2rem 1.4rem 1.1rem; text-align: center; color: #f6e2a0; border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 0, #2c2418, #0d0a06 70%); border: 2px solid #d9b45a;
+  box-shadow: inset 0 0 0 4px #0d0a06, inset 0 0 0 5px #b8903f, 0 10px 30px #000c, 0 0 40px #ffb45a33; }
+.cur-plate b { display: block; font-family: var(--display, Didot, serif); font-weight: 400; font-size: clamp(1.7rem, 6.4vw, 2.5rem); letter-spacing: .05em; text-shadow: 0 0 18px #ffb45a88, 0 2px 0 #000; }
+.cur-plate span { display: block; margin-top: .5rem; font-family: var(--mono, monospace); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: #d6c08a; }
+.cur-plate i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff2c0, #b8903f); top: 8px; } .cur-plate i:first-of-type { left: 9px; } .cur-plate i:last-of-type { right: 9px; }
+@keyframes cur-swing { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@media (prefers-reduced-motion: reduce) { .cur-sign { animation: none; } .cur-panel { transition-duration: .01s; } }
+/* opening */
+.curtains.opening .cur-l { transform: translateX(-104%); } .curtains.opening .cur-r { transform: translateX(104%); }
+.curtains.opening .cur-sign, .curtains.opening .cur-seam, .curtains.opening .cur-foot { opacity: 0; }
+.curtains.opening .cur-valance { transform: translateY(-120%); }
+.curtains.opening { background: transparent; }
