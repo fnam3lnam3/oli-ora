@@ -79,6 +79,9 @@ a { color: #9dffb8; }
 .clubs a:hover { background: #9dffb811; }
 .clubs b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.2rem; color: #f4fbf2; }
 .clubs span { font-size: .85rem; opacity: .8; }
+.breath { margin: 2rem 0 0; max-width: 340px; } .breath-frame { position: relative; aspect-ratio: 923 / 1608; border-radius: 4px; overflow: hidden; background: #07110a; box-shadow: 0 14px 40px #000a; }
+.breath-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; } .breath-frame img.on { opacity: 1; }
+.breath figcaption { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-top: .7rem; line-height: 1.6; }
 .runner { margin: 0 0 2rem; } .runner img { display: block; width: 100%; max-height: 560px; object-fit: cover; object-position: center 70%; border-radius: 4px; box-shadow: 0 14px 40px #000a; } .runner figcaption { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-top: .6rem; }
 .ny-landing h2 { margin-top: 0; }
 .ny-landing .links { display: grid; gap: .8rem; margin-top: 1rem; }
@@ -125,6 +128,10 @@ a { color: #9dffb8; }
   <h2>Five fifty-three, then sixteen</h2>
   <p>In a single month I trained to run a mile in under six minutes, and landed at <strong>5:53</strong>, and to run the longest distance of my life: <strong>16 miles</strong>. The coaches at <a href="https://railroadathletics.com/meet-the-coaches" target="_blank" rel="noopener">Railroad Athletics</a> wrote the training. I did the part with the legs.</p>
   <div class="mosaic" id="training" data-photos aria-label="Photos from training"></div>
+  <figure class="breath" id="breath" data-photos>
+    <div class="breath-frame" role="img" aria-label="Four photos of the Railroad Athletics shirt, played in a loop: a stop-motion of me breathing"></div>
+    <figcaption>Breath, in four frames, on a loop. For speed or for distance, with Railroad Athletics, breath is the whole game.</figcaption>
+  </figure>
 </section>
 
 <section class="after">
@@ -156,6 +163,23 @@ a { color: #9dffb8; }
   <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
+<script>
+(function () {
+  /* The breath: four stills of the Railroad Athletics shirt, shown in order of the chest rising and falling. */
+  var box = document.getElementById("breath"); if (!box || !window.fetch) return;
+  fetch("../assets/photos/breath/manifest.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    if (!m || !m.frames || !m.frames.length) return;
+    var frame = box.querySelector(".breath-frame"), imgs = m.frames.map(function (fr) {
+      var im = new Image(); im.alt = ""; im.src = "../assets/photos/breath/" + fr.f; frame.appendChild(im); return im;
+    });
+    imgs[m.order[0]].classList.add("on"); box.classList.add("has-photos");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var k = 0, timer = null;
+    function tick() { imgs.forEach(function (im) { im.classList.remove("on"); }); k = (k + 1) % m.order.length; imgs[m.order[k]].classList.add("on"); }
+    new IntersectionObserver(function (es) { if (es[0].isIntersecting) { if (!timer) timer = setInterval(tick, m.ms || 240); } else { clearInterval(timer); timer = null; } }).observe(box);
+  }).catch(function () {});
+})();
+</script>
 <script>JN.gallery(document.getElementById("training"), "training");
 JN.star("campfire.html", "Follow the star to the fire in the clearing");</script>
 <script>

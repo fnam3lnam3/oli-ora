@@ -110,6 +110,11 @@ a { color: #f0c987; }
         <div class="bookend" aria-hidden="true"></div>
       </div>
     </section>
+    <section class="case-shelf" id="canon" aria-labelledby="canon-h" data-photos>
+      <h2 id="canon-h">AI symbiont coevolution &middot; the canon</h2>
+      <div class="shelf" id="canon-shelf" role="list" aria-label="Books in the AI symbiont coevolution canon, read so far"></div>
+      <p class="canon-note" id="canon-note" aria-live="polite"></p>
+    </section>
     <p class="case-note">Pull a volume from the shelf</p>
   </div>
 </div>
@@ -158,6 +163,25 @@ a { color: #f0c987; }
   <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
+<script>
+(function () {
+  /* The canon shelf: books I have read on the way to AI and people living with each other. Add one line to assets/data/canon.json. */
+  var shelf = document.getElementById("canon-shelf"), note = document.getElementById("canon-note"), sec = document.getElementById("canon");
+  if (!shelf || !window.fetch) return;
+  fetch("../assets/data/canon.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+    if (!list.length) return;
+    function say(b) { note.textContent = b.t + ", " + b.a + (b.y ? " (" + b.y + ")" : ""); }
+    list.forEach(function (b) {
+      var e = document.createElement("div"); e.className = "spine canon"; e.setAttribute("role", "listitem"); e.tabIndex = 0;
+      e.style.height = (b.h || 200) + "px"; e.style.background = "linear-gradient(90deg, " + b.c + "aa, " + b.c + " 40%, " + b.c + "aa)";
+      e.textContent = b.t; e.title = b.t + ", " + b.a;
+      e.addEventListener("click", function () { say(b); }); e.addEventListener("focus", function () { say(b); });
+      shelf.appendChild(e);
+    });
+    say(list[list.length - 1]); sec.classList.add("has-photos");
+  }).catch(function () {});
+})();
+</script>
 <script>
 (function () {
   var spines = document.querySelectorAll("button.spine");

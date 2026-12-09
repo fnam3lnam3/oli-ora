@@ -19,6 +19,8 @@
 .bookcase .spine { box-sizing: border-box; text-align: center; text-decoration: none; flex: 0 0 auto; width: 54px; line-height: 1.15; font-size: 1rem; letter-spacing: .06em; padding: 8px 0; }
 .bookcase .spine.fall { height: 206px; } .bookcase .spine.winter { height: 218px; } .bookcase .spine.spring { height: 200px; } .bookcase .spine.summer { height: 222px; }
 .bookcase .spine.story { font-size: .88rem; width: 44px; }
+.bookcase .spine.canon { font-size: .84rem; width: 50px; color: #f4e9c8; }
+.canon-note { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #e3c57e; margin: 1.1rem 0 0; min-height: 1.2em; }
 .bookcase .spine.essay { font-size: .84rem; width: 52px; }
 .s1 { height: 190px; background: linear-gradient(90deg, #26331a, #46592c 40%, #26331a); }
 .s2 { height: 212px; background: linear-gradient(90deg, #4a1c1c, #7c3430 40%, #4a1c1c); }
