@@ -1,5 +1,5 @@
 /* The fire in the clearing.
-   A night campfire in the woods, under the sky of the hill. Six trees ring the clearing and six stumps wait
+   A night campfire in the woods, under the sky of the hill. Nine trees ring the clearing and stumps wait
    by the fire. Touch a tree: a pair of eyes opens in the dark, then an old friend walks out and sits.
    Everything is drawn here, on one canvas plus a few small SVG animals. No images but the sky. */
 (function () {
@@ -12,14 +12,17 @@
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
   /* ---------- the clearing ---------- */
-  var STUMPS = [[.20, .86, 1.05], [.34, .90, 1], [.66, .90, 1], [.78, .82, .85], [.37, .72, .6], [.63, .72, .6]];   /* x, y (fractions), size */
+  var STUMPS = [[.20, .86, 1.05], [.34, .90, 1], [.66, .90, 1], [.78, .82, .85], [.37, .72, .6], [.63, .72, .6], [.13, .78, .75], [.52, .67, .55]];   /* x, y (fractions), size */
   var TREES = [
     { id: "tortoise", x: .07, w: .105, tip: "Touch the old oak" },
     { id: "tabby", x: .21, w: .075, tip: "Touch the beech" },
     { id: "dove", x: .39, w: .052, tip: "Touch the birch" },
     { id: "snakes", x: .61, w: .052, tip: "Touch the hickory" },
     { id: "tuxedo", x: .80, w: .075, tip: "Touch the maple" },
-    { id: "dogs", x: .93, w: .105, tip: "Touch the sycamore" }
+    { id: "dogs", x: .93, w: .105, tip: "Touch the sycamore" },
+    { id: "hawk", x: .29, w: .058, tip: "Touch the white pine" },
+    { id: "slugcat", x: .50, w: .052, tip: "Touch the ash" },
+    { id: "rover", x: .71, w: .062, tip: "Touch the poplar" }
   ];
   var GROUND = .78;
   var back = [];   /* the dark forest behind: trunk x, width, tint */
@@ -111,7 +114,7 @@
     for (var t = 0; t < 70; t++) { var tx = r() * W, ty = gy + H * (.02 + r() * .2), tl = (10 + r() * 28) * (.6 + (ty - gy) / H * 2); bg.strokeStyle = "rgba(38,26,16,.9)"; bg.lineWidth = 1 + r() * 1.6; bg.beginPath(); bg.moveTo(tx, ty); bg.lineTo(tx + tl * Math.cos(r() * 3), ty + tl * Math.sin(r() * 3) * .25); bg.stroke(); }
     for (var gb = 0; gb < 900; gb++) { var gx = r() * W, gyy = gy + H * (.005 + r() * .2), gh = (5 + r() * 12) * (.5 + (gyy - gy) / H * 2.2); bg.strokeStyle = "rgba(" + (40 + r() * 30 | 0) + "," + (60 + r() * 40 | 0) + ",24,.85)"; bg.lineWidth = .9; bg.beginPath(); bg.moveTo(gx, gyy); bg.quadraticCurveTo(gx + (r() - .5) * 6, gyy - gh * .6, gx + (r() - .5) * 9, gyy - gh); bg.stroke(); }
 
-    /* the six trees you can touch: big, mossy on the north side, with roots flaring into the ground */
+    /* the nine trees you can touch: big, mossy on the north side, with roots flaring into the ground */
     TREES.forEach(function (tr, k) {
       var x = tr.x * W, w = tr.w * W, lean = (tr.x < .5 ? -1 : 1) * w * .05;
       trunkTex(bg, x, w, -10, gy + H * .012, lean, 0, 900 + k * 41);
@@ -317,12 +320,51 @@
       '<g class="cph" opacity="0"><animateMotion id="cpm" dur="6s" begin="indefinite" fill="freeze" rotate="auto" path="' + cp + '"/><path d="M-6 -6 L9 0 L-6 6 C-3 2 -3 -2 -6 -6Z" fill="#c4713a" stroke="#4e2410" stroke-width="1"/><circle cx="3" cy="-3" r="1.2" fill="#e5c24a"/></g></g></svg>';
   }
 
+  function hawk() {
+    return '<svg viewBox="0 0 100 130"><defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#ece9e2"/><stop offset="1" stop-color="#a9a69d"/></linearGradient><linearGradient id="hw2" x1="0" x2="1"><stop offset="0" stop-color="#e2dfd7"/><stop offset="1" stop-color="#8d8a82"/></linearGradient></defs>' +
+      '<path d="M62 84 L74 126 L60 122 L50 124 L46 88Z" fill="url(#hw2)"/><path d="M60 100 l4 22 M54 98 l2 24" stroke="#6f6c64" stroke-width="1" opacity=".7"/>' +
+      '<path d="M36 124 L36 100 M52 124 L52 100" stroke="#d6a93c" stroke-width="4" stroke-linecap="round"/><path d="M28 126 l8 -3 4 3 M44 126 l8 -3 4 3" stroke="#d6a93c" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<path d="M26 62 C20 90 28 112 46 112 C70 112 76 84 64 62 C58 50 34 48 26 62Z" fill="url(#hw)"/>' +
+      '<path d="M40 70 C32 88 38 106 52 108 C68 104 72 84 62 70 C56 64 46 64 40 70Z" fill="url(#hw2)"/><g stroke="#8d8a82" stroke-width="1" opacity=".75" fill="none"><path d="M44 78 q8 6 14 4 M42 86 q10 7 18 4 M44 94 q10 7 17 3"/></g>' +
+      '<path d="M28 80 C34 96 40 100 44 104 C34 106 26 96 28 80Z" fill="#fff" opacity=".9"/>' +
+      '<circle cx="32" cy="42" r="17" fill="url(#hw)"/><path d="M18 50 C8 52 6 58 12 66 C14 60 18 58 22 56Z" fill="#e0b84a"/><path d="M12 62 C10 66 12 68 14 68 C14 66 14 64 12 62Z" fill="#3a2e12"/>' +
+      '<path d="M20 34 C26 30 34 30 38 34 L36 36 C30 34 24 36 20 38Z" fill="#a9a69d" opacity=".8"/>' +
+      '<g class="eye"><circle cx="26" cy="41" r="4.6" fill="#f0b21c"/><circle cx="26" cy="41" r="2.4" fill="#120d05"/><circle cx="25" cy="40" r="1" fill="#fff"/></g></svg>';
+  }
+
+  function slugcat() {
+    return '<svg viewBox="0 0 150 132"><defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8e6de"/><stop offset="1" stop-color="#a6a49a"/></linearGradient></defs>' +
+      '<path class="tail" d="M96 124 C140 124 148 86 130 58 C124 48 134 40 142 46" stroke="#e9e7df" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M96 124 C140 124 148 86 130 58" stroke="#a6a49a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5" transform="translate(3 3)"/>' +
+      '<path d="M30 126 C22 94 34 64 60 58 C86 54 100 84 96 126Z" fill="url(#sg)"/>' +
+      '<path d="M30 126 C28 106 34 90 44 78 L60 80 C58 100 58 114 62 126Z" fill="#dedcd3"/><ellipse cx="44" cy="127" rx="10" ry="4" fill="#efede6"/><ellipse cx="64" cy="127" rx="9" ry="4" fill="#efede6"/>' +
+      '<path d="M26 40 C14 20 8 16 4 14 C14 12 28 22 38 28Z" fill="#e8e6de"/><path d="M52 24 C62 8 68 4 74 2 C74 14 66 26 58 32Z" fill="#d4d2c8"/>' +
+      '<path d="M34 28 C20 32 14 52 24 60 C34 68 54 66 60 52 C66 38 56 24 34 28Z" fill="url(#sg)"/><path d="M24 56 C16 56 10 60 12 64 C16 68 26 66 32 62Z" fill="#f2f0e9"/>' +
+      '<g class="eye"><ellipse cx="34" cy="46" rx="6" ry="7.4" fill="#0e0e12"/><ellipse cx="32.4" cy="43.4" rx="2.1" ry="2.5" fill="#fff"/></g><g class="eye"><ellipse cx="52" cy="46" rx="5.4" ry="7" fill="#0e0e12"/><ellipse cx="50.6" cy="43.6" rx="1.9" ry="2.3" fill="#fff"/></g>' +
+      '<path d="M14 62 l4 -1" stroke="#7a7870" stroke-width="1.2"/></svg>';
+  }
+
+  function rover() {
+    function wheel(cx) { return '<g><circle cx="' + cx + '" cy="100" r="15" fill="#0e0e10" stroke="#5b5d62" stroke-width="2"/><circle cx="' + cx + '" cy="100" r="9.5" fill="#6d7076"/><circle cx="' + cx + '" cy="100" r="4" fill="#2a2b2e"/>' +
+      '<g stroke="#3a3b3f" stroke-width="2"><path d="M' + (cx - 15) + ' 100 h30 M' + cx + ' 85 v30"/></g><g stroke="#8a8d93" stroke-width="1.2" opacity=".7"><path d="M' + (cx - 11) + ' 90 l4 -3 M' + (cx + 4) + ' 87 l5 3 M' + (cx + 12) + ' 102 l-1 5 M' + (cx - 10) + ' 109 l5 3"/></g></g>'; }
+    return '<svg viewBox="0 0 230 128"><defs><linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9ccd1"/><stop offset=".5" stop-color="#8b8e95"/><stop offset="1" stop-color="#4a4c52"/></linearGradient><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#6a6d73"/></linearGradient></defs>' +
+      '<path d="M40 100 L84 76 L132 88 L180 100 M84 76 L100 100 M132 88 L150 100" stroke="#7d8087" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      wheel(38) + wheel(100) + wheel(150) + wheel(196) + '<g opacity=".55">' + wheel(70).replace(/r="15"/g, 'r="13"') + '</g>' +
+      '<path d="M170 46 L196 46 L202 66 L168 66Z" fill="#3a3c40"/><g stroke="#5c5f65" stroke-width="2"><path d="M176 48 v16 M184 48 v16 M192 48 v16"/></g><path d="M196 52 L218 50 L218 62 L198 62Z" fill="#9fa2a8"/>' +
+      '<path d="M52 58 L168 54 L176 84 L48 84Z" fill="url(#rv)" stroke="#3a3c40" stroke-width="1.5"/><path d="M60 62 L164 60" stroke="#e5e7ea" stroke-width="1.6" opacity=".8"/>' +
+      '<g stroke="#2e3034" stroke-width="1.2" fill="none"><path d="M82 58 v26 M118 57 v26 M146 56 v26"/></g><rect x="92" y="62" width="20" height="12" fill="#cfd2d6" opacity=".75"/><rect x="124" y="64" width="16" height="10" fill="#3c4a63" opacity=".8"/>' +
+      '<path d="M70 58 L70 22 L76 22 L76 58Z" fill="#c8cbd0"/><path d="M70 22 L52 16 L52 30 L72 30Z" fill="#6f7279" stroke="#2e3034" stroke-width="1.2"/><g class="eye"><circle cx="55" cy="23" r="4.6" fill="#0a0d14" stroke="#9fa2a8" stroke-width="1.2"/><circle cx="55" cy="23" r="2.4" fill="#9fd6ff"/><circle cx="54" cy="22" r="1" fill="#fff"/></g><rect x="60" y="18" width="10" height="7" fill="#3a3c40"/>' +
+      '<path d="M54 78 C40 78 30 70 24 64 L18 72 C26 82 44 90 58 86Z" fill="#a9acb2" stroke="#3a3c40" stroke-width="1.2"/><circle cx="22" cy="68" r="7" fill="#5c5f65" stroke="#2e3034" stroke-width="1.2"/></svg>';
+  }
+
   var ANIMALS = {
     tabby: { name: "Tabby cat", w: .15, eyes: "#c9e83a", stump: 1, face: -1, markup: function () { return cat(TABBY); }, story: "The big tabby. My first pet, my first best friend, and the name that was my first word. Green-gold eyes that were never really in the dark." },
     tuxedo: { name: "Tuxedo cat", w: .15, eyes: "#c9e83a", stump: 2, face: -1, markup: function () { return cat(TUX); }, story: "The tuxedo. My second pet, who came to us because we found each other in the woods." },
     tortoise: { name: "Mrs. T", w: .125, eyes: "#a8631e", ground: [.20, .935], climb: 0, face: -1, markup: tortoise, story: "Mrs. T, a box tortoise with a stump where her right front foot should be, from an attack she survived. She grew from the size of a silver dollar to six inches across: dark brown shell, sweet brown eyes. We were friends for ten years, until I left for college and had to set her free. Strong and adventurous, and happiest where the crowd is, she does not stay on the ground: watch her climb right up onto the stump." },
     dogs: { name: "The dogs", w: .2, eyes: "#a8631e", stump: 3, face: -1, variants: 3, markup: function (v) { return dog(v); }, story: "The dogs. A long line of them, every kind, that I walked as a kennel aide and junior vet tech through summers in college. Touch the tree again and another one trots in." },
     dove: { name: "Mourning dove squab", w: .1, eyes: "#fff2c4", stump: 4, face: -1, markup: dove, story: "A mourning dove squab. I cared for it until its hurt wing healed and it could fly away. Watch the wing. (When it is ready, it goes. Touch the birch and it may come back.)" },
+    hawk: { name: "White hawk", w: .12, eyes: "#ffd35a", stump: 6, face: -1, markup: hawk, story: "A white hawk, for the meaning of my son's name." },
+    slugcat: { name: "Slugcat", w: .105, eyes: "#f2f2ff", stump: 7, face: -1, markup: slugcat, story: "A slugcat, a la Rain World, for my daughter." },
+    rover: { name: "Curiosity", w: .21, eyes: "#bfe3ff", ground: [.72, .95], face: -1, markup: rover, story: "Curiosity, the Mars rover. Almost thirteen years after it landed, engineers are still teaching an old rover new tricks. My spirit animal is outside of the animal kingdom." },
     snakes: { name: "Black snakes and a copperhead", w: .19, eyes: "#d9a53a", stump: 5, face: -1, markup: snakes, story: "A pile of black snakes, curled up together, and a copperhead sliding up to join them. I walked under them, or leapt past them, in the woods by the lake behind my childhood home, and I still meet them on trail runs. The copperhead and I recently sunbathed near each other on the granite outcrops beside the waterfalls on the Potomac River Trail in McLean, Virginia." }
   };
 

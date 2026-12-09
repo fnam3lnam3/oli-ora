@@ -19,7 +19,8 @@
 .bookcase .spine { box-sizing: border-box; text-align: center; text-decoration: none; flex: 0 0 auto; width: 54px; line-height: 1.15; font-size: 1rem; letter-spacing: .06em; padding: 8px 0; }
 .bookcase .spine.fall { height: 206px; } .bookcase .spine.winter { height: 218px; } .bookcase .spine.spring { height: 200px; } .bookcase .spine.summer { height: 222px; }
 .bookcase .spine.story { font-size: .88rem; width: 44px; }
-.bookcase .spine.canon { font-size: .84rem; width: 50px; color: #f4e9c8; }
+.bookcase .spine.canon { font-size: .74rem; width: 44px; color: #f4e9c8; overflow: hidden; padding: 6px 0; }
+.canon-says { font-size: .92rem; line-height: 1.5; margin: .5rem 0 0; opacity: .92; min-height: 3em; } .canon-x { margin: .8rem 0 0; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; } .canon-x a { color: #e3c57e; }
 .canon-note { font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: #e3c57e; margin: 1.1rem 0 0; min-height: 1.2em; }
 .bookcase .spine.essay { font-size: .84rem; width: 52px; }
 .s1 { height: 190px; background: linear-gradient(90deg, #26331a, #46592c 40%, #26331a); }
