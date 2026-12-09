@@ -72,7 +72,7 @@ a { color: #6ff3ff; }
     <h2>Booth: playlists</h2>
     <div class="decks" id="decks"></div>
     <div class="elsewhere">
-      <a href="https://open.spotify.com/" target="_blank" rel="noopener" data-todo="spotify-profile">Spotify</a>
+      <a href="https://open.spotify.com/user/17lr3g0mhtgxjf5wnpezipxkr" target="_blank" rel="noopener">All playlists on Spotify &nearr;</a>
       <a href="https://www.youtube.com/" target="_blank" rel="noopener" data-todo="youtube-playlists">YouTube</a>
       <a href="https://soundcloud.com/" target="_blank" rel="noopener" data-todo="soundcloud-profile">SoundCloud</a>
       <a href="https://currents.fm/" target="_blank" rel="noopener" data-todo="currents-profile">currents.fm</a>
@@ -100,12 +100,16 @@ a { color: #6ff3ff; }
 <script src="../js/floor-lights.js"></script>
 <script>
 (function () {
-  /* Replace url with each playlist's share link. Colors set the record label. */
+  /* A few from the Spotify profile, chosen to be as unlike each other as possible.
+     Swap any of them for another public playlist's link. Colors set the record label. */
+  var SP = "https://open.spotify.com/playlist/";
   var playlists = [
-    { name: "Playlist one", note: "A mood, sequenced.", color: "#ff2bd6", url: "https://open.spotify.com/" },
-    { name: "Playlist two", note: "For long runs.", color: "#2bf3ff", url: "https://open.spotify.com/" },
-    { name: "Playlist three", note: "For writing at night.", color: "#b02bff", url: "https://open.spotify.com/" },
-    { name: "Playlist four", note: "For the floor.", color: "#7dff6a", url: "https://open.spotify.com/" }
+    { name: "woods, full moon, in the clearing", note: "The forest-festival set.", color: "#7dff6a", url: SP + "1jlGIlpqHUHtlQNvfWusRM" },
+    { name: "classico romantico", note: "Strings, and the long way round.", color: "#ffcf6a", url: SP + "2yxZzLWxdH26dReez85hLM" },
+    { name: "Church of Reverb/Delay", note: "Worship, but for echo.", color: "#b02bff", url: SP + "2sWRpOQkr2GckQtFfJo1Rt" },
+    { name: "Sverige Norge Deutsch Dance", note: "North of the border, on the floor.", color: "#2bf3ff", url: SP + "2zJBnzqi6nU9ME6mJTtGpI" },
+    { name: "unexpected bassline", note: "Banjo, accordion, Kyoto, flute.", color: "#ff8a2b", url: SP + "5cNZIzEYeUOb8993fSLw8a" },
+    { name: "Run for My Life", note: "Mile nine and beyond.", color: "#ff2bd6", url: SP + "3Ss6XArABldxQjvl41TlVe" }
   ];
   var decks = document.getElementById("decks");
   playlists.forEach(function (p) {
