@@ -45,7 +45,7 @@ a { color: #9dffb8; }
 .lb-city { max-width: min(80vw, 900px); } .lb-city h2 { margin: .1rem 0 .2rem; font-size: clamp(2rem, 5vw, 3rem); }
 .lb-eyebrow { margin: 0; font-family: var(--mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #9dffb8; }
 .lb-miles { margin: .2rem 0 .6rem; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; opacity: .85; } .lb-miles b { font-family: var(--display); font-size: 2.4rem; font-weight: 400; letter-spacing: 0; margin-right: .2em; }
-.lb-title { margin: 0 0 .4rem; font-style: italic; opacity: .85; }
+.lb-link a { color: #9dffb8; } .lb-title { margin: 0 0 .4rem; font-style: italic; opacity: .85; }
 .undergrowth { position: absolute; left: 0; right: 0; bottom: 0; height: 14vh; background: radial-gradient(ellipse at 15% 110%, #2c4d22 0 38%, transparent 62%), radial-gradient(ellipse at 38% 115%, #1a3a1c 0 40%, transparent 64%), radial-gradient(ellipse at 62% 110%, #3a5a26 0 36%, transparent 60%), radial-gradient(ellipse at 88% 112%, #213f1f 0 40%, transparent 64%); filter: blur(1.5px); z-index: 5; pointer-events: none; }
 .footnote-trees { position: relative; z-index: 6; font-size: .85rem; font-style: italic; opacity: .75; padding: 1rem clamp(1rem, 4vw, 3rem) 0; max-width: 70ch; }
 
@@ -243,11 +243,11 @@ JN.star("campfire.html", "Follow the star to the fire in the clearing");</script
     { id: "island", tree: "sequoia", tw: 250, color: "#ff4bc8", r: 1.8, label: "The long island", status: "Planned",
       base: function () { return '<rect width="200" height="260" fill="#0b1626"/><g transform="rotate(29 100 130)"><rect x="76" y="-10" width="48" height="290" rx="20" fill="#050607"/>' + '<g stroke="#2a2f36" stroke-width=".6">' + Array.apply(null, Array(40)).map(function (_, i) { return '<line x1="76" y1="' + (i * 7) + '" x2="124" y2="' + (i * 7) + '"/>'; }).join("") + '<line x1="88" y1="-10" x2="88" y2="280"/><line x1="100" y1="-10" x2="100" y2="280"/><line x1="112" y1="-10" x2="112" y2="280"/></g><rect x="88" y="90" width="24" height="44" fill="#0f2416"/></g>'; },
       route: '<g transform="rotate(29 100 130)"><rect x="74" y="-6" width="52" height="282" rx="22" stroke-dasharray="5 4"/></g>',
-      open: { type: "link", href: "#ny" } },
+      open: { type: "photo", slot: "trails/manhattan.jpg", city: "New York City", miles: "31 to 32", status: "Planned", title: "The Manhattan loop", text: "The waterfront paths around Manhattan: roughly 31 to 32 miles, often run as a 50 km loop and walked as the Great Saunter. The longer version crosses a bridge into Brooklyn and Queens and back.", links: [{ href: "https://fastestknowntime.com/route/manhattan-loop-ny", label: "The 50 km loop route (Fastest Known Time)" }, { href: "#ny", label: "Before the New York loop, below", inpage: true }] } },
     { id: "rivers", tree: "sycamore", tw: 140, color: "#7b6bff", r: -2.2, label: "Between two rivers", status: "Planned",
       base: function () { return grid(12, 0, 100, 130) + '<path d="M0 0 C30 60 22 140 40 260 L0 260Z" fill="#0b1626"/><path d="M200 0 C176 70 186 160 166 260 L200 260Z" fill="#0b1626"/>' + [[103, 130], [60, 80], [140, 80], [60, 180], [140, 180]].map(function (p) { return '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 7) + '" width="14" height="14" fill="#0f2416"/>'; }).join(""); },
       route: '<path d="M42 30 L172 30 C168 110 176 180 166 236 L48 236 C36 170 40 100 42 30Z" stroke-dasharray="5 4"/>',
-      open: { type: "photo", slot: "trails/philly.jpg", city: "Philadelphia", miles: 100, status: "Planned", title: "Between two rivers", text: "Philly Walks: a circumnavigation of the city along its actual political line. Planned." } }
+      open: { type: "photo", slot: "trails/philly.jpg", city: "Philadelphia", miles: "100+", status: "Planned", title: "Between two rivers", text: "Walk Around Philadelphia is a 100-plus-mile trek along the city&rsquo;s actual border, in twelve segments, founded in 2016 by the artist JJ Tiziou, a dear friend from my years at Penn. We found ultra distances at the same point in our lives; he built a nonprofit and a community movement around his. Planned: the whole circumnavigation, on the political line.", links: [{ href: "https://walkaroundphiladelphia.org/", label: "Walk Around Philadelphia" }] } }
   ];
   var grove = document.getElementById("grove");
   maps.forEach(function (m) {
@@ -265,7 +265,7 @@ JN.star("campfire.html", "Follow the star to the fire in the clearing");</script
       var o = m.open, miles = (o.miles || o.miles === 0) ? '<p class="lb-miles"><b>' + o.miles + '</b> miles</p>' : "";
       JN.openLightbox('<div class="lb-city"><p class="lb-eyebrow">' + (o.status || m.status) + '</p><h2>' + o.city + '</h2>' + miles +
         '<p class="lb-title">' + o.title + '</p>' + (o.route ? '<p>' + o.route + '</p>' : "") +
-        '<figure class="slot" style="width:min(80vw,900px);aspect-ratio:3/2;margin:1rem 0 0" data-slot="' + o.slot + '" data-label="' + o.title + '"></figure><p>' + o.text + '</p></div>');
+        (o.links || []).map(function (l) { return '<p class="lb-link"><a href="' + l.href + '"' + (l.inpage ? ' onclick="document.querySelector(\'.lightbox .lb-close\').click()"' : ' target="_blank" rel="noopener"') + '>' + l.label + (l.inpage ? ' &darr;' : ' &nearr;') + '</a></p>'; }).join('') + '<figure class="slot" style="width:min(80vw,900px);aspect-ratio:3/2;margin:1rem 0 0" data-slot="' + o.slot + '" data-label="' + o.title + '"></figure><p>' + o.text + '</p></div>');
     });
     else { btn.href = m.open.href; if (m.open.type === "external") { btn.target = "_blank"; btn.rel = "noopener"; } }
     tree.querySelector(".trunk").appendChild(btn);
