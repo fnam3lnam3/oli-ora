@@ -32,6 +32,12 @@ classes:
   - {id: A12, action: "pause_agent by assurance", approver: "none before, principal after", form: "assurance cites an evidence record id; pause takes effect at once and the principal is alerted at once; limited to 3 pauses per day, after which further pauses need the principal", gate: "pause tool requires evidence_id and enforces the rate limit", control: "charter pt 10f", evidence: gate_hold, sla_hours: 24, on_timeout: "stay paused"}
   - {id: A10, action: "Public release of any dataset", approver: principal, form: "pseudonymized, metadata only, boundary check passes", gate: "eam pseudonymize plus scripts/boundary_check.py in CI", control: "license boundary", evidence: "release record", sla_hours: 24, on_timeout: deny}
 external_sends:
+  # Outbound email for client-facing agents (Ora, Luca): principal approval of the exact draft, by reply on the thread.
+  # Standing exceptions: the principal, our own agents, and invoice-delivery-only messages to a client whose batched
+  # invoice the principal approved (use prior invoice notification templates). Standard intro, scheduling, accounting,
+  # onboarding and offboarding messages to clients on the client log or prospects get a lighter flow: draft, match or
+  # update the client-log entry, send on the principal's text or email approval. Engagement letters and first contact
+  # with a prospect always need her confirmation.
   default: hold            # strict mode is the default for every external counterparty, not an opt-in
   relaxation: "A counterparty class moves to batched approval only through an earned-scope grant (A5) after a run of clean sends verified by assurance"
 paused_agents:
