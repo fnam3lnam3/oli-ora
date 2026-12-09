@@ -1,4 +1,4 @@
-"""Command line: eam init | validate | report | pseudonymize | ledger | route."""
+"""Command line: eam init | validate | report | pseudonymize | ledger | route | handoff | onboard."""
 
 from __future__ import annotations
 
@@ -86,7 +86,73 @@ def main(argv: list[str] | None = None) -> int:
     hv = hs.add_parser("verify", help="check schema and hashes of every entry")
     hv.add_argument("--root", default=".")
 
+    ob = sub.add_parser("onboard", help="new-agent onboarding (new | steps | check | brief | done)")
+    obs = ob.add_subparsers(dest="ocmd", required=True)
+    on = obs.add_parser("new", help="write an onboarding spec for a new agent")
+    on.add_argument("name")
+    on.add_argument("--role", required=True)
+    on.add_argument("--reports-to", required=True)
+    on.add_argument("--dir", default="onboarding")
+    on.add_argument("--force", action="store_true")
+    ost = obs.add_parser("steps", help="print the onboarding steps and their history")
+    ost.add_argument("--markdown", action="store_true")
+    oc = obs.add_parser("check", help="run the automatic checks and show what is still open")
+    oc.add_argument("spec")
+    oc.add_argument("--fetch", action="store_true", help="also fetch the website and look for the contact facts")
+    obr = obs.add_parser("brief", help="write the agent's onboarding brief (training block 2)")
+    obr.add_argument("spec")
+    obr.add_argument("--out", help="write to this file instead of printing")
+    od = obs.add_parser("done", help="mark manual steps done or skipped")
+    od.add_argument("spec")
+    od.add_argument("ids", nargs="+")
+    od.add_argument("--skipped", metavar="REASON", help="mark as skipped, with a reason")
+
     a = ap.parse_args(argv)
+    if a.cmd == "onboard":
+        from pathlib import Path
+
+        from eam import onboarding as obd
+
+        if a.ocmd == "new":
+            try:
+                p = obd.new(a.name, a.role, a.reports_to, a.dir, a.force)
+            except FileExistsError as x:
+                print(x, file=sys.stderr)
+                return 2
+            print(f"wrote {p}; fill it in, then run: eam onboard check {p}")
+            return 0
+        if a.ocmd == "steps":
+            if a.markdown:
+                print(obd.steps_markdown())
+            else:
+                for s in obd.STEPS:
+                    print(f"{s.id} [{s.history}] {s.title} ({s.owner})")
+            return 0
+        if a.ocmd == "done":
+            try:
+                obd.mark(a.spec, a.ids, f"skipped: {a.skipped}" if a.skipped else "done")
+            except ValueError as x:
+                print(x, file=sys.stderr)
+                return 2
+            print(f"marked {', '.join(a.ids)}")
+            return 0
+        spec = obd.load(a.spec)
+        spec["_path"] = a.spec
+        if a.ocmd == "brief":
+            try:
+                text = obd.brief(spec, Path(a.spec).parent)
+            except ValueError as x:
+                print(x, file=sys.stderr)
+                return 2
+            if a.out:
+                Path(a.out).write_text(text)
+                print(f"wrote {a.out}")
+            else:
+                print(text)
+            return 0
+        probs = obd.check(spec, Path(a.spec).parent, a.fetch)
+        print(obd.report(spec, probs))
+        return 1 if probs else 0
     if a.cmd == "handoff":
         from eam import handoff
 

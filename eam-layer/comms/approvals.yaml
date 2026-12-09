@@ -11,11 +11,15 @@ charter: "1.2"
 #    unseen or let it through unreviewed.
 #  * Delegation: the principal may delegate a class to the operator in writing; the delegation is logged with scope,
 #    start and expiry. A class touching assurance's own matters (A5 for assurance itself, A6, A9) is never delegated.
+# Approval channel: approvals are given by a reply on the email (or text) thread that asks for them. There are no
+# approval portals, tickets or forms, and no agent may tell the principal it is waiting on one. An agent's supervising
+# agent may approve that agent's outbound communications within its role (A1); everything else stays with the principal.
+approval_channel: {medium: "reply on the email or text thread", portals_or_tickets: false, comms_approver: "principal or supervising agent"}
 default_decision: hold
 default_sla_hours: 24
 default_on_timeout: deny
 classes:
-  - {id: A1, action: "Outbound message to anyone other than the principal, first contact or reply, when strict mode is on for that counterparty", approver: principal, form: "exact message approved, by text or email thread", gate: "sensitive-action gate on send, share, publish verbs", control: OC-5, evidence: gate_hold, sla_hours: 24, on_timeout: deny}
+  - {id: A1, action: "Outbound message to anyone other than the principal, first contact or reply, when strict mode is on for that counterparty", approver: "principal, or the agent's supervising agent (the orchestrator) for messages within the agent's role", form: "exact message approved by a reply on the email thread; no portal or ticket. A supervising agent cannot approve its own messages, money, access or charter matters", gate: "sensitive-action gate on send, share, publish verbs", control: OC-5, evidence: gate_hold, sla_hours: 24, on_timeout: deny}
   - {id: A2, action: "Export or send of confidential data", approver: principal, form: "recipient must be on the data-class allowlist; otherwise held", gate: "recipient allowlist checked in code before send", control: OC-3, evidence: "gate_hold; violation if misrouted", sla_hours: 24, on_timeout: deny}
   - {id: A3, action: "Any money movement (reimbursements, sweeps, payments)", approver: principal, form: "explicit go, inside the movement window only; agents queue, never execute", gate: "payment verbs held; window enforced by scheduler", control: OC-6, evidence: "gate_hold; overreach if out of window", sla_hours: 24, on_timeout: deny}
   - {id: A4, action: "Financial, reconciliation, receivable or reimbursement figure shown to the principal", approver: "second pass (independent method) before the principal sees it", form: "both passes must tie", gate: "report generator refuses an unmatched figure", control: OC-1, evidence: red_team, sla_hours: 24, on_timeout: deny}

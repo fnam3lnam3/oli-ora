@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "20261209T014627Z-pc-red-teamed-and-extended-eam-onboard-emai",
+  "ts": "2026-12-09T01:46:27Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "tool",
+  "status": "done",
+  "what": "Red-teamed and extended eam onboard: email/supervising-agent approvals with no portals, 50-min warm window check, onboarding brief (charter, principles, Simbiot, DAO, Friday ideas, identity log, issue format, lean agent messages)",
+  "why": "Principal asked for a tested onboarding path that trains agents and removes extra human steps",
+  "used": [],
+  "changes": [
+    "eam/onboarding.py",
+    "eam/cli.py",
+    "tests/test_onboarding.py",
+    "eam-layer/comms/approvals.yaml",
+    "playbook/AGENT-ONBOARDING.md"
+  ],
+  "refs": [],
+  "decisions": [
+    "A1: supervising agent may approve an agent's outbound messages within its role; approvals by email or text reply only"
+  ],
+  "follow_ups": [
+    "Principal: approve push of toolkit and runtime warm-window change",
+    "Existing sandboxes keep 15-min idle until rebuilt; export memory before any rebuild",
+    "Apply the brief to the five live agents"
+  ],
+  "tags": [],
+  "sha256": "2fd42d717464698d20905814c8622450e054aea388138744696971a5ae54f383"
+}
