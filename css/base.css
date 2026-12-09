@@ -162,3 +162,12 @@ a[data-doc]:not(.doc-ok) { display: none !important; }        /* v1.0: a documen
 .lb-viewer .lb-prev, .lb-viewer .lb-next { background: none; border: 1px solid #fff5; color: #fff; font: 400 2rem/1 var(--serif); width: 2.6rem; height: 2.6rem; border-radius: 50%; cursor: pointer; flex: 0 0 auto; }
 .lb-viewer .lb-prev:hover, .lb-viewer .lb-next:hover { background: #fff2; }
 @media (max-width: 640px) { .lb-viewer { flex-wrap: wrap; } .lb-viewer figure { order: 0; width: 100%; } .lb-viewer .lb-prev { order: 1; } .lb-viewer .lb-next { order: 2; } .lb-viewer img { max-width: 92vw; } }
+
+/* ---------- the gold star amulet ---------- */
+.jn-star { position: fixed; right: 18px; bottom: 18px; width: 34px; height: 41px; z-index: 60; display: block; opacity: .9; filter: drop-shadow(0 2px 5px #000b) drop-shadow(0 0 7px #f1c85a77); transition: transform .35s, filter .35s, opacity .35s; transform-origin: 50% 12%; animation: jn-sway 5.5s ease-in-out infinite; }
+.jn-star.inline { position: absolute; right: 6px; bottom: 6px; }
+.jn-star:hover, .jn-star:focus-visible { opacity: 1; transform: scale(1.18) rotate(-6deg); filter: drop-shadow(0 2px 5px #000b) drop-shadow(0 0 14px #ffd86acc); animation-play-state: paused; outline: none; }
+.jn-star .jn-glint { animation: jn-glint 4.5s ease-in-out infinite; }
+@keyframes jn-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes jn-glint { 0%, 55% { transform: translateX(0) rotate(24deg); } 85%, 100% { transform: translateX(78px) rotate(24deg); } }
+@media (prefers-reduced-motion: reduce) { .jn-star, .jn-star .jn-glint { animation: none; } }

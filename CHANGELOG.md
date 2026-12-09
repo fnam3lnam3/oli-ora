@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0 additions (second pass)
+
+- Startup Shell: 13 photos in a mosaic with a swipeable viewer. Add photos by dropping them in `assets/photos/shell/` and adding a line to `manifest.json` there. The same gallery tool (`JN.gallery`) will serve the Technica and Bitcamp reels.
+- Orbit: the space water law article links to the Georgia Law Review PDF, with scope-and-editing credit. Forest: the clubs sentence is replaced.
+- Night Shift: her from behind, lit by the moon, the stars and the rig. Hair is built strand by strand. Grain and vignette give it a camera feel. This is still an illustration, not a photograph.
+- Floor: twice the lasers and beams, seven towers, fog banks, halos, bokeh and film grain. The turning geodesic now has twenty colored faces, each one a playlist from `assets/data/playlists.json`. Face i shows `master[(i + day) % length]`, so every face moves one playlist ahead each day. A face opens its Spotify playlist and holds the shape still until you tap away.
+- Gold star amulet (`JN.star`): on the Floor it opens "Your playlist medicine" (15 random songs from `assets/data/tracks.json`, played in order from YouTube). On the Forest it leads to the campfire.
+- Campfire (`worlds/campfire.html`): night fire in the clearing under the hill's stars. Touch a tree and the tabby, the tuxedo, Mrs. T, a dog, the dove squab, or the black snakes and the copperhead walk in and sit on a stump.
+
 ## v1.0 (launch version)
 
 A version you can launch now, without waiting on new photos or files. Everything you add later appears on its own.

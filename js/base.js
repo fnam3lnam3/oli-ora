@@ -116,6 +116,30 @@
   }
   window.JN.gallery = gallery;
 
+  /* ---------- 2c. The gold star amulet (v1.0) ----------
+     A small gold star on a ring, the same one that sits in the sky over the hill. Each world that has
+     something behind it gets one: JN.star("campfire.html", "Sit by the fire"). Put it in a container
+     with { parent: el } or leave it in the corner of the screen. */
+  function star(href, label, opts) {
+    opts = opts || {};
+    var a = document.createElement("a");
+    a.className = "jn-star" + (opts.parent ? " inline" : "");
+    a.href = href; a.setAttribute("aria-label", label); a.title = label;
+    a.innerHTML = '<svg viewBox="0 0 48 58" width="100%" height="100%" aria-hidden="true"><defs>' +
+      '<linearGradient id="jsg1" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".32" stop-color="#f1c85a"/><stop offset=".62" stop-color="#c9922a"/><stop offset="1" stop-color="#7e5512"/></linearGradient>' +
+      '<linearGradient id="jsg2" x1="0.9" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#e0a93a"/><stop offset="1" stop-color="#a06f1c"/></linearGradient>' +
+      '<radialGradient id="jsg3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff9dc"/><stop offset=".5" stop-color="#d9a640"/><stop offset="1" stop-color="#6e4810"/></radialGradient>' +
+      '<clipPath id="jsc"><path d="M24 17 L28.6 27.6 L40 28.8 L31.4 36.6 L33.9 47.8 L24 42 L14.1 47.8 L16.6 36.6 L8 28.8 L19.4 27.6Z"/></clipPath></defs>' +
+      '<circle cx="24" cy="8.6" r="5.2" fill="none" stroke="url(#jsg2)" stroke-width="2.4"/><circle cx="24" cy="8.6" r="5.2" fill="none" stroke="#fff3b8" stroke-opacity=".55" stroke-width=".6" transform="translate(-.5 -.5)"/>' +
+      '<path d="M24 17 L28.6 27.6 L40 28.8 L31.4 36.6 L33.9 47.8 L24 42 L14.1 47.8 L16.6 36.6 L8 28.8 L19.4 27.6Z" fill="url(#jsg1)" stroke="#6b4510" stroke-width="1" stroke-linejoin="round"/>' +
+      '<path d="M24 22.6 L26.9 29.6 L34.3 30.3 L28.7 35.4 L30.4 42.6 L24 38.9 L17.6 42.6 L19.3 35.4 L13.7 30.3 L21.1 29.6Z" fill="url(#jsg3)" stroke="#8d5f17" stroke-width=".5" stroke-linejoin="round"/>' +
+      '<path d="M24 17 L19.4 27.6 L8 28.8 M24 17 L28.6 27.6" stroke="#fffbe4" stroke-opacity=".75" stroke-width=".9" fill="none" stroke-linejoin="round"/>' +
+      '<g clip-path="url(#jsc)"><rect class="jn-glint" x="-20" y="10" width="9" height="46" fill="#fff" fill-opacity=".7" transform="rotate(24 24 30)"/></g></svg>';
+    (opts.parent || document.body).appendChild(a);
+    return a;
+  }
+  window.JN.star = star;
+
   /* ---------- 3. Toast for small surprises ---------- */
   var toastEl;
   function toast(html, ms) {

@@ -6,7 +6,7 @@
   if (!cv) return;
   var c = cv.getContext("2d"), W = 0, H = 0, dpr = 1;
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var trees = document.createElement("canvas"), crowd = [], dust = [];
+  var trees = document.createElement("canvas"), crowd = [], dust = [], bokeh = [], fog = {};
   var HUES = ["#ff2bd6", "#2bf3ff", "#8a3dff", "#52ff8f", "#ffb02e"];
 
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
@@ -37,8 +37,32 @@
       g.fillRect(0, H * r[2] - 2, W, H);
     });
     crowd = []; for (var i = 0; i < Math.ceil(W / 17); i++) crowd.push([i * 17 + rnd(i) * 12, H * (0.915 + rnd(i + 9) * 0.05), 7 + rnd(i + 3) * 6, rnd(i + 7)]);
-    dust = []; for (var d = 0; d < 110; d++) dust.push([rnd(d) * W, rnd(d + 200) * H, 0.5 + rnd(d + 400) * 1.6, rnd(d + 600)]);
+    dust = []; for (var d = 0; d < 240; d++) dust.push([rnd(d) * W, rnd(d + 200) * H, 0.5 + rnd(d + 400) * 1.6, rnd(d + 600)]);
+    bokeh = []; for (var q = 0; q < 34; q++) bokeh.push([rnd(q + 900) * W, H * (0.1 + rnd(q + 950) * 0.85), 14 + rnd(q + 1000) * 46, Math.floor(rnd(q + 1100) * 5), rnd(q + 1200)]);
   }
+
+  /* fog-machine haze: soft white blobs, tinted once per hue and drifted across the stage in three layers */
+  function fogSprite(color) {
+    if (fog[color]) return fog[color];
+    var f = document.createElement("canvas"); f.width = 512; f.height = 256; var g = f.getContext("2d");
+    for (var i = 0; i < 34; i++) {
+      var x = rnd(i + 40) * 512, y = 40 + rnd(i + 80) * 176, r = 50 + rnd(i + 120) * 110;
+      [-512, 0, 512].forEach(function (o) {
+        var rg = g.createRadialGradient(x + o, y, 0, x + o, y, r);
+        rg.addColorStop(0, "rgba(255,255,255,.5)"); rg.addColorStop(.55, "rgba(255,255,255,.18)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = rg; g.fillRect(x + o - r, y - r, r * 2, r * 2);
+      });
+    }
+    g.globalCompositeOperation = "source-atop"; g.globalAlpha = .75; g.fillStyle = color; g.fillRect(0, 0, 512, 256);
+    return (fog[color] = f);
+  }
+  /* film grain, drawn once and laid over the page by CSS */
+  (function () {
+    var el = document.getElementById("grain"); if (!el) return;
+    var gc = document.createElement("canvas"); gc.width = gc.height = 160; var gx = gc.getContext("2d"), im = gx.createImageData(160, 160);
+    for (var i = 0; i < im.data.length; i += 4) { var v = 128 + (Math.random() - .5) * 220; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    gx.putImageData(im, 0, 0); el.style.backgroundImage = "url(" + gc.toDataURL() + ")";
+  })();
 
   function beam(x, y, ang, len, spread, color, alpha) {
     var ex = x + Math.sin(ang) * len, ey = y - Math.cos(ang) * len, px = Math.cos(ang) * spread, py = Math.sin(ang) * spread;
@@ -95,24 +119,52 @@
     });
     /* pyramid of beams: pairs meeting above the stage, breathing open and closed */
     var open = 0.5 + 0.5 * Math.sin(t * 0.31);
-    for (var i = 0; i < 9; i++) {
-      var u = (i - 4) / 4, x = cx + u * W * 0.34;
+    for (var i = 0; i < 18; i++) {
+      var u = (i - 8.5) / 8.5, x = cx + u * W * 0.4;
       var toApex = Math.atan2(cx - x, stageY - H * 0.08);
       var fan = u * 0.9 + Math.sin(t * 0.5 + i * 0.7) * 0.12;
-      beam(x, stageY, toApex * (1 - open) + fan * open, H * 1.05, 16 + 14 * open, i % 2 ? A : B, 0.2 * low);
+      beam(x, stageY, toApex * (1 - open) + fan * open, H * 1.05, 14 + 12 * open, i % 2 ? A : (i % 3 ? B : C), 0.17 * low);
     }
-    /* laser fans from the two towers and the booth */
-    [[W * 0.14, stageY - H * 0.12, 0.45, A, 0], [W * 0.86, stageY - H * 0.12, -0.45, B, 1.7], [cx, stageY - 20, 0, C, 3.1]].forEach(function (f) {
+    /* laser fans from seven towers and the booth, twice as many beams as before */
+    var towers = [[W * 0.14, stageY - H * 0.12, 0.45, A, 0], [W * 0.86, stageY - H * 0.12, -0.45, B, 1.7], [cx, stageY - 20, 0, C, 3.1],
+      [W * 0.30, stageY - H * 0.06, 0.25, B, 0.9], [W * 0.70, stageY - H * 0.06, -0.25, A, 2.4], [W * 0.04, stageY - H * 0.22, 0.75, C, 4.2], [W * 0.96, stageY - H * 0.22, -0.75, C, 5.1]];
+    towers.forEach(function (f) {
       var centre = f[2] + Math.sin(t * 0.37 + f[4]) * 0.5, width = 0.35 + 0.3 * (0.5 + 0.5 * Math.sin(t * 0.53 + f[4]));
-      for (var k = 0; k < 13; k++) laser(f[0], f[1], centre + (k / 12 - 0.5) * width * 2, reach, f[3], 0.55 * low);
+      for (var k = 0; k < 26; k++) laser(f[0], f[1], centre + (k / 25 - 0.5) * width * 2, reach, f[3], 0.34 * low);
     });
     /* laser canopy: two crossing grids tilting over the audience */
-    for (var n = 0; n < 11; n++) {
-      var p = n / 10, sway = Math.sin(t * 0.29) * 0.18;
-      laser(0, H * (0.08 + p * 0.28), 1.62 + sway + p * 0.16, reach, B, 0.2 * low);
-      laser(W, H * (0.08 + p * 0.28), -1.62 - sway - p * 0.16, reach, A, 0.2 * low);
+    for (var n = 0; n < 22; n++) {
+      var p = n / 21, sway = Math.sin(t * 0.29) * 0.18;
+      laser(0, H * (0.08 + p * 0.28), 1.62 + sway + p * 0.16, reach, B, 0.13 * low);
+      laser(W, H * (0.08 + p * 0.28), -1.62 - sway - p * 0.16, reach, A, 0.13 * low);
     }
-    solid(cx, H * 0.15, Math.min(W, H) * 0.1, t, C);
+    /* halos: every source blooms, and the beams catch in the fog */
+    towers.forEach(function (f, i) {
+      var r = H * (i === 2 ? 0.1 : 0.075), g2 = c.createRadialGradient(f[0], f[1], 0, f[0], f[1], r);
+      g2.addColorStop(0, "rgba(255,255,255,.9)"); g2.addColorStop(.12, f[3]); g2.addColorStop(1, "rgba(0,0,0,0)");
+      c.globalAlpha = 0.55 * low; c.fillStyle = g2; c.fillRect(f[0] - r, f[1] - r, r * 2, r * 2);
+      var ring = r * (0.7 + 0.18 * Math.sin(t * 1.3 + i)); c.strokeStyle = f[3]; c.lineWidth = 1.2; c.globalAlpha = 0.28 * low;
+      c.beginPath(); c.arc(f[0], f[1], ring, 0, 7); c.stroke();
+      var sg = c.createLinearGradient(f[0] - r * 2.6, 0, f[0] + r * 2.6, 0); sg.addColorStop(0, "rgba(0,0,0,0)"); sg.addColorStop(.5, f[3]); sg.addColorStop(1, "rgba(0,0,0,0)");
+      c.globalAlpha = 0.35 * low; c.fillStyle = sg; c.fillRect(f[0] - r * 2.6, f[1] - 1.2, r * 5.2, 2.4);
+    });
+    [[0, A], [1, B], [2, C]].forEach(function (L) {
+      var sp = fogSprite(L[1]), sc = Math.max(W / 512, 1.6) * (1.1 + L[0] * 0.35), tw = 512 * sc, th = 256 * sc;
+      var off = -(t * (7 + L[0] * 5)) % tw, yy = stageY - th * 0.62 - L[0] * H * 0.07 + Math.sin(t * 0.2 + L[0]) * 8;
+      c.globalAlpha = (0.34 - L[0] * 0.06) * low;
+      for (var x0 = off - tw; x0 < W; x0 += tw) c.drawImage(sp, x0, yy, tw, th);
+    });
+    var gf = c.createLinearGradient(0, stageY - H * 0.12, 0, H);
+    gf.addColorStop(0, "rgba(0,0,0,0)"); gf.addColorStop(.6, "rgba(255,255,255,.07)"); gf.addColorStop(1, "rgba(255,255,255,.14)");
+    c.globalAlpha = low; c.fillStyle = gf; c.fillRect(0, stageY - H * 0.12, W, H);
+    /* bokeh: out-of-focus lamps drifting through the haze */
+    bokeh.forEach(function (b) {
+      var bx = (b[0] + t * (3 + b[4] * 6)) % (W + 120) - 60, by = b[1] + Math.sin(t * 0.25 + b[4] * 9) * 14;
+      var bg = c.createRadialGradient(bx, by, b[2] * 0.7, bx, by, b[2]);
+      var col = HUES[(b[3] + shift) % HUES.length];
+      bg.addColorStop(0, "rgba(0,0,0,0)"); bg.addColorStop(.82, col); bg.addColorStop(1, "rgba(0,0,0,0)");
+      c.globalAlpha = (0.05 + 0.07 * (0.5 + 0.5 * Math.sin(t * 0.6 + b[4] * 14))) * low; c.fillStyle = bg; c.fillRect(bx - b[2], by - b[2], b[2] * 2, b[2] * 2);
+    });
     c.globalAlpha = 0.9 * low;
     dust.forEach(function (d) {
       var y = (d[1] - t * (4 + d[3] * 9)) % H; if (y < 0) y += H;
@@ -124,12 +176,12 @@
     c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
     c.drawImage(trees, 0, 0, W, H);
     c.globalCompositeOperation = "lighter";
-    var bars = 28, span = Math.min(W * 0.62, 760);
+    var bars = 56, span = Math.min(W * 0.62, 760);
     for (var b = 0; b < bars; b++) {
       var lvl = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.15 + b * 0.42) * Math.cos(t * 0.4 + b * 0.13));
       var bx = cx - span / 2 + b * span / bars, bh = H * 0.09 * lvl;
-      c.globalAlpha = 0.65 * low; c.fillStyle = HUES[(shift + Math.floor(b / 7)) % HUES.length];
-      c.fillRect(bx, stageY - bh, span / bars - 4, bh);
+      c.globalAlpha = 0.65 * low; c.fillStyle = HUES[(shift + Math.floor(b / 11)) % HUES.length];
+      c.fillRect(bx, stageY - bh, span / bars - 2, bh);
     }
     c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
     c.fillStyle = "#04020a"; c.fillRect(cx - span / 2 - 14, stageY, span + 28, H * 0.035);

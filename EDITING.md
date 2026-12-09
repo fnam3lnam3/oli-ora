@@ -115,3 +115,10 @@ Use `<span class="status established">`, `active`, `experiment`, or `forthcoming
 ## 6. The trail run video (The Forest)
 
 `assets/video/trail-run.mp4` (576 x 1024, about 3 MB, 10 seconds, with a crossfaded seamless loop and normalized audio) and its poster `trail-run-poster.jpg` play behind the content on `worlds/trails.html`. The picture and sound fade in as the visitor scrolls into the section; sound starts off and is enabled by the "Sound on" button, because browsers block unmuted autoplay. To swap the footage, re-encode with H.264/AAC, keep the same filenames, and keep it under about 5 MB. Visitors with reduced-motion settings get a still frame.
+
+## 7. Playlists, songs, photo galleries and the star (added after launch)
+
+- **Booth playlists** live in `assets/data/playlists.json`. Add, remove or reword any entry (id, name, tagline). Each day every face of the geodesic moves one playlist ahead through that list.
+- **Playlist medicine** draws from `assets/data/tracks.json`, a list of `[title, artist, youtubeId]`. Add a song by adding a line. The page picks 15 at random each time.
+- **Photo galleries** (Startup Shell now; Technica and Bitcamp next): put the photo in the gallery's folder and add `{"f": "name.jpg", "alt": "what is in it"}` to its `manifest.json`.
+- **The gold star**: `JN.star("page.html", "What it opens")` at the bottom of a page's script block puts the star on that page.
