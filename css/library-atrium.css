@@ -1,6 +1,6 @@
 /* Library: the atrium opens the page, with built-in bookshelves on its right. Remove the link tag to drop it. */
-.atrium { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 38%); min-height: max(100vh, 880px); background: #140b07; }
-.atrium-view { position: relative; display: flex; align-items: flex-end; background: url(../assets/library/atrium.jpg) 42% 40% / cover no-repeat; }
+.atrium { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 38%); min-height: max(100vh, 640px); background: #140b07; align-items: start; }
+.atrium-view { position: sticky; top: 0; align-self: start; height: max(100vh, 640px); box-sizing: border-box; display: flex; align-items: flex-end; background: url(../assets/library/atrium.jpg) 72% 0% / auto 150% no-repeat; }   /* the glass roof, chandelier and moulding stay in view while the shelves scroll */
 .atrium-view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0009 0, #0000 14%, #0000 48%, #120a06e8 88%), linear-gradient(90deg, #0000 84%, #1c0f09 100%); }
 .atrium-view .hero { position: relative; z-index: 1; padding: 0 clamp(1rem, 4vw, 3rem) 2.2rem; max-width: 640px; text-shadow: 0 2px 18px #000, 0 0 4px #000; }
 .atrium-view .hero h1 { font-size: clamp(2rem, 4vw, 3.4rem); margin: .2em 0 .4em; }
@@ -48,7 +48,7 @@
 
 @media (max-width: 860px) {
   .atrium { display: block; min-height: 0; }
-  .atrium-view { min-height: 560px; background-position: 62% 30%; }
+  .atrium-view { position: relative; height: auto; min-height: 560px; background-position: 66% 0%; background-size: auto 150%; }
   .atrium-view::after { background: linear-gradient(180deg, #0009 0, #0000 14%, #0000 40%, #120a06f2 86%); }
   .bookcase { padding: 1.4rem 10px 16px; border-right: 0; }
   .bookcase::before { top: .5rem; }
