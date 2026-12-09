@@ -441,7 +441,7 @@
     var btn = document.getElementById("sound"); if (!btn) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { btn.hidden = true; return; }
     var ac = null, master, on = false, timers = [], noiseBuf = null;
-    function noise() { if (noiseBuf) return noiseBuf; var n = ac.sampleRate * 4, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), last = 0; for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = w * .5 + last * 3.2; } return (noiseBuf = b); }
+    function noise() { if (noiseBuf) return noiseBuf; var n = ac.sampleRate * 4, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), last = 0; for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = w; } return (noiseBuf = b); }
     function src(loop) { var s = ac.createBufferSource(); s.buffer = noise(); s.loop = !!loop; return s; }
 
     function build() {
@@ -454,8 +454,8 @@
     function crackle() {
       function burst(big) {
         var t = ac.currentTime + .02, s = src(false), f = ac.createBiquadFilter(), g = ac.createGain(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
-        f.type = big ? "lowpass" : "bandpass"; f.frequency.value = big ? 420 + Math.random() * 500 : 1400 + Math.random() * 3200; f.Q.value = big ? .7 : 1.4 + Math.random() * 3;
-        var peak = big ? .5 + Math.random() * .3 : .09 + Math.random() * .3, dur = big ? .12 + Math.random() * .1 : .012 + Math.random() * .05;
+        f.type = "bandpass"; f.frequency.value = big ? 900 + Math.random() * 700 : 1400 + Math.random() * 3200; f.Q.value = big ? .7 : 1.4 + Math.random() * 3;
+        var peak = big ? .22 + Math.random() * .16 : .09 + Math.random() * .3, dur = big ? .04 + Math.random() * .04 : .012 + Math.random() * .05;
         g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .002); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
         s.connect(f); f.connect(g); if (pan) { pan.pan.value = (Math.random() - .5) * .9; g.connect(pan); pan.connect(master); } else g.connect(master);
         s.start(t, Math.random() * 3); s.stop(t + dur + .05);
