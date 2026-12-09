@@ -194,5 +194,87 @@
   "c": "#6a2a2a",
   "h": 214,
   "n": "It describes how to manage a disparate team of formidable, well-positioned adversaries, even ones who are smarter, wealthier and more talented, and get them to work together. We need to know how to do that with symbiont-coevolved teams of humans, AI, animals, and even designed biological beings like proteins."
+ },
+ {
+  "t": "Neuromancer",
+  "a": "William Gibson",
+  "y": 1984,
+  "r": "9999",
+  "c": "#1f3a3a",
+  "h": 212
+ },
+ {
+  "t": "Pattern Recognition",
+  "a": "William Gibson",
+  "y": 2003,
+  "r": "9999",
+  "c": "#4a4a52",
+  "h": 206
+ },
+ {
+  "t": "The Peripheral",
+  "a": "William Gibson",
+  "y": 2014,
+  "r": "9999",
+  "c": "#2a2f4a",
+  "h": 214
+ },
+ {
+  "t": "Stories of Your Life and Others",
+  "a": "Ted Chiang",
+  "y": 2002,
+  "r": "9999",
+  "c": "#3a5a7a",
+  "h": 218
+ },
+ {
+  "t": "Exhalation: Stories",
+  "a": "Ted Chiang",
+  "y": 2019,
+  "r": "9999",
+  "c": "#7a6a3a",
+  "h": 208
+ },
+ {
+  "t": "Piranesi",
+  "a": "Susanna Clarke",
+  "y": 2020,
+  "r": "9999",
+  "c": "#6a7a8a",
+  "h": 202,
+  "n": "For understanding memory and reality, and knowing who you are and what is true."
+ },
+ {
+  "t": "The Veldt",
+  "a": "Ray Bradbury",
+  "y": 1950,
+  "r": "9999",
+  "c": "#8a4a22",
+  "h": 178
+ },
+ {
+  "t": "2001: A Space Odyssey",
+  "a": "Arthur C. Clarke",
+  "y": 1968,
+  "r": "9999",
+  "c": "#1a2438",
+  "h": 216,
+  "n": "The series that opened my mind to space travel and physics, and to the idea that evolutionary mandates are real, possible and alive."
+ },
+ {
+  "t": "2010: Odyssey Two",
+  "a": "Arthur C. Clarke",
+  "y": 1982,
+  "r": "9999",
+  "c": "#6a2218",
+  "h": 210
+ },
+ {
+  "t": "2061: Odyssey Three",
+  "a": "Arthur C. Clarke",
+  "y": 1987,
+  "r": "9999",
+  "c": "#2a4a5a",
+  "h": 204
  }
 ]

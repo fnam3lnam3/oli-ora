@@ -45,3 +45,7 @@
   .bookcase::before { top: .5rem; }
 }
 .reading > p.small { margin-top: 2rem; }
+
+/* the canon shelves hold only real books, filled left to right */
+#canon-rows .shelf::before { display: none; }
+#canon-rows .shelf { align-items: flex-end; }
