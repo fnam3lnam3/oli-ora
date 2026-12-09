@@ -286,6 +286,15 @@ JN.star("campfire.html", "Follow the star to the fire in the clearing");</script
     btn.classList.toggle("show", visible);
     if (!visible) v.volume = 0;
   }, { threshold: 0.05 }).observe(run);
+  /* The stanzas arrive on a beat: once the scroll through the run begins, one every quarter second. */
+  var shown = false, timers = [];
+  function setLines(on) {
+    if (on === shown) return; shown = on;
+    timers.forEach(clearTimeout); timers = [];
+    lines.forEach(function (el, i) {
+      if (on) timers.push(setTimeout(function () { el.classList.add("in"); }, i * 250)); else el.classList.remove("in");
+    });
+  }
   function frame() {
     var r = run.getBoundingClientRect(), total = r.height - innerHeight, p = Math.min(1, Math.max(0, -r.top / total));
     var enter = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.9)));   /* 0 as it peeks in, 1 once it fills the screen */
@@ -295,7 +304,7 @@ JN.star("campfire.html", "Follow the star to the fire in the clearing");</script
     v.style.filter = "blur(" + ((1 - Math.min(1, enter * 1.4)) * 24).toFixed(1) + "px) saturate(" + (0.6 + 0.4 * Math.min(1, enter)).toFixed(2) + ")";
     v.style.transform = (matchMedia("(max-width: 760px)").matches ? "" : "translateX(-50%) ") + "scale(" + (1.12 - 0.12 * Math.min(1, enter)).toFixed(3) + ")";
     v.volume = Math.max(0, Math.min(1, a * a));        /* sound fades in with the picture, and out as you leave */
-    lines.forEach(function (el, i) { el.classList.toggle("in", p > 0.12 + i * 0.26 && p < 0.9); });
+    setLines(p > 0.03 && p < 0.9);
     requestAnimationFrame(frame);
   }
   frame();
