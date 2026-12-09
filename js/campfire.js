@@ -423,6 +423,74 @@
     });
   }
 
+
+  /* ---------- sound: a fire and crickets, made live and never repeating, so it can run for hours ---------- */
+  (function () {
+    var btn = document.getElementById("sound"); if (!btn) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { btn.hidden = true; return; }
+    var ac = null, master, on = false, timers = [], noiseBuf = null;
+    function noise() { if (noiseBuf) return noiseBuf; var n = ac.sampleRate * 4, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0), last = 0; for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = w * .5 + last * 3.2; } return (noiseBuf = b); }
+    function src(loop) { var s = ac.createBufferSource(); s.buffer = noise(); s.loop = !!loop; return s; }
+
+    function build() {
+      ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
+      /* the low breathing of the fire: filtered noise whose level wanders slowly */
+      var body = src(true), lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+      lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = .4; g.gain.value = .26;
+      lfo.frequency.value = .17; lg.gain.value = .07; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+      body.connect(lp); lp.connect(g); g.connect(master); body.start();
+      var hiss = src(true), hp = ac.createBiquadFilter(), hg = ac.createGain();
+      hp.type = "bandpass"; hp.frequency.value = 2600; hp.Q.value = .6; hg.gain.value = .03; hiss.connect(hp); hp.connect(hg); hg.connect(master); hiss.start();
+      crackle(); crickets();
+    }
+
+    /* crackles and pops: short bursts of noise, in little clusters with quiet between */
+    function crackle() {
+      function burst(big) {
+        var t = ac.currentTime + .02, s = src(false), f = ac.createBiquadFilter(), g = ac.createGain(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
+        f.type = big ? "lowpass" : "bandpass"; f.frequency.value = big ? 420 + Math.random() * 500 : 1400 + Math.random() * 3200; f.Q.value = big ? .7 : 1.4 + Math.random() * 3;
+        var peak = big ? .5 + Math.random() * .3 : .09 + Math.random() * .3, dur = big ? .12 + Math.random() * .1 : .012 + Math.random() * .05;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + .002); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
+        s.connect(f); f.connect(g); if (pan) { pan.pan.value = (Math.random() - .5) * .9; g.connect(pan); pan.connect(master); } else g.connect(master);
+        s.start(t, Math.random() * 3); s.stop(t + dur + .05);
+      }
+      (function next() {
+        if (!on) { timers.push(setTimeout(next, 600)); return; }
+        var n = 1 + (Math.random() < .35 ? 1 + (Math.random() * 4 | 0) : 0);
+        for (var i = 0; i < n; i++) setTimeout(function () { burst(Math.random() < .07); }, i * (20 + Math.random() * 70));
+        timers.push(setTimeout(next, 90 + Math.pow(Math.random(), 1.6) * 1500));
+      })();
+    }
+
+    /* crickets: several, each in its own place and its own pitch, chirping in short trills */
+    function crickets() {
+      function voice(pitch, pan, rate, level) {
+        var p = ac.createStereoPanner ? ac.createStereoPanner() : null; if (p) { p.pan.value = pan; p.connect(master); }
+        (function chirp() {
+          if (on) {
+            var t0 = ac.currentTime + .03, pulses = 3 + (Math.random() * 3 | 0), gap = .028 + Math.random() * .008;
+            for (var k = 0; k < pulses; k++) {
+              var o = ac.createOscillator(), g = ac.createGain(), o2 = ac.createOscillator(), g2 = ac.createGain(), t = t0 + k * gap, d = .017;
+              o.type = "sine"; o.frequency.value = pitch * (1 + (Math.random() - .5) * .006); o2.type = "sine"; o2.frequency.value = pitch * 2.01; g2.gain.value = .22;
+              g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + .005); g.gain.linearRampToValueAtTime(0, t + d);
+              o.connect(g); o2.connect(g2); g2.connect(g); g.connect(p || master); o.start(t); o2.start(t); o.stop(t + d + .01); o2.stop(t + d + .01);
+            }
+          }
+          timers.push(setTimeout(chirp, rate * (.8 + Math.random() * .5) * 1000));
+        })();
+      }
+      [[4300, -.7, .62, .0075], [4750, .5, .74, .0065], [5100, -.2, .55, .0055], [3900, .8, .9, .0065], [4550, -.9, .68, .005], [5300, .1, .8, .0045]].forEach(function (c, i) { setTimeout(function () { voice(c[0], c[1], c[2], c[3]); }, i * 370); });
+    }
+
+    function setOn(v) {
+      on = v; btn.setAttribute("aria-pressed", v); btn.textContent = v ? "Sound off" : "Sound on";
+      if (v) { if (!ac) build(); ac.resume && ac.resume(); master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(.9, ac.currentTime, 1.2); }
+      else if (ac) { master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(0, ac.currentTime, .5); setTimeout(function () { if (!on && ac) ac.suspend(); }, 1800); }
+    }
+    btn.addEventListener("click", function () { setOn(!on); });
+    document.addEventListener("visibilitychange", function () { if (!ac) return; if (document.hidden) ac.suspend(); else if (on) ac.resume(); });
+  })();
+
   function loop(ms) { draw(ms); requestAnimationFrame(loop); }
   window.addEventListener("resize", function () { size(); if (still) draw(9000); });
   size();

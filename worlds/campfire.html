@@ -45,6 +45,8 @@ a { color: #ffbf6e; }
 .card[hidden] { display: none; }
 .card b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.2rem; color: #fff; margin-bottom: .15rem; }
 .hint { position: absolute; z-index: 5; top: 4.6rem; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #ffd7a0; text-shadow: 0 0 10px #000; transition: opacity 1s; pointer-events: none; }
+.sound { position: absolute; z-index: 7; right: clamp(.8rem, 3vw, 2rem); top: 4.4rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #ffd7a0; background: #0a0604cc; border: 1px solid #ffa94d88; padding: .6rem .9rem; cursor: pointer; }
+.sound:hover, .sound:focus-visible { background: #ffa94d33; }
 .below { max-width: 70ch; margin: 0 auto; padding: 1.6rem clamp(1rem, 4vw, 3rem) 0; font-size: .92rem; opacity: .85; }
 .below h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 .4rem; color: #fff; }
 .below ul { padding-left: 1.1rem; }
@@ -64,6 +66,7 @@ a { color: #ffbf6e; }
     <canvas id="fire" aria-label="A campfire burning in a forest clearing at night, ringed by tree stumps." role="img"></canvas>
     <div class="trees" id="trees"></div>
     <div class="hint" id="hint">Touch a tree</div>
+    <button class="sound" id="sound" type="button" aria-pressed="false">Sound on</button>
     <div class="hud"><div class="card" id="card" hidden aria-live="polite"></div></div>
   </div>
   <div class="below">
