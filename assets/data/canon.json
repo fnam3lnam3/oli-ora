@@ -153,5 +153,46 @@
   "r": "9999",
   "c": "#3a3a2e",
   "h": 212
+ },
+ {
+  "t": "Snow Crash",
+  "a": "Neal Stephenson",
+  "y": 1992,
+  "r": "9999",
+  "c": "#2a4a6a",
+  "h": 208
+ },
+ {
+  "t": "Gödel, Escher, Bach",
+  "a": "Douglas R. Hofstadter",
+  "y": 1979,
+  "r": "9999",
+  "c": "#7a5a2a",
+  "h": 216
+ },
+ {
+  "t": "Growth",
+  "a": "Vaclav Smil",
+  "y": 2019,
+  "r": "9999",
+  "c": "#3f6a45",
+  "h": 204
+ },
+ {
+  "t": "Metamagical Themas",
+  "a": "Douglas R. Hofstadter",
+  "y": 1985,
+  "r": "9999",
+  "c": "#5a3a6a",
+  "h": 210
+ },
+ {
+  "t": "Team of Rivals",
+  "a": "Doris Kearns Goodwin",
+  "y": 2005,
+  "r": "9999",
+  "c": "#6a2a2a",
+  "h": 214,
+  "n": "It describes how to manage a disparate team of formidable, well-positioned adversaries, even ones who are smarter, wealthier and more talented, and get them to work together. We need to know how to do that with symbiont-coevolved teams of humans, AI, animals, and even designed biological beings like proteins."
  }
 ]
