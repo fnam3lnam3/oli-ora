@@ -82,13 +82,26 @@ a { color: #8fd3ff; }
         <radialGradient id="metal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7d869c"/><stop offset=".45" stop-color="#2b3143"/><stop offset="1" stop-color="#0a0d16"/></radialGradient>
         <radialGradient id="leather" cx=".5" cy=".18" r=".95"><stop offset="0" stop-color="#74202f"/><stop offset=".55" stop-color="#4a0f1c"/><stop offset="1" stop-color="#1e050b"/></radialGradient>
         <radialGradient id="stud" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff0bc"/><stop offset=".45" stop-color="#c79c45"/><stop offset="1" stop-color="#5a3f12"/></radialGradient>
-        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#140a06"/><stop offset=".3" stop-color="#4a2817"/><stop offset=".5" stop-color="#2c160c"/><stop offset=".72" stop-color="#53301c"/><stop offset="1" stop-color="#120905"/></linearGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d07"/><stop offset=".35" stop-color="#3a2013"/><stop offset=".7" stop-color="#5a3520"/><stop offset="1" stop-color="#7a4d2c"/></linearGradient>
+        <radialGradient id="moonglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8f0ff" stop-opacity=".55"/><stop offset=".25" stop-color="#9db8ff" stop-opacity=".22"/><stop offset="1" stop-color="#9db8ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="moondisc" cx=".38" cy=".36" r=".7"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#dfe6f4"/><stop offset="1" stop-color="#aab6d4"/></radialGradient>
+        <radialGradient id="moonlit" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="rigbounce" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8a1e" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></radialGradient>
+        <radialGradient id="vignette" cx=".5" cy=".48" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="softer" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter>
+        <clipPath id="hairclip"><path id="hairshape" d="M454 438 C454 398 480 384 504 384 C532 384 554 404 553 442 C552 486 566 516 576 552 C588 592 570 620 584 668 C558 650 556 676 540 692 C536 664 522 690 504 700 C498 672 482 700 462 690 C456 668 446 672 424 676 C444 640 422 608 432 566 C440 530 455 500 454 438Z"/></clipPath>
+        <pattern id="grain" width="160" height="160" patternUnits="userSpaceOnUse"><image id="grainimg" width="160" height="160" href=""/></pattern>
         <linearGradient id="knit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c2752"/><stop offset=".5" stop-color="#34447c"/><stop offset="1" stop-color="#202b58"/></linearGradient>
       </defs>
       <rect width="1200" height="800" fill="url(#room)"/>
       <rect x="60" y="34" width="1080" height="496" fill="url(#nightsky)"/>
       <g clip-path="url(#win)">
         <g id="stars"></g>
+        <!-- the moon, upper left of the window: it lights the crown of her hair and her shoulder -->
+        <ellipse cx="312" cy="120" rx="150" ry="150" fill="url(#moonglow)"/>
+        <circle cx="312" cy="120" r="30" fill="url(#moondisc)"/>
+        <g fill="#8e9ab8" opacity=".28"><circle cx="302" cy="112" r="6"/><circle cx="324" cy="130" r="4.5"/><circle cx="318" cy="104" r="3"/><circle cx="300" cy="132" r="3.5"/></g>
         <!-- the station overhead, named and linked -->
         <a class="iss-link" id="isslink" href="https://en.wikipedia.org/wiki/International_Space_Station" target="_blank" rel="noopener" aria-label="International Space Station: specifications on Wikipedia">
           <g id="iss"><circle r="16" fill="transparent"/><circle class="iss" r="3.6" fill="#fff"/><path d="M-11 0H-5M5 0H11" stroke="#cfe0ff" stroke-width="3"/><text id="isstext" x="16" y="5">ISS &#8599;</text></g>
@@ -154,7 +167,11 @@ a { color: #8fd3ff; }
         <!-- far arm resting -->
         <path d="M372 590 C332 612 318 670 340 720 L388 720 L402 620Z" fill="url(#knit)"/>
         <!-- torso -->
-        <path d="M368 800 C360 660 366 590 398 566 C428 546 450 540 466 522 L538 522 C556 540 580 546 606 564 C640 590 646 660 636 800Z" fill="url(#knit)"/>
+        <path d="M386 800 C382 690 372 600 398 566 C428 546 450 540 466 522 L538 522 C556 540 580 546 606 564 C632 598 624 690 620 800Z" fill="url(#knit)"/>
+        <!-- spine, shoulder blades and trapezius: lean, strong, upright -->
+        <path d="M502 540 C503 600 501 650 502 760" stroke="#0d1430" stroke-opacity=".55" stroke-width="3" fill="none"/>
+        <path d="M462 552 C440 580 436 620 452 654 M542 552 C566 578 572 620 556 654" stroke="#0d1430" stroke-opacity=".4" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M470 546 C440 556 414 566 400 580 M534 546 C566 554 594 562 606 578" stroke="#a9bfff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" fill="none"/>
         <path d="M398 566 C428 546 450 540 466 522" stroke="#7fa2ff" stroke-opacity=".6" stroke-width="2.5" fill="none"/>
         <path d="M540 528 C560 544 586 550 610 568" stroke="#ff9a3c" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
         <!-- reaching arm and long fingers on the dial -->
@@ -167,10 +184,11 @@ a { color: #8fd3ff; }
         <ellipse cx="502" cy="448" rx="50" ry="60" fill="url(#hair)"/>
         <!-- long hair falling past the shoulders -->
         <path d="M454 438 C454 398 480 384 504 384 C532 384 554 404 553 442 C552 486 566 516 576 552 C588 592 570 620 584 668 C558 650 556 676 540 692 C536 664 522 690 504 700 C498 672 482 700 462 690 C456 668 446 672 424 676 C444 640 422 608 432 566 C440 530 455 500 454 438Z" fill="url(#hair)"/>
+        <g id="strands" clip-path="url(#hairclip)" fill="none" stroke-linecap="round"></g>
         <g stroke="#8a5636" stroke-opacity=".45" stroke-width="1.4" fill="none">
           <path d="M498 392 C470 440 478 520 452 600 C444 630 446 650 436 668"/><path d="M508 392 C500 470 512 560 492 690"/><path d="M516 394 C540 450 522 540 546 610 C554 636 548 660 544 680"/><path d="M488 396 C468 470 492 540 470 676"/><path d="M524 400 C556 460 548 520 566 590 C574 620 566 640 576 660"/>
         </g>
-        <path d="M464 410 C476 390 520 380 540 404" stroke="#7fa2ff" stroke-opacity=".55" stroke-width="2" fill="none"/>
+        <path d="M464 410 C476 390 500 384 514 388" stroke="#7fa2ff" stroke-opacity=".4" stroke-width="1.6" fill="none"/>
         <path d="M552 446 C552 488 574 524 578 566" stroke="#ff9a3c" stroke-opacity=".55" stroke-width="2" fill="none"/>
       </g>
       <!-- burgundy leather chair with gold buttons, closest to us -->
@@ -182,6 +200,21 @@ a { color: #8fd3ff; }
         <g id="studs" fill="url(#stud)"></g>
         <path d="M670 664 C680 700 672 760 676 800" stroke="#ff9a3c" stroke-opacity=".35" stroke-width="3" fill="none"/>
       </g>
+      <!-- light on her: moon and stars from the window, orange from the rig -->
+      <g style="mix-blend-mode:screen" pointer-events="none">
+        <ellipse cx="478" cy="418" rx="62" ry="34" fill="url(#moonlit)" opacity=".45" transform="rotate(-24 478 418)"/>
+        <ellipse cx="420" cy="570" rx="70" ry="30" fill="url(#moonlit)" opacity=".7"/>
+        <ellipse cx="600" cy="560" rx="120" ry="90" fill="url(#rigbounce)" opacity=".7"/>
+        <ellipse cx="560" cy="470" rx="46" ry="110" fill="url(#rigbounce)" opacity=".5"/>
+      </g>
+      <!-- halation: the rig's glow bleeding past its own edges -->
+      <g style="mix-blend-mode:screen" pointer-events="none" filter="url(#soft)">
+        <ellipse cx="840" cy="610" rx="150" ry="46" fill="#ff7a00" opacity=".38"/>
+        <ellipse cx="700" cy="596" rx="52" ry="26" fill="#ff9a3c" opacity=".35"/>
+      </g>
+      <!-- the camera: vignette and film grain -->
+      <rect width="1200" height="800" fill="url(#vignette)" pointer-events="none"/>
+      <rect width="1200" height="800" fill="url(#grain)" opacity=".16" style="mix-blend-mode:overlay" pointer-events="none"/>
     </svg>
   </figure>
   <div class="dialbar" aria-label="Technician-class band dial">
@@ -253,6 +286,37 @@ a { color: #8fd3ff; }
   });
   /* background field stars */
   for (var i = 0; i < 380; i++) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + Math.random() * 1080); c.setAttribute("cy", 34 + Math.random() * 420); c.setAttribute("r", (Math.random() * 0.9 + 0.25).toFixed(2)); c.setAttribute("fill", "#fff"); c.setAttribute("opacity", (Math.random() * 0.55 + 0.2).toFixed(2)); if (i % 9 === 0) { c.setAttribute("class", "tw"); c.style.animationDelay = (-Math.random() * 4).toFixed(1) + "s"; } g.insertBefore(c, g.firstChild); }
+
+
+  /* her hair, strand by strand: honey highlights, the moon's cool rim on the left and crown, the rig's orange rim on the right */
+  (function () {
+    var g = document.getElementById("strands"); if (!g) return;
+    var base = ["#1d0f08", "#2e1a0f", "#44261a", "#5c3820", "#7a4d2c", "#96663a", "#b0824a"];
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    for (var k = 0; k < 170; k++) {
+      var x0 = rnd(456, 552), y0 = rnd(386, 410), len = rnd(180, 300), sway = rnd(-26, 26), drift = (x0 - 504) * rnd(.15, .6) + rnd(-12, 12);
+      var d = "M" + x0.toFixed(1) + " " + y0.toFixed(1) + " C" + (x0 + sway * .6 + drift * .2).toFixed(1) + " " + (y0 + len * .3).toFixed(1) + " " + (x0 + sway + drift * .7).toFixed(1) + " " + (y0 + len * .62).toFixed(1) + " " + (x0 + drift + rnd(-14, 14)).toFixed(1) + " " + (y0 + len + rnd(0, 40)).toFixed(1);
+      var p = document.createElementNS(NS, "path"); p.setAttribute("d", d);
+      var rim = x0 < 476 ? "#cfe0ff" : x0 > 534 ? "#ff9a3c" : null;
+      var useRim = rim && Math.random() < .35;
+      p.setAttribute("stroke", useRim ? rim : base[Math.floor(Math.pow(Math.random(), 1.4) * base.length)]);
+      p.setAttribute("stroke-opacity", useRim ? rnd(.25, .5).toFixed(2) : rnd(.25, .6).toFixed(2));
+      p.setAttribute("stroke-width", rnd(.6, 1.7).toFixed(2));
+      g.appendChild(p);
+    }
+    /* a glint of moonlight across the crown, a warmer one down the right side */
+    [["M466 414 C478 398 498 392 512 392", "#e6efff", .4, 1.6], ["M551 452 C553 494 572 528 577 566", "#ffb15c", .5, 2.2]].forEach(function (a) {
+      var p = document.createElementNS(NS, "path"); p.setAttribute("d", a[0]); p.setAttribute("stroke", a[1]); p.setAttribute("stroke-opacity", a[2]); p.setAttribute("stroke-width", a[3]);
+      if (a[3] > 4) p.setAttribute("filter", "url(#softer)"); g.appendChild(p);
+    });
+  })();
+  /* film grain, made once on a canvas so the scene stays light to repaint */
+  (function () {
+    var c = document.createElement("canvas"); c.width = c.height = 160; var x = c.getContext("2d"), im = x.createImageData(160, 160);
+    for (var i = 0; i < im.data.length; i += 4) { var v = 128 + (Math.random() - .5) * 190; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+    x.putImageData(im, 0, 0);
+    var el = document.getElementById("grainimg"); if (el) el.setAttribute("href", c.toDataURL());
+  })();
 
   /* gold nailheads around the chair, and the tuft buttons */
   var studs = document.getElementById("studs");
