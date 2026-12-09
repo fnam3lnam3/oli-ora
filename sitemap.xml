@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://juliananeelbauer.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://juliananeelbauer.com/worlds/career.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/systems.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/voices.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/energy.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/space.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/writing.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/gallery.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/music.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/theater.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/trails.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/radio.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/boards.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/about.html</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://juliananeelbauer.com/worlds/contact.html</loc><changefreq>monthly</changefreq></url>
   <url><loc>https://juliananeelbauer.com/worlds/quarry.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://juliananeelbauer.com/worlds/contact.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

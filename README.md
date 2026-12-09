@@ -64,3 +64,7 @@ Other hosts work identically (Cloudflare Pages, Netlify, Vercel, or any VPS runn
 - No requests leave the visitor's browser except iframes you deliberately embed (Technica, Bitcamp) and links they click.
 - No analytics. If you want counts later, use server logs or a self-hosted tool such as GoatCounter or Plausible CE.
 - Content is copyright Juliana Neelbauer, all rights reserved (see `NOTICE`); code is MIT (see `LICENSE`).
+
+## Lean launch (current `main`)
+
+`main` is the lean version: **About** (the homepage), **Quarry** and **Collaborate**. The complete site (the Hill, every world, the Library canon, the campfire, the playlists and the rest) is stored, not served, on the branch `full-site` and the tag `v1.0-full`. Work on the full site there; bring pages back to `main` as they are ready.

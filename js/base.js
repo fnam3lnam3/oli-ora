@@ -219,7 +219,7 @@
   var konami = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"], ki = 0;
   document.addEventListener("keydown", function (e) {
     ki = (e.key === konami[ki]) ? ki + 1 : (e.key === konami[0] ? 1 : 0);
-    if (ki === konami.length) { ki = 0; toast('A trapdoor opens. <a href="' + depth + 'worlds/backstage.html" style="color:#c9a24a">Descend to the backstage ↓</a>', 12000); }
+    if (ki === konami.length) { ki = 0; toast('A trapdoor opens. Not yet: the rest of the site is being rebuilt.', 8000); }
   });
 
   /* ---------- 6. A note for those who open the console ---------- */
