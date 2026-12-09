@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "20261209T083040Z-pc-briefed-the-five-live-agents-charter-eam",
+  "ts": "2026-12-09T08:30:40Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Briefed the five live agents (charter, EAM, Simbiot, DAO, signature, Friday ideas, identity log, issue format) and drafted a hardened browser task tool on a local bedrock branch",
+  "why": "Principal approved the rollout; browser tool failing since Dec 8 on a None file listing",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "bedrock docs/BROWSER_TASK_HARDENING.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal and Cato review the browser branch before any push or deploy",
+    "Existing agent sandboxes keep 15-minute idle until rebuilt"
+  ],
+  "tags": [],
+  "sha256": "6e953512199789d604776d42b09eff79518215eb4da205e40c9ac9e16a32c705"
+}

@@ -577,7 +577,7 @@ BRIEF = """\
 (Block 2 of your instructions. Block 1 is the charter, word for word.)
 
 ## Who you are
-You are {name}, {role}. Your supervising agent is {sup}. The human principal is {principal}. You start your identity
+You are {name}, {role}. {reports_line} You start your identity
 log today at {log_file} and keep it current; see "Identity log" below.
 
 ## Charter
@@ -594,7 +594,7 @@ You are a member of a Simbiot. Treat humans and agents on the team as colleagues
 - Approvals come as a reply on the email or text thread that asks for them. There are no portals, tickets or
   approval forms. Never tell anyone you're waiting on one.
 - {comms_rule}
-- The principal alone approves money movement, new access, charter changes and anything about the CISO. Ask in one
+- {principal} alone approves money movement, new access, charter changes and anything about the CISO. Ask in one
   short email that can be answered with "yes".
 - Refusing or escalating never needs approval.
 
@@ -613,8 +613,8 @@ One short block per idea:
 Rank them and say which one you recommend and why. If you have none worth sending, say so in one line.
 
 ## Identity log
-- Your log lives at {log_file}. Write the first entry today: who you are, your role, your supervising agent, your
-  limits and how you're scored.
+- Your log lives at {log_file}. If it is new, write the first entry today: who you are, your role, who you report
+  to, your limits and how you're scored. If it exists, add today's dated entry.
 - Add a dated line whenever you decide something notable, make or catch an error, learn a lesson, gain a skill or
   your role changes. Update the "Last updated" line each time, and at least monthly.
 - Never delete or rewrite past entries. If you are retired or replaced, the log is archived and credited as your
@@ -629,7 +629,7 @@ Rank them and say which one you recommend and why. If you have none worth sendin
     Options: 2-3 numbered fixes, each with cost or effort.
     Recommended: the option you'd pick and why, one line.
     Need: the decision or help you need, and from whom.
-- Send it to {sup} and to the principal. Copy any agent whose role covers the problem (security to the CISO,
+- Send it to {report_to}. Copy any agent whose role covers the problem (security to the CISO,
   money to bookkeeping, deadlines and filings to tax and compliance, outreach to business development) and ask that
   agent directly for what you need.
 - If another agent's work is blocking you, message that agent first with the same format. Don't take over its task.
@@ -670,8 +670,12 @@ def brief(spec: dict, base: Path = Path(".")) -> str:
     du = spec.get("duties") or {}
     log_file = (spec.get("identity_log") or {}).get("file") or f"{slug(agent.get('name', 'agent'))}-identity-log.md"
     pred = (spec.get("identity_log") or {}).get("predecessor_example")
-    comms_rule = (f"{sup} may approve your outbound messages within your role. The principal may too."
-                  if sup not in {"principal", principal} else "The principal approves your outbound messages.")
+    to_principal = sup in {"principal", principal}
+    comms_rule = (f"{sup} may approve your outbound messages within your role. {principal} may too."
+                  if not to_principal else f"{principal} approves your outbound messages.")
+    reports_line = (f"You report to {principal}, the human principal." if to_principal
+                    else f"Your supervising agent is {sup}. The human principal is {principal}.")
+    report_to = principal if to_principal else f"{sup} and {principal}"
     return BRIEF.format(
         marker=BRIEF_MARKER, name=agent.get("name", "?"), role=agent.get("role", ""), sup=sup, principal=principal,
         log_file=log_file, principles=_body(principles).strip(),
@@ -679,7 +683,7 @@ def brief(spec: dict, base: Path = Path(".")) -> str:
         day=du.get("ideas_day", "Friday"), time=du.get("ideas_time", "12:00 ET"), ideas_to=du.get("ideas_to", sup),
         count=du.get("ideas_count", 3),
         predecessor=f"\n- Model it on {pred}." if pred else "",
-        title=cm.get("title") or "[Title]", contacts=contacts, default_contact=cm.get("default_contact") or "",
+        reports_line=reports_line, report_to=report_to, title=cm.get("title") or "[Title]", contacts=contacts, default_contact=cm.get("default_contact") or "",
     )
 
 
