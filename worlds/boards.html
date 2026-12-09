@@ -54,6 +54,8 @@ a { color: #e6c27a; }
       <linearGradient id="city" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1426"/><stop offset="1" stop-color="#1b2a44"/></linearGradient>
       <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a10"/><stop offset=".5" stop-color="#4a2c18"/><stop offset="1" stop-color="#1a0f08"/></linearGradient>
       <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="lthr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2b31"/><stop offset=".35" stop-color="#121216"/><stop offset="1" stop-color="#050506"/></linearGradient>
+      <linearGradient id="lthr2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050506"/><stop offset=".6" stop-color="#16161a"/><stop offset="1" stop-color="#2d2e35"/></linearGradient>
       <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".22"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></linearGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#wall)"/>
@@ -69,14 +71,14 @@ a { color: #e6c27a; }
     <!-- light beams from pendants -->
     <polygon points="760,250 840,250 1000,700 600,700" fill="url(#beam)"/>
     <polygon points="760,160 840,160 960,520 640,520" fill="url(#beam)" opacity=".6"/>
+    <!-- black leather chairs, drawn first so the table edge slides over their seats: they sit under it, not in it -->
+    <g id="chairs"></g>
     <!-- the table -->
     <polygon points="660,440 940,440 1240,880 360,880" fill="url(#wood)"/>
     <polygon points="660,440 940,440 1240,880 360,880" fill="none" stroke="#7a5230" stroke-width="2" opacity=".6"/>
     <polygon points="360,880 1240,880 1240,900 360,900" fill="#0d0805"/>
     <ellipse cx="800" cy="720" rx="260" ry="70" fill="url(#pool)"/>
     <ellipse cx="800" cy="540" rx="150" ry="34" fill="url(#pool)"/>
-    <!-- chairs, receding -->
-    <g fill="#060504" id="chairs"></g>
     <!-- pendants -->
     <g class="pendant"><line x1="800" y1="0" x2="800" y2="232" stroke="#333" stroke-width="2"/><path d="M760 232 L840 232 L826 252 L774 252Z" fill="#1c1a17"/><ellipse cx="800" cy="252" rx="26" ry="5" fill="#ffe9bd"/></g>
     <g class="pendant" style="animation-delay:-3s"><line x1="800" y1="0" x2="800" y2="150" stroke="#333" stroke-width="1.5"/><path d="M774 150 L826 150 L817 162 L783 162Z" fill="#1c1a17"/><ellipse cx="800" cy="162" rx="17" ry="3.4" fill="#ffe9bd"/></g>
@@ -130,14 +132,28 @@ a { color: #e6c27a; }
     for (var yy = 420 - h + 8; yy < 412; yy += 12) for (var xx = x + 5; xx < x + w - 5; xx += 9) if (Math.random() < .28) lo += '<rect x="' + xx + '" y="' + yy + '" width="3" height="4" opacity="' + (.4 + Math.random() * .6).toFixed(2) + '"/>';
     x += w + 2; }
   sky.innerHTML = out; lights.innerHTML = lo;
-  /* chairs along both sides: interpolate along the table edges */
+  /* modern black leather chairs along both sides, in profile: a slim tilted back with stitched channels, a thin seat that runs in under the table edge, a post and a low star base */
   var ch = document.getElementById("chairs"), c = "";
+  function chair(e, y, s, d) {
+    var X = function (u) { return (e + d * u * s).toFixed(1); }, Y = function (v) { return (y + v * s).toFixed(1); };
+    var o = '';
+    o += '<path d="M' + X(6) + ' ' + Y(40) + ' L' + X(6) + ' ' + Y(26) + ' M' + X(-14) + ' ' + Y(40) + ' L' + X(22) + ' ' + Y(40) + '" stroke="#0a0a0c" stroke-width="' + (3 * s).toFixed(1) + '" stroke-linecap="round" fill="none"/>';
+    o += '<circle cx="' + X(-14) + '" cy="' + Y(43) + '" r="' + (2 * s).toFixed(1) + '" fill="#050506"/><circle cx="' + X(22) + '" cy="' + Y(43) + '" r="' + (2 * s).toFixed(1) + '" fill="#050506"/>';
+    o += '<path d="M' + X(6) + ' ' + Y(14) + ' L' + X(6) + ' ' + Y(30) + '" stroke="#26272d" stroke-width="' + (4 * s).toFixed(1) + '" fill="none"/>';
+    o += '<path d="M' + X(-34) + ' ' + Y(8) + ' Q' + X(-34) + ' ' + Y(0) + ' ' + X(-26) + ' ' + Y(0) + ' L' + X(30) + ' ' + Y(0) + ' Q' + X(38) + ' ' + Y(0) + ' ' + X(38) + ' ' + Y(8) + ' L' + X(38) + ' ' + Y(14) + ' L' + X(-34) + ' ' + Y(14) + 'Z" fill="url(#lthr2)"/>';
+    o += '<path d="M' + X(-30) + ' ' + Y(1) + ' L' + X(30) + ' ' + Y(1) + '" stroke="#5a5c66" stroke-opacity=".55" stroke-width="' + (1.2 * s).toFixed(2) + '" fill="none"/>';
+    o += '<path d="M' + X(26) + ' ' + Y(0) + ' L' + X(30) + ' ' + Y(-86) + ' Q' + X(38) + ' ' + Y(-98) + ' ' + X(48) + ' ' + Y(-88) + ' L' + X(46) + ' ' + Y(0) + 'Z" fill="url(#lthr)"/>';
+    o += '<path d="M' + X(48) + ' ' + Y(-88) + ' L' + X(46) + ' ' + Y(-2) + '" stroke="#6a6c78" stroke-opacity=".7" stroke-width="' + (1.6 * s).toFixed(2) + '" fill="none"/>';
+    [-66, -48, -30, -12].forEach(function (v) { o += '<path d="M' + X(31) + ' ' + Y(v) + ' L' + X(45) + ' ' + Y(v + 1) + '" stroke="#34353c" stroke-width="' + (1.3 * s).toFixed(2) + '" fill="none"/>'; });
+    o += '<path d="M' + X(6) + ' ' + Y(-26) + ' L' + X(28) + ' ' + Y(-26) + '" stroke="#0a0a0c" stroke-width="' + (4.2 * s).toFixed(1) + '" stroke-linecap="round" fill="none"/>';
+    return o;
+  }
   [0.12, 0.32, 0.55, 0.8].forEach(function (t) {
-    var s = 0.45 + t * 0.9, y = 440 + t * 440, xl = 660 - t * 300, xr = 940 + t * 300;
-    c += '<rect x="' + (xl - 40 * s) + '" y="' + (y - 70 * s) + '" width="' + 34 * s + '" height="' + 90 * s + '" rx="' + 6 * s + '"/>';
-    c += '<rect x="' + (xr + 6 * s) + '" y="' + (y - 70 * s) + '" width="' + 34 * s + '" height="' + 90 * s + '" rx="' + 6 * s + '"/>';
+    var s = 0.5 + t * 0.9, y = 440 + t * 440, xl = 660 - t * 300, xr = 940 + t * 300;
+    c += chair(xl, y, s, -1) + chair(xr, y, s, 1);
   });
-  c += '<rect x="772" y="388" width="56" height="60" rx="6"/>';
+  /* the head chair, seen from the front: its seat runs in under the far end of the table */
+  c += '<path d="M770 452 L772 372 Q800 358 828 372 L830 452Z" fill="url(#lthr)"/><path d="M772 372 Q800 358 828 372" stroke="#6a6c78" stroke-opacity=".7" stroke-width="1.6" fill="none"/><path d="M780 390 H820 M780 408 H820 M780 426 H820" stroke="#34353c" stroke-width="1.3"/>';
   ch.innerHTML = c;
 })();
 </script>
