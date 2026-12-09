@@ -66,6 +66,9 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 .frame .reel figure.slot { aspect-ratio: 4/3; }
 @keyframes reel { to { transform: translateY(-50%); } }
 .frame .embed { height: 560px; border: 0; }
+/* v1.0: until a reel has photos, the site embed takes the whole frame */
+.frame:not(:has(.reel.has-photos)) { grid-template-columns: 1fr; }
+.band:not(:has(.reel.has-photos)) .reel-hint { display: none; }
 .frame .cap { grid-column: 1 / -1; padding: .8rem 1rem; font-size: .92em; border-top: 1px solid #7ef0a833; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; }
 @media (max-width: 820px) { .frame { grid-template-columns: 1fr; } .frame .reel { height: 220px; border-right: 0; } .frame .reel-track { flex-direction: row; animation-name: reelx; } .frame .reel figure.slot { width: 220px; flex: 0 0 auto; } .frame .embed { height: 420px; } }
 @keyframes reelx { to { transform: translateX(-50%); } }
@@ -190,11 +193,11 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
   </div>
 </section>
 
-<section class="band" id="launches">
+<section class="band" id="launches" data-photos>
   <div class="wrap">
     <h2>At the launch pad</h2>
     <p class="band-intro">I go to rocket launches the way some people go to church. The countdown is the most honest systems-integration test humans have devised.</p>
-    <div class="strip">
+    <div class="strip" data-photos>
       <figure class="slot" data-slot="systems/launch-1.jpg" data-label="Launch photo 1"></figure>
       <figure class="slot" data-slot="systems/launch-2.jpg" data-label="Launch photo 2"></figure>
       <figure class="slot" data-slot="systems/launch-3.jpg" data-label="Launch photo 3"></figure>
@@ -207,9 +210,9 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 <section class="band" id="technica">
   <div class="wrap">
     <h2>Technica, every year since she was born</h2>
-    <p class="band-intro">Technica is the University of Maryland&rsquo;s hackathon for women and nonbinary hackers, and one of the legal clinic programs I have organized since 2014. My daughter has attended with me every year of her life. The reel on the left is that tradition, year by year.</p>
+    <p class="band-intro">Technica is the University of Maryland&rsquo;s hackathon for women and nonbinary hackers, and one of the legal clinic programs I have organized since 2014. My daughter has attended with me every year of her life.<span class="reel-hint"> The reel on the left is that tradition, year by year.</span></p>
     <div class="frame">
-      <div class="reel" aria-label="Photos from Technica, one per year">
+      <div class="reel" data-photos aria-label="Photos from Technica, one per year">
         <div class="reel-track">
           <figure class="slot" data-slot="technica/year-01.jpg" data-label="Technica: year one"></figure>
           <figure class="slot" data-slot="technica/year-02.jpg" data-label="Technica: year two"></figure>
@@ -229,7 +232,7 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
         <iframe src="https://gotechnica.org" title="Technica hackathon website" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
         <a class="embed-fallback" href="https://gotechnica.org" target="_blank" rel="noopener">Open Technica &nearr;</a>
       </div>
-      <div class="cap"><span>Hover the reel to pause it.</span><a href="https://gotechnica.org" target="_blank" rel="noopener">gotechnica.org</a></div>
+      <div class="cap"><span class="reel-hint">Hover the reel to pause it.</span><a href="https://gotechnica.org" target="_blank" rel="noopener">gotechnica.org</a></div>
     </div>
   </div>
 </section>
@@ -239,7 +242,7 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
     <h2>Bitcamp: the Attorney AMA</h2>
     <p class="band-intro">Since 2014 I have organized free legal clinic programs for hackers at Bitcamp and Technica at the University of Maryland and at HackGT at Georgia Tech. At Bitcamp, the Attorney Ask Me Anything clinics let student builders can ask the questions they would otherwise learn the expensive way: who owns the code, what a SAFE actually says, when to incorporate. My daughter and I also sponsor and judge the <strong>Neelbauer AI Revolution Award</strong>.</p>
     <div class="frame">
-      <div class="reel" aria-label="Photos from Bitcamp clinics and award judging">
+      <div class="reel" data-photos aria-label="Photos from Bitcamp clinics and award judging">
         <div class="reel-track" style="animation-duration:38s">
           <figure class="slot" data-slot="bitcamp/ama-1.jpg" data-label="Bitcamp AMA clinic"></figure>
           <figure class="slot" data-slot="bitcamp/ama-2.jpg" data-label="Bitcamp AMA clinic"></figure>
@@ -276,7 +279,7 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 </main>
 <nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="career.html" style="text-decoration:none">&larr; Ledger</a><a href="voices.html" style="text-decoration:none">Studio &rarr;</a></nav>
 <footer class="colophon">
-  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
+  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free. <span class="ver">v1.0</span></span>
   <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
@@ -291,10 +294,11 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
   var wall = document.getElementById("wall");
   people.forEach(function (name, i) {
     var id = String(i + 1).padStart(2, "0");
-    var b = document.createElement("button");
+    var b = document.createElement("button"); b.setAttribute("data-photos", "");
     b.setAttribute("aria-label", "Photos with " + name);
     b.innerHTML = '<figure class="slot" data-slot="shell/' + id + '.jpg" data-label="' + name + '"></figure>';
     b.addEventListener("click", function () {
+      if (!b.querySelector("figure.has-photo")) return;   /* v1.0: a name card opens once their photo is in */
       var html = '<h2 style="margin-top:0">' + name + '</h2><div class="lb-grid">';
       ["a","b","c","d"].forEach(function (k) { html += '<figure class="slot" data-slot="shell/' + id + '-' + k + '.jpg" data-label="' + name + ', photo ' + k + '"></figure>'; });
       JN.openLightbox(html + "</div>");

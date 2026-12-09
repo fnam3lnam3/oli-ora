@@ -8,23 +8,44 @@
 
   /* ---------- 1. Photo slots ----------
      <figure class="slot" data-slot="tech/technica-2019.jpg" data-label="Technica 2019"></figure>
-     Drop the file in assets/photos/ and it appears. Until then, an honest placeholder. */
+     Drop the file in assets/photos/ and it appears. Until then the slot is not shown at all
+     (v1.0): no grey boxes. A slot marked data-keep shows its label instead. Wrap a photo and
+     its caption, or a whole band of photos, in an element with data-photos and that element
+     only appears once at least one photo inside it exists. */
+  function settle(fig, ok) {
+    fig.classList.toggle("missing", !ok);
+    fig.classList.add(ok ? "has-photo" : "no-photo");
+    for (var g = fig.parentElement && fig.parentElement.closest("[data-photos]"); g; g = g.parentElement && g.parentElement.closest("[data-photos]")) {
+      if (ok) g.classList.add("has-photos");
+    }
+  }
   function hydrateSlots(scope) {
     (scope || document).querySelectorAll("figure.slot[data-slot]").forEach(function (fig) {
       if (fig.querySelector("img")) return;
       var img = new Image();
-      img.loading = "lazy";
-      img.decoding = "async";
+      img.decoding = "async";   /* not lazy: a hidden slot has to be able to find out its photo exists */
       img.alt = fig.getAttribute("data-alt") || fig.getAttribute("data-label") || "";
       fig.classList.add("missing");
-      img.onload = function () { fig.classList.remove("missing"); };
-      img.onerror = function () { fig.classList.add("missing"); };
+      img.onload = function () { settle(fig, true); };
+      img.onerror = function () { settle(fig, false); };
       img.src = depth + "assets/photos/" + fig.getAttribute("data-slot");
       fig.insertBefore(img, fig.firstChild);
     });
   }
   hydrateSlots();
   window.JN = { hydrateSlots: hydrateSlots };
+
+  /* ---------- 1b. Documents (v1.0) ----------
+     <a data-doc href="../assets/docs/cv.pdf">Full CV</a> stays hidden until that file exists.
+     A shelf or list marked data-docs appears once any document in it does. */
+  document.querySelectorAll("a[data-doc]").forEach(function (a) {
+    if (!window.fetch) return;
+    fetch(a.href, { method: "HEAD" }).then(function (r) {
+      if (!r.ok) return;
+      a.classList.add("doc-ok");
+      var g = a.closest("[data-docs]"); if (g) g.classList.add("has-docs");
+    }).catch(function () {});
+  });
 
   /* ---------- 2. Lightbox ----------
      Any element with data-lightbox="#template-id" opens that template's content. */

@@ -1,10 +1,12 @@
 # Editing guide
 
+> **v1.0: launch now, add as you go.** Nothing on the site waits on a photo or a file. Anything that is not there yet is simply not shown: no grey boxes, no dead links. Add a file or a link and that piece appears on its own, with no code change. See the sections below.
+
 Everything is plain text. Edit any `.html` file directly; there is no build step.
 
 ## 1. Photos
 
-Every image on the site is a *slot*. Until a file exists, the slot shows a labeled placeholder. To fill one, save a JPG at `assets/photos/<path>` exactly as listed below. Recommended: long edge 1600 to 2400 px, under 500 KB (export at quality 75 to 80).
+Every image on the site is a *slot*. Until a file exists, the slot is hidden, along with anything that only makes sense with it (a caption, a photo reel, a whole band such as *At the launch pad*, a painting in the Gallery). Once the file is there, it appears on the next page load. To fill one, save a JPG at `assets/photos/<path>` exactly as listed below. Recommended: long edge 1600 to 2400 px, under 500 KB (export at quality 75 to 80).
 
 | File to add | Appears in |
 |---|---|
@@ -70,11 +72,11 @@ Also add `assets/og.png` (1200 x 630) as the preview image when the site is shar
 
 ## 2. Documents
 
-Save PDFs in `assets/docs/`: `cv.pdf`, `story-1.pdf` to `story-3.pdf` (then rename the story titles in `worlds/writing.html`), `speech-high-school-graduation.pdf`, `speech-graduation-at-40.pdf`, `college-personal-statement.pdf`, `space-water-law.pdf` (or replace that link with the journal URL).
+Links marked `data-doc` stay hidden until their PDF exists, and a Library shelf appears once its first book does. Save PDFs in `assets/docs/`: `cv.pdf`, `story-1.pdf` to `story-3.pdf` (then rename the story titles in `worlds/writing.html`), `speech-high-school-graduation.pdf`, `speech-graduation-at-40.pdf`, `college-personal-statement.pdf`, `space-water-law.pdf` (or replace that link with the journal URL).
 
 ## 3. Links that need your confirmation
 
-Each is marked in the HTML with a `data-todo` attribute. Most currently point to a search page so that nothing is broken in the meantime. Search the code for the name to find it.
+Each is marked in the HTML with a `data-todo` attribute, and in v1.0 anything marked `data-todo` is hidden. To publish one, put in the real address and delete `data-todo="…"`. Search the code for the name to find it.
 
 | Marker | What to supply |
 |---|---|

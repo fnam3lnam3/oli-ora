@@ -92,21 +92,21 @@ a { color: #f0c987; }
         <div class="bookend" aria-hidden="true"></div>
       </div>
     </section>
-    <section class="case-shelf" id="stories" aria-labelledby="stories-h">
+    <section class="case-shelf" id="stories" aria-labelledby="stories-h" data-docs>
       <h2 id="stories-h">Short stories</h2>
       <div class="shelf">
-        <a class="spine story s1" href="../assets/docs/story-1.pdf">Story title one</a>
-        <a class="spine story s2" href="../assets/docs/story-2.pdf">Story title two</a>
-        <a class="spine story s3" href="../assets/docs/story-3.pdf">Story title three</a>
+        <a class="spine story s1" data-doc href="../assets/docs/story-1.pdf">Story title one</a>
+        <a class="spine story s2" data-doc href="../assets/docs/story-2.pdf">Story title two</a>
+        <a class="spine story s3" data-doc href="../assets/docs/story-3.pdf">Story title three</a>
         <div class="bookend" aria-hidden="true"></div>
       </div>
     </section>
-    <section class="case-shelf" id="speeches" aria-labelledby="essays-h">
+    <section class="case-shelf" id="speeches" aria-labelledby="essays-h" data-docs>
       <h2 id="essays-h">Essays &amp; speeches</h2>
       <div class="shelf">
-        <a class="spine essay e1" href="../assets/docs/speech-high-school-graduation.pdf">High school address</a>
-        <a class="spine essay e2" href="../assets/docs/speech-graduation-at-40.pdf">Address at forty</a>
-        <a class="spine essay e3" href="../assets/docs/college-personal-statement.pdf">The essay that got me in</a>
+        <a class="spine essay e1" data-doc href="../assets/docs/speech-high-school-graduation.pdf">High school address</a>
+        <a class="spine essay e2" data-doc href="../assets/docs/speech-graduation-at-40.pdf">Address at forty</a>
+        <a class="spine essay e3" data-doc href="../assets/docs/college-personal-statement.pdf">The essay that got me in</a>
         <div class="bookend" aria-hidden="true"></div>
       </div>
     </section>
@@ -154,7 +154,7 @@ a { color: #f0c987; }
 </main>
 <nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="space.html" style="text-decoration:none">&larr; Orbit</a><a href="gallery.html" style="text-decoration:none">Gallery &rarr;</a></nav>
 <footer class="colophon">
-  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
+  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free. <span class="ver">v1.0</span></span>
   <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>

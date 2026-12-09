@@ -137,7 +137,7 @@ a { color: #9dffb8; }
 </main>
 <nav class="ring-nav" aria-label="Neighboring paths" style="display:flex;justify-content:space-between;gap:1rem;padding:2.5rem clamp(1rem,4vw,3rem) 0;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase"><a href="theater.html" style="text-decoration:none">&larr; Green Room</a><a href="radio.html" style="text-decoration:none">Night Shift &rarr;</a></nav>
 <footer class="colophon">
-  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free.</span>
+  <span>&copy; Juliana Neelbauer. Hand-built, self-owned, tracker-free. <span class="ver">v1.0</span></span>
   <span><a href="../index.html">Hill</a> &middot; <a href="about.html">About</a> &middot; <a href="contact.html">Collaborate</a> &middot; <a href="../llms.txt">llms.txt</a></span>
 </footer>
 <script src="../js/base.js"></script>
@@ -230,7 +230,7 @@ a { color: #9dffb8; }
     { id: "rivers", tree: "sycamore", tw: 140, color: "#7b6bff", r: -2.2, label: "Between two rivers", status: "Planned",
       base: function () { return grid(12, 0, 100, 130) + '<path d="M0 0 C30 60 22 140 40 260 L0 260Z" fill="#0b1626"/><path d="M200 0 C176 70 186 160 166 260 L200 260Z" fill="#0b1626"/>' + [[103, 130], [60, 80], [140, 80], [60, 180], [140, 180]].map(function (p) { return '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 7) + '" width="14" height="14" fill="#0f2416"/>'; }).join(""); },
       route: '<path d="M42 30 L172 30 C168 110 176 180 166 236 L48 236 C36 170 40 100 42 30Z" stroke-dasharray="5 4"/>',
-      open: { type: "external", href: "https://duckduckgo.com/?q=Philly+Walks" } }
+      open: { type: "none" } }
   ];
   var grove = document.getElementById("grove");
   maps.forEach(function (m) {
@@ -240,14 +240,14 @@ a { color: #9dffb8; }
       '<g fill="none" stroke="' + m.color + '" stroke-width="2.4" stroke-linejoin="round" filter="url(#glow-' + m.id + ')">' + m.route + '</g></svg>';
     var species = { sycamore: "American sycamore", redwood: "Coast redwood (?)", sequoia: "Giant sequoia (??)" }[m.tree];
     tree.innerHTML = '<div class="trunk" style="--tw:' + m.tw + 'px"><div class="bark ' + m.tree + '">' + barkSVG(m.tree, m.id) + '</div><span class="species">' + species + '</span></div>';
-    var btn = document.createElement(m.open.type === "photo" ? "button" : "a");
+    var btn = document.createElement(m.open.type === "photo" ? "button" : m.open.type === "none" ? "div" : "a");
     btn.className = "map"; btn.style.setProperty("--r", m.r + "deg"); btn.style.setProperty("--glow", m.color);
     btn.setAttribute("aria-label", "Map: " + m.label + " (" + m.status.toLowerCase() + ")");
     btn.innerHTML = svg + '<div class="tag"><span>' + m.label + '</span><b>' + m.status + '</b></div>';
     if (m.open.type === "photo") btn.addEventListener("click", function () {
       JN.openLightbox('<figure class="slot" style="width:min(80vw,900px);aspect-ratio:3/2" data-slot="' + m.open.slot + '" data-label="' + m.open.title + '"></figure><h2 style="margin:.8rem 0 .2rem">' + m.open.title + '</h2><p>' + m.open.text + '</p>');
     });
-    else { btn.href = m.open.href; if (m.open.type === "external") { btn.target = "_blank"; btn.rel = "noopener"; btn.setAttribute("data-todo", "philly-walks-url"); } }
+    else if (m.open.type !== "none") { btn.href = m.open.href; if (m.open.type === "external") { btn.target = "_blank"; btn.rel = "noopener"; } }
     tree.querySelector(".trunk").appendChild(btn);
     grove.appendChild(tree);
   });

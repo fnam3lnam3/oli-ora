@@ -85,3 +85,6 @@ body.world-systems::before {  /* lamp light from the upper left, shade at the ed
 .world-systems main::before { left: 0; top: 560px; width: max(0px, calc((100vw - 1080px) / 2)); height: 90px; }
 .world-systems main::after { width: max(0px, calc((100vw - 1080px) / 2)); }
 @media (max-width: 700px) { .world-systems main::before, .world-systems main::after { display: none; } }
+
+/* v1.0: rotated shavings near the edge must not widen the page on phones */
+.world-systems main { overflow-x: clip; }
