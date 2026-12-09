@@ -115,6 +115,7 @@ a { color: #f0c987; }
       <div id="canon-rows" role="list" aria-label="Books in the AI symbiont coevolution canon, read so far"></div>
       <p class="canon-note" id="canon-note" aria-live="polite"></p>
       <p class="canon-says" id="canon-says"></p>
+      <p class="canon-idea" id="canon-idea"></p>
       <p class="canon-x"><a href="https://x.com/neelbauer" target="_blank" rel="noopener">Each one, as I read it, on X: @neelbauer &nearr;</a></p>
     </section>
     <p class="case-note">Pull a volume from the shelf</p>
@@ -169,11 +170,11 @@ a { color: #f0c987; }
 (function () {
   /* The canon shelf: books I have read on the way to AI and people living with each other. Add one entry to assets/data/canon.json
      (t title, a author, y year, c spine colour, h spine height, n what I took from it). Each shelf is filled before the next begins. */
-  var rows = document.getElementById("canon-rows"), note = document.getElementById("canon-note"), says = document.getElementById("canon-says"), sec = document.getElementById("canon");
+  var rows = document.getElementById("canon-rows"), note = document.getElementById("canon-note"), says = document.getElementById("canon-says"), idea = document.getElementById("canon-idea"), sec = document.getElementById("canon");
   if (!rows || !window.fetch) return;
   fetch("../assets/data/canon.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
     if (!list.length) return;
-    function say(b) { note.textContent = b.t + ", " + b.a + (b.y ? " (" + b.y + ")" : ""); says.textContent = b.n || ""; }
+    function say(b) { note.textContent = b.t + ", " + b.a + (b.y ? " (" + b.y + ")" : ""); says.textContent = b.n || ""; idea.textContent = b.k ? "The idea: " + b.k : ""; }
     function spineFor(b) {
       var e = document.createElement("div"); e.className = "spine canon"; e.setAttribute("role", "listitem"); e.tabIndex = 0;
       e.style.height = (b.h || 200) + "px"; e.style.setProperty("--c", b.c); e.style.background = "linear-gradient(90deg, " + b.c + "aa, " + b.c + " 40%, " + b.c + "aa)";

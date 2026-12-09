@@ -58,3 +58,4 @@
 /* the canon shelves hold only real books, filled left to right */
 #canon-rows .shelf::before { display: none; }
 #canon-rows .shelf { align-items: flex-end; }
+.canon-idea { font-size: .9rem; font-style: italic; line-height: 1.5; margin: .5rem 0 0; opacity: .85; color: #f0e3c2; }
