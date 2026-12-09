@@ -82,7 +82,7 @@ a { color: #8fd3ff; }
         <radialGradient id="metal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7d869c"/><stop offset=".45" stop-color="#2b3143"/><stop offset="1" stop-color="#0a0d16"/></radialGradient>
         <radialGradient id="leather" cx=".5" cy=".18" r=".95"><stop offset="0" stop-color="#74202f"/><stop offset=".55" stop-color="#4a0f1c"/><stop offset="1" stop-color="#1e050b"/></radialGradient>
         <radialGradient id="stud" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff0bc"/><stop offset=".45" stop-color="#c79c45"/><stop offset="1" stop-color="#5a3f12"/></radialGradient>
-        <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d07"/><stop offset=".35" stop-color="#3a2013"/><stop offset=".7" stop-color="#5a3520"/><stop offset="1" stop-color="#7a4d2c"/></linearGradient>
+        <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0604"/><stop offset=".35" stop-color="#1c0e08"/><stop offset=".7" stop-color="#2b1810"/><stop offset="1" stop-color="#3b2415"/></linearGradient>
         <radialGradient id="moonglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8f0ff" stop-opacity=".55"/><stop offset=".25" stop-color="#9db8ff" stop-opacity=".22"/><stop offset="1" stop-color="#9db8ff" stop-opacity="0"/></radialGradient>
         <radialGradient id="moondisc" cx=".38" cy=".36" r=".7"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#dfe6f4"/><stop offset="1" stop-color="#aab6d4"/></radialGradient>
         <radialGradient id="moonlit" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".5"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient>
@@ -185,7 +185,7 @@ a { color: #8fd3ff; }
         <!-- long hair falling past the shoulders -->
         <path d="M454 438 C454 398 480 384 504 384 C532 384 554 404 553 442 C552 486 566 516 576 552 C588 592 570 620 584 668 C558 650 556 676 540 692 C536 664 522 690 504 700 C498 672 482 700 462 690 C456 668 446 672 424 676 C444 640 422 608 432 566 C440 530 455 500 454 438Z" fill="url(#hair)"/>
         <g id="strands" clip-path="url(#hairclip)" fill="none" stroke-linecap="round"></g>
-        <g stroke="#8a5636" stroke-opacity=".45" stroke-width="1.4" fill="none">
+        <g stroke="#4a2c1a" stroke-opacity=".5" stroke-width="1.4" fill="none">
           <path d="M498 392 C470 440 478 520 452 600 C444 630 446 650 436 668"/><path d="M508 392 C500 470 512 560 492 690"/><path d="M516 394 C540 450 522 540 546 610 C554 636 548 660 544 680"/><path d="M488 396 C468 470 492 540 470 676"/><path d="M524 400 C556 460 548 520 566 590 C574 620 566 640 576 660"/>
         </g>
         <path d="M464 410 C476 390 500 384 514 388" stroke="#7fa2ff" stroke-opacity=".4" stroke-width="1.6" fill="none"/>
@@ -288,10 +288,10 @@ a { color: #8fd3ff; }
   for (var i = 0; i < 380; i++) { var c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 60 + Math.random() * 1080); c.setAttribute("cy", 34 + Math.random() * 420); c.setAttribute("r", (Math.random() * 0.9 + 0.25).toFixed(2)); c.setAttribute("fill", "#fff"); c.setAttribute("opacity", (Math.random() * 0.55 + 0.2).toFixed(2)); if (i % 9 === 0) { c.setAttribute("class", "tw"); c.style.animationDelay = (-Math.random() * 4).toFixed(1) + "s"; } g.insertBefore(c, g.firstChild); }
 
 
-  /* her hair, strand by strand: honey highlights, the moon's cool rim on the left and crown, the rig's orange rim on the right */
+  /* her hair, strand by strand: dark brown, with the moon's cool rim on the left and crown, the rig's orange rim on the right */
   (function () {
     var g = document.getElementById("strands"); if (!g) return;
-    var base = ["#1d0f08", "#2e1a0f", "#44261a", "#5c3820", "#7a4d2c", "#96663a", "#b0824a"];
+    var base = ["#0a0503", "#120907", "#1b0f08", "#26150c", "#33200f", "#42291a"];
     function rnd(a, b) { return a + Math.random() * (b - a); }
     for (var k = 0; k < 170; k++) {
       var x0 = rnd(456, 552), y0 = rnd(386, 410), len = rnd(180, 300), sway = rnd(-26, 26), drift = (x0 - 504) * rnd(.15, .6) + rnd(-12, 12);
