@@ -82,6 +82,7 @@ a { color: #8fd3ff; }
         <radialGradient id="metal" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#7d869c"/><stop offset=".45" stop-color="#2b3143"/><stop offset="1" stop-color="#0a0d16"/></radialGradient>
         <radialGradient id="leather" cx=".5" cy=".18" r=".95"><stop offset="0" stop-color="#74202f"/><stop offset=".55" stop-color="#4a0f1c"/><stop offset="1" stop-color="#1e050b"/></radialGradient>
         <radialGradient id="stud" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff0bc"/><stop offset=".45" stop-color="#c79c45"/><stop offset="1" stop-color="#5a3f12"/></radialGradient>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1cdb8"/><stop offset=".6" stop-color="#e0b49c"/><stop offset="1" stop-color="#b98770"/></linearGradient>
         <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0604"/><stop offset=".35" stop-color="#1c0e08"/><stop offset=".7" stop-color="#2b1810"/><stop offset="1" stop-color="#3b2415"/></linearGradient>
         <radialGradient id="moonglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8f0ff" stop-opacity=".55"/><stop offset=".25" stop-color="#9db8ff" stop-opacity=".22"/><stop offset="1" stop-color="#9db8ff" stop-opacity="0"/></radialGradient>
         <radialGradient id="moondisc" cx=".38" cy=".36" r=".7"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#dfe6f4"/><stop offset="1" stop-color="#aab6d4"/></radialGradient>
@@ -164,21 +165,35 @@ a { color: #8fd3ff; }
       </g>
       <!-- her, from behind: upright shoulders, long brown hair, settled into the chair -->
       <g id="her" pointer-events="none">
-        <!-- far arm resting -->
-        <path d="M372 590 C332 612 318 670 340 720 L388 720 L402 620Z" fill="url(#knit)"/>
-        <!-- torso -->
-        <path d="M386 800 C382 690 372 600 398 566 C428 546 450 540 466 522 L538 522 C556 540 580 546 606 564 C632 598 624 690 620 800Z" fill="url(#knit)"/>
+        <!-- far arm resting: the sleeve falls from the shoulder, elbow forward on the armrest -->
+        <path d="M394 588 C378 612 372 652 378 696 C386 704 400 704 410 696 C406 652 408 614 426 586Z" fill="url(#knit)"/>
+        <path d="M394 590 C380 614 374 652 380 694" stroke="#7fa2ff" stroke-opacity=".45" stroke-width="2" fill="none"/>
+        <!-- torso: sloped trapezius, square shoulders, narrowing to the waist -->
+        <path d="M392 800 C388 704 384 630 392 594 C398 572 422 558 454 548 C464 538 470 530 472 520 L532 520 C534 530 540 538 550 548 C582 558 606 572 612 594 C620 630 616 704 612 800Z" fill="url(#knit)"/>
         <!-- spine, shoulder blades and trapezius: lean, strong, upright -->
         <path d="M502 540 C503 600 501 650 502 760" stroke="#0d1430" stroke-opacity=".55" stroke-width="3" fill="none"/>
         <path d="M462 552 C440 580 436 620 452 654 M542 552 C566 578 572 620 556 654" stroke="#0d1430" stroke-opacity=".4" stroke-width="7" stroke-linecap="round" fill="none"/>
         <path d="M470 546 C440 556 414 566 400 580 M534 546 C566 554 594 562 606 578" stroke="#a9bfff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round" fill="none"/>
         <path d="M398 566 C428 546 450 540 466 522" stroke="#7fa2ff" stroke-opacity=".6" stroke-width="2.5" fill="none"/>
         <path d="M540 528 C560 544 586 550 610 568" stroke="#ff9a3c" stroke-opacity=".5" stroke-width="2.5" fill="none"/>
-        <!-- reaching arm and long fingers on the dial -->
-        <path d="M590 578 C622 590 644 628 668 642 C682 648 694 642 708 634" stroke="#2b3868" stroke-width="30" stroke-linecap="round" fill="none"/>
-        <path d="M594 564 C628 576 650 614 674 628 C686 632 696 628 706 622" stroke="#ff9a3c" stroke-opacity=".45" stroke-width="2" fill="none"/>
-        <g stroke="#e9c3ad" stroke-linecap="round" fill="none">
-          <path d="M702 636 L716 630" stroke-width="17"/><path d="M714 624 C722 612 730 606 742 604" stroke-width="5.5"/><path d="M718 630 C728 620 738 616 750 618" stroke-width="5.5"/><path d="M718 637 C728 632 736 630 746 632" stroke-width="5"/><path d="M714 643 C722 644 728 646 734 650" stroke-width="5"/>
+        <!-- reaching arm: shoulder, elbow, wrist, in a sleeve with a cuff -->
+        <path d="M598 570 C632 572 656 596 668 626 C684 624 696 622 708 618 L712 640 C694 646 674 652 650 662 C636 634 618 614 592 608Z" fill="url(#knit)"/>
+        <path d="M600 566 C634 568 660 592 670 622 C682 620 692 618 700 616" stroke="#ff9a3c" stroke-opacity=".5" stroke-width="2" fill="none"/>
+        <path d="M652 658 C672 650 690 644 710 638" stroke="#0d1430" stroke-opacity=".4" stroke-width="3" fill="none"/>
+        <path d="M705 617 L712 641" stroke="#6577b5" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <!-- her hand on the dial: back of the hand, four fingers over the face of the knob, thumb below -->
+        <g transform="translate(711 629) rotate(-7) scale(.88)">
+          <path d="M0 -10 C10 -14 22 -15 32 -12 L35 12 C22 15 10 13 0 10Z" fill="url(#skin)"/>
+          <path d="M4 -10 C12 -13 22 -14 30 -12" stroke="#ffc88e" stroke-opacity=".6" stroke-width="2" fill="none"/>
+          <g stroke-linecap="round" fill="none">
+            <path d="M32 -9 C42 -11 52 -14 62 -19" stroke="#c99a84" stroke-width="9"/><path d="M32 -9 C42 -11 52 -14 62 -19" stroke="#e9c3ad" stroke-width="6.4"/>
+            <path d="M33 -2 C44 -3 56 -6 68 -9" stroke="#c99a84" stroke-width="9.4"/><path d="M33 -2 C44 -3 56 -6 68 -9" stroke="#e9c3ad" stroke-width="6.8"/>
+            <path d="M33 5 C43 5 54 4 64 4" stroke="#c99a84" stroke-width="9"/><path d="M33 5 C43 5 54 4 64 4" stroke="#e9c3ad" stroke-width="6.4"/>
+            <path d="M33 11 C41 12 48 14 56 17" stroke="#c99a84" stroke-width="7.6"/><path d="M33 11 C41 12 48 14 56 17" stroke="#e9c3ad" stroke-width="5.2"/>
+            <path d="M8 12 C16 22 28 26 42 26" stroke="#c99a84" stroke-width="9"/><path d="M8 12 C16 22 28 26 42 26" stroke="#e9c3ad" stroke-width="6.4"/>
+          </g>
+          <g fill="#c99a84" opacity=".55"><circle cx="33" cy="-9" r="2"/><circle cx="34" cy="-2" r="2"/><circle cx="34" cy="5" r="2"/><circle cx="34" cy="11" r="1.8"/></g>
+          <g fill="#f7dcc8" opacity=".8"><ellipse cx="63" cy="-19.5" rx="1.8" ry="2.4"/><ellipse cx="69" cy="-9.5" rx="1.8" ry="2.4"/><ellipse cx="65" cy="3.6" rx="1.8" ry="2.4"/><ellipse cx="57" cy="17" rx="1.6" ry="2.2"/><ellipse cx="43" cy="26" rx="1.8" ry="2.4"/></g>
         </g>
         <!-- head -->
         <ellipse cx="502" cy="448" rx="50" ry="60" fill="url(#hair)"/>
