@@ -77,6 +77,45 @@
   });
   window.JN.openLightbox = openLightbox;
 
+  /* ---------- 2b. Photo galleries from a manifest (v1.0) ----------
+     JN.gallery(container, "shell") reads assets/photos/shell/manifest.json, a list of
+     {"f": "file.jpg", "alt": "what is in it"}, and fills the container with a mosaic. A tap opens the
+     photo large, with arrows (and the left and right keys) to move through the set.
+     Add a photo: put the file in that folder and one line in manifest.json. No manifest, no gallery. */
+  var activeNav = null;
+  document.addEventListener("keydown", function (e) {
+    if (!activeNav || !lb.classList.contains("open") || !lb.querySelector(".lb-viewer")) return;
+    if (e.key === "ArrowLeft") activeNav(-1); else if (e.key === "ArrowRight") activeNav(1);
+  });
+  function gallery(el, dir, opts) {
+    opts = opts || {};
+    if (!el || !window.fetch) return;
+    fetch(depth + "assets/photos/" + dir + "/manifest.json").then(function (r) { return r.ok ? r.json() : []; }).then(function (list) {
+      if (!list.length) return;
+      var base = depth + "assets/photos/" + dir + "/";
+      list.forEach(function (it, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-label", "Open photo: " + it.alt);
+        var img = new Image(); img.loading = "lazy"; img.decoding = "async"; img.alt = it.alt; img.src = base + it.f;
+        img.onerror = function () { b.remove(); };
+        b.appendChild(img);
+        b.addEventListener("click", function () { view(i); });
+        el.appendChild(b);
+      });
+      el.classList.add("has-photos");
+      var cur = 0;
+      function view(i) {
+        cur = (i + list.length) % list.length;
+        var it = list[cur];
+        openLightbox('<div class="lb-viewer"><button class="lb-prev" aria-label="Previous photo">&lsaquo;</button><figure><img src="' + base + it.f + '" alt="' + it.alt.replace(/"/g, "&quot;") + '"><figcaption>' + it.alt + '</figcaption></figure><button class="lb-next" aria-label="Next photo">&rsaquo;</button></div>');
+        lb.querySelector(".lb-prev").onclick = function (e) { e.stopPropagation(); view(cur - 1); };
+        lb.querySelector(".lb-next").onclick = function (e) { e.stopPropagation(); view(cur + 1); };
+        activeNav = function (d) { view(cur + d); };
+      }
+    }).catch(function () {});
+  }
+  window.JN.gallery = gallery;
+
   /* ---------- 3. Toast for small surprises ---------- */
   var toastEl;
   function toast(html, ms) {

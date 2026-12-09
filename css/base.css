@@ -148,3 +148,17 @@ body:has(#launches[data-photos]:not(.has-photos)) a[href="#launches"],
 body:has(#floor[data-photos]:not(.has-photos)) a[href="#floor"] { display: none; }
 a[data-doc]:not(.doc-ok) { display: none !important; }        /* v1.0: a document link appears once the file is there */
 [data-docs]:not(.has-docs) { display: none !important; }
+
+/* ---------- v1.0 photo gallery (JN.gallery) ---------- */
+.mosaic { columns: 3 220px; column-gap: 10px; margin-top: 1.4rem; }
+.mosaic button { all: unset; cursor: zoom-in; display: block; margin: 0 0 10px; break-inside: avoid; overflow: hidden; border-radius: 3px; background: rgba(0,0,0,.2); }
+.mosaic button img { display: block; width: 100%; height: auto; transition: transform .5s, filter .4s; }
+.mosaic button:hover img, .mosaic button:focus-visible img { transform: scale(1.03); }
+.mosaic button:focus-visible { outline: 2px solid var(--g, #fff); outline-offset: 2px; }
+.lb-viewer { display: flex; align-items: center; justify-content: center; gap: .6rem; }
+.lb-viewer figure { margin: 0; text-align: center; }
+.lb-viewer img { max-width: min(78vw, 900px); max-height: 78vh; display: block; margin: 0 auto; border-radius: 3px; }
+.lb-viewer figcaption { margin-top: .6rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; opacity: .8; max-width: 70ch; }
+.lb-viewer .lb-prev, .lb-viewer .lb-next { background: none; border: 1px solid #fff5; color: #fff; font: 400 2rem/1 var(--serif); width: 2.6rem; height: 2.6rem; border-radius: 50%; cursor: pointer; flex: 0 0 auto; }
+.lb-viewer .lb-prev:hover, .lb-viewer .lb-next:hover { background: #fff2; }
+@media (max-width: 640px) { .lb-viewer { flex-wrap: wrap; } .lb-viewer figure { order: 0; width: 100%; } .lb-viewer .lb-prev { order: 1; } .lb-viewer .lb-next { order: 2; } .lb-viewer img { max-width: 92vw; } }

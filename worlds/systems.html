@@ -268,12 +268,12 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 <section class="band" id="shell">
   <div class="wrap">
     <h2>Startup Shell</h2>
-    <p class="band-intro">Startup Shell is the student-run startup incubator at the University of Maryland, and the place I learned that the best institutions are built by people who were never told they were allowed to build them. I serve as a Founding Advisor, lead the Alumni Advisory Board, and advise the executive directors. Click a face for our time together.</p>
+    <p class="band-intro">Startup Shell is the student-run startup incubator at the University of Maryland, and the place I learned that the best institutions are built by people who were never told they were allowed to build them. I serve as a Founding Advisor, lead the Alumni Advisory Board, and advise the executive directors. Tap a photo to see it larger.</p>
     <div class="shell-links">
       <a class="btn" href="https://startupshell.org" target="_blank" rel="noopener">startupshell.org &nearr;</a>
       <a class="btn" href="https://discord.com/invite/39AVMbNEEF" target="_blank" rel="noopener">Shell Discord &nearr;</a>
     </div>
-    <div class="wall" id="wall"></div>
+    <div class="mosaic" id="wall" data-photos aria-label="Photos from Startup Shell"></div>
   </div>
 </section>
 </main>
@@ -285,27 +285,8 @@ section.band > .wrap > h2 { margin-top: 0; color: #fff; }
 <script src="../js/base.js"></script>
 <script>
 (function () {
-  /* The wall: replace names as you add headshots to assets/photos/shell/ (e.g. shell/01.jpg, shell/01-a.jpg ...). */
-  var people = [
-    "Shell member 01","Shell member 02","Shell member 03","Shell member 04","Shell member 05","Shell member 06",
-    "Shell member 07","Shell member 08","Shell member 09","Shell member 10","Shell member 11","Shell member 12",
-    "Shell member 13","Shell member 14","Shell member 15","Shell member 16","Shell member 17","Shell member 18"
-  ];
-  var wall = document.getElementById("wall");
-  people.forEach(function (name, i) {
-    var id = String(i + 1).padStart(2, "0");
-    var b = document.createElement("button"); b.setAttribute("data-photos", "");
-    b.setAttribute("aria-label", "Photos with " + name);
-    b.innerHTML = '<figure class="slot" data-slot="shell/' + id + '.jpg" data-label="' + name + '"></figure>';
-    b.addEventListener("click", function () {
-      if (!b.querySelector("figure.has-photo")) return;   /* v1.0: a name card opens once their photo is in */
-      var html = '<h2 style="margin-top:0">' + name + '</h2><div class="lb-grid">';
-      ["a","b","c","d"].forEach(function (k) { html += '<figure class="slot" data-slot="shell/' + id + '-' + k + '.jpg" data-label="' + name + ', photo ' + k + '"></figure>'; });
-      JN.openLightbox(html + "</div>");
-    });
-    wall.appendChild(b);
-  });
-  JN.hydrateSlots(wall);
+  /* Photos live in assets/photos/shell/ and are listed in manifest.json there. */
+  JN.gallery(document.getElementById("wall"), "shell");
 })();
 </script>
 </body>
