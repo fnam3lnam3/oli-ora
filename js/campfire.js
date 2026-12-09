@@ -448,11 +448,11 @@
       ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
       /* the low breathing of the fire: filtered noise whose level wanders slowly */
       var body = src(true), lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
-      lp.type = "lowpass"; lp.frequency.value = 380; lp.Q.value = .4; g.gain.value = .045;
-      lfo.frequency.value = .17; lg.gain.value = .012; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+      lp.type = "lowpass"; lp.frequency.value = 380; lp.Q.value = .4; g.gain.value = .011;
+      lfo.frequency.value = .17; lg.gain.value = .003; lfo.connect(lg); lg.connect(g.gain); lfo.start();
       body.connect(lp); lp.connect(g); g.connect(master); body.start();
       var hiss = src(true), hp = ac.createBiquadFilter(), hg = ac.createGain();
-      hp.type = "bandpass"; hp.frequency.value = 2600; hp.Q.value = .6; hg.gain.value = .004; hiss.connect(hp); hp.connect(hg); hg.connect(master); hiss.start();
+      hp.type = "bandpass"; hp.frequency.value = 2600; hp.Q.value = .6; hg.gain.value = .0008; hiss.connect(hp); hp.connect(hg); hg.connect(master); hiss.start();
       crackle(); crickets();
     }
 
