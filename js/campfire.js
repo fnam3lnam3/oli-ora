@@ -12,7 +12,7 @@
   function rnd(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 
   /* ---------- the clearing ---------- */
-  var STUMPS = [[.20, .86, .8], [.34, .90, 1], [.66, .90, 1], [.78, .82, .85], [.37, .72, .6], [.63, .72, .6]];   /* x, y (fractions), size */
+  var STUMPS = [[.20, .86, 1.05], [.34, .90, 1], [.66, .90, 1], [.78, .82, .85], [.37, .72, .6], [.63, .72, .6]];   /* x, y (fractions), size */
   var TREES = [
     { id: "tortoise", x: .07, w: .105, tip: "Touch the old oak" },
     { id: "tabby", x: .21, w: .075, tip: "Touch the beech" },
@@ -320,7 +320,7 @@
   var ANIMALS = {
     tabby: { name: "Tabby cat", w: .15, eyes: "#c9e83a", stump: 1, face: -1, markup: function () { return cat(TABBY); }, story: "The big tabby. My first pet, my first best friend, and the name that was my first word. Green-gold eyes that were never really in the dark." },
     tuxedo: { name: "Tuxedo cat", w: .15, eyes: "#c9e83a", stump: 2, face: -1, markup: function () { return cat(TUX); }, story: "The tuxedo. My second pet, who came to us because we found each other in the woods." },
-    tortoise: { name: "Mrs. T", w: .17, eyes: "#a8631e", ground: [.13, .93], face: -1, markup: tortoise, story: "Mrs. T, a box tortoise with a stump where her right front foot should be, from an attack she survived. She grew from the size of a silver dollar to six inches across: dark brown shell, sweet brown eyes. We were friends for ten years, until I left for college and had to set her free." },
+    tortoise: { name: "Mrs. T", w: .125, eyes: "#a8631e", ground: [.20, .935], climb: 0, face: -1, markup: tortoise, story: "Mrs. T, a box tortoise with a stump where her right front foot should be, from an attack she survived. She grew from the size of a silver dollar to six inches across: dark brown shell, sweet brown eyes. We were friends for ten years, until I left for college and had to set her free. Strong and adventurous, and happiest where the crowd is, she does not stay on the ground: watch her climb right up onto the stump." },
     dogs: { name: "The dogs", w: .2, eyes: "#a8631e", stump: 3, face: -1, variants: 3, markup: function (v) { return dog(v); }, story: "The dogs. A long line of them, every kind, that I walked as a kennel aide and junior vet tech through summers in college. Touch the tree again and another one trots in." },
     dove: { name: "Mourning dove squab", w: .1, eyes: "#fff2c4", stump: 4, face: -1, markup: dove, story: "A mourning dove squab. I cared for it until its hurt wing healed and it could fly away. Watch the wing. (When it is ready, it goes. Touch the birch and it may come back.)" },
     snakes: { name: "Black snakes and a copperhead", w: .19, eyes: "#d9a53a", stump: 5, face: -1, markup: snakes, story: "A pile of black snakes, curled up together, and a copperhead sliding up to join them. I walked under them, or leapt past them, in the woods by the lake behind my childhood home, and I still meet them on trail runs. The copperhead and I recently sunbathed near each other on the granite outcrops beside the waterfalls on the Potomac River Trail in McLean, Virginia." }
@@ -329,6 +329,7 @@
   var live = {};   /* id -> { el, state } */
   function stumpTop(i) { var s = STUMPS[i], sc = (.5 + .6 * s[1]) * s[2]; return [s[0], s[1] - .004 * sc]; }   /* feet land on the top of the stump */
   function targetFor(a) { if (a.ground) return a.ground; var t = stumpTop(a.stump); return t; }
+  function seatFor(a) { return a.climb != null ? stumpTop(a.climb) : targetFor(a); }
   function scaleAt(y) { return .62 + .62 * y; }
 
   function layoutTrees() {
@@ -381,10 +382,21 @@
     L.state = "walking";
     requestAnimationFrame(function () { el.style.left = tgt[0] * 100 + "%"; el.style.top = tgt[1] * 100 + "%"; });
     if (L.eyes) { setTimeout(function () { L.eyes.classList.remove("on"); }, 1200); setTimeout(function () { L.eyes.remove(); L.eyes = null; }, 3200); }
-    setTimeout(function () {
-      el.classList.remove("walking"); el.classList.add("sat"); L.state = "sat"; showCard(a);
+    function settle() {
+      el.classList.remove("walking", "climbing"); el.classList.add("sat"); L.state = "sat"; showCard(a);
       if (tr.id === "snakes") copperhead(el);
       if (tr.id === "dove") { var w = el.querySelector(".wing"); if (w) w.style.transform = "rotate(0deg)"; setTimeout(function () { fly(tr.id); }, 16000); }
+    }
+    setTimeout(function () {
+      if (a.climb == null) { settle(); return; }
+      /* a pause at the foot of the stump, then up: front legs first, shell tilted, the rest of her hauled after */
+      el.classList.remove("walking"); L.state = "climbing";
+      var top = stumpTop(a.climb), sc2 = scaleAt(top[1]);
+      setTimeout(function () {
+        el.classList.add("climbing"); el.style.transition = "left 3.6s ease-in-out, top 3.6s cubic-bezier(.3,.1,.3,1), opacity 2.4s ease";
+        requestAnimationFrame(function () { el.style.left = top[0] * 100 + "%"; el.style.top = top[1] * 100 + "%"; el.style.width = a.w * 100 * sc2 + "%"; });
+        setTimeout(settle, still ? 100 : 3800);
+      }, still ? 50 : 1400);
     }, still ? 150 : 6200);
   }
 
@@ -411,7 +423,7 @@
 
   function place() {
     /* critters keep their seat when the window is resized: percentages already handle it, widths refresh here */
-    Object.keys(live).forEach(function (id) { var L = live[id]; if (!L || !L.el) return; var a = ANIMALS[id], t = targetFor(a); L.el.style.width = a.w * 100 * scaleAt(t[1]) + "%"; });
+    Object.keys(live).forEach(function (id) { var L = live[id]; if (!L || !L.el) return; var a = ANIMALS[id], t = seatFor(a); L.el.style.width = a.w * 100 * scaleAt(t[1]) * 1 + "%"; });
   }
 
   function lightCritters() {
@@ -436,11 +448,11 @@
       ac = new AC(); master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination);
       /* the low breathing of the fire: filtered noise whose level wanders slowly */
       var body = src(true), lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
-      lp.type = "lowpass"; lp.frequency.value = 520; lp.Q.value = .4; g.gain.value = .26;
-      lfo.frequency.value = .17; lg.gain.value = .07; lfo.connect(lg); lg.connect(g.gain); lfo.start();
+      lp.type = "lowpass"; lp.frequency.value = 380; lp.Q.value = .4; g.gain.value = .045;
+      lfo.frequency.value = .17; lg.gain.value = .012; lfo.connect(lg); lg.connect(g.gain); lfo.start();
       body.connect(lp); lp.connect(g); g.connect(master); body.start();
       var hiss = src(true), hp = ac.createBiquadFilter(), hg = ac.createGain();
-      hp.type = "bandpass"; hp.frequency.value = 2600; hp.Q.value = .6; hg.gain.value = .03; hiss.connect(hp); hp.connect(hg); hg.connect(master); hiss.start();
+      hp.type = "bandpass"; hp.frequency.value = 2600; hp.Q.value = .6; hg.gain.value = .004; hiss.connect(hp); hp.connect(hg); hg.connect(master); hiss.start();
       crackle(); crickets();
     }
 

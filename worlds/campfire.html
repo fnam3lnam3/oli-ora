@@ -36,6 +36,8 @@ a { color: #ffbf6e; }
 @keyframes pad { 50% { transform: translateY(-3%) rotate(-1.2deg); } }
 .critter.sat svg { animation: breathe 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
 @keyframes breathe { 50% { transform: scale(1.012, 1.02); } }
+.critter.climbing svg { animation: climb 3.6s ease-in-out; transform-origin: 20% 100%; }
+@keyframes climb { 0% { transform: rotate(0); } 18% { transform: rotate(-24deg) translateY(-4%); } 55% { transform: rotate(-30deg) translateY(-12%); } 85% { transform: rotate(-8deg); } 100% { transform: rotate(0); } }
 .critter .tail { transform-origin: 85% 90%; animation: tail 4.5s ease-in-out infinite; }
 @keyframes tail { 50% { transform: rotate(7deg); } }
 .critter .eye { animation: blink 6s infinite; transform-box: fill-box; transform-origin: center; }
@@ -45,7 +47,7 @@ a { color: #ffbf6e; }
 .card[hidden] { display: none; }
 .card b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.2rem; color: #fff; margin-bottom: .15rem; }
 .hint { position: absolute; z-index: 5; top: 4.6rem; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: #ffd7a0; text-shadow: 0 0 10px #000; transition: opacity 1s; pointer-events: none; }
-.sound { position: absolute; z-index: 7; right: clamp(.8rem, 3vw, 2rem); top: 4.4rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #ffd7a0; background: #0a0604cc; border: 1px solid #ffa94d88; padding: .6rem .9rem; cursor: pointer; }
+.sound { position: absolute; z-index: 7; right: clamp(.8rem, 3vw, 2rem); bottom: 1rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #ffd7a0; background: #0a0604cc; border: 1px solid #ffa94d88; padding: .6rem .9rem; cursor: pointer; }
 .sound:hover, .sound:focus-visible { background: #ffa94d33; }
 .below { max-width: 70ch; margin: 0 auto; padding: 1.6rem clamp(1rem, 4vw, 3rem) 0; font-size: .92rem; opacity: .85; }
 .below h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 .4rem; color: #fff; }
