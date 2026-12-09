@@ -71,7 +71,9 @@ a { color: #9dffb8; }
 .train { max-width: 1100px; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem) 0; }
 .train h2 { margin-top: 0; }
 .train p { max-width: 64ch; }
-.train .mosaic { --g: #9dffb8; }
+.train .mosaic { --g: #9dffb8; columns: unset; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: center; }
+.train .mosaic button { margin: 0; } .train .mosaic .breath { max-width: none; margin: 0; }
+@media (max-width: 640px) { .train .mosaic { grid-template-columns: 1fr; } .train .mosaic .breath { max-width: 340px; justify-self: center; } }
 .after { max-width: 1100px; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 3rem); display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; }
 @media (max-width: 820px) { .after { grid-template-columns: 1fr; } }
 .after h2 { margin-top: 0; }
@@ -181,6 +183,9 @@ a { color: #9dffb8; }
 })();
 </script>
 <script>JN.gallery(document.getElementById("training"), "training");
+/* the breath goes in the middle, between the two photos */
+(function () { var t = document.getElementById("training"), b = document.getElementById("breath"), n = 0; if (!t || !b) return;
+  (function place() { if (t.querySelectorAll("button").length >= 2) { t.insertBefore(b, t.querySelectorAll("button")[1]); return; } if (n++ < 60) setTimeout(place, 100); })(); })();
 JN.star("campfire.html", "Follow the star to the fire in the clearing");</script>
 <script>
 (function () {
