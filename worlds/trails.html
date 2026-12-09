@@ -231,15 +231,15 @@ JN.star("campfire.html", "Follow the star to the fire in the clearing");</script
     { id: "loop", tree: "sycamore", tw: 150, color: "#b44bff", r: -3, label: "The perimeter", status: "Run",
       base: function () { var s = ""; for (var i = 0; i < 26; i++) { var a = Math.random() * 6.28; s += '<path d="M100 130 q' + (Math.cos(a) * 60) + ' ' + (Math.sin(a) * 30) + ' ' + (Math.cos(a) * 130) + ' ' + (Math.sin(a) * 130) + '" stroke="#2a2f36" stroke-width=".6" fill="none"/>'; } return s + grid(14, 8, 100, 130).replace('stroke-width=".6"', 'stroke-width=".35"'); },
       route: '<path d="M100 32 C150 30 182 70 180 118 C184 170 152 222 100 226 C52 228 18 186 20 132 C18 82 48 34 100 32Z"/>',
-      open: { type: "photo", slot: "trails/run-the-atl-finish.jpg", city: "Atlanta", miles: null, title: "The perimeter, closed", text: "Finishing Run the ATL." } },
+      open: { type: "photo", slot: "trails/run-the-atl-finish.jpg", city: "Atlanta", miles: 17.4, title: "The perimeter, closed", text: "Finishing Run the ATL." } },
     { id: "diamond", tree: "sycamore", tw: 130, color: "#3ab4ff", r: 2.5, label: "The ten-mile square", status: "Run",
       base: function () { var s = grid(12, 0, 100, 130); ["M100 130 L20 50", "M100 130 L180 50", "M100 130 L180 210", "M100 130 L30 220", "M100 130 L100 20", "M100 130 L190 130", "M100 130 L10 130"].forEach(function (d) { s += '<path d="' + d + '" stroke="#3a4048" stroke-width="1"/>'; }); return s + '<path d="M0 205 C40 200 60 180 72 168 C86 150 100 168 118 200 L120 260 L0 260Z" fill="#0b1626"/>'; },
       route: '<path d="M100 30 L178 108 L120 166 C104 150 90 152 76 166 L22 108 Z"/>',
-      open: { type: "photo", slot: "trails/dc-landmark-celebration.jpg", city: "Washington, D.C.", miles: null, title: "An inner loop of the District", route: "The waterfront up to Friendship Heights, the National Cathedral, over to Columbia Heights, then New York Avenue and Florida Avenue and down around Anacostia, back to the Navy Yard and the Wharf.", text: "Celebrating by a landmark at the finish." } },
+      open: { type: "photo", slot: "trails/dc-landmark-celebration.jpg", city: "Washington, D.C.", miles: 28.1, title: "An inner loop of the District", route: "The waterfront up to Friendship Heights, the National Cathedral, over to Columbia Heights, then New York Avenue and Florida Avenue and down around Anacostia, back to the Navy Yard and the Wharf.", text: "Celebrating by a landmark at the finish." } },
     { id: "peninsula", tree: "redwood", tw: 190, color: "#4bff8a", r: -1.5, label: "Seven by seven", status: "Run",
       base: function () { return grid(10, 0, 100, 130) + '<path d="M0 0 H200 V40 C150 36 120 46 100 42 C70 38 40 44 24 52 L0 60Z" fill="#0b1626"/><path d="M168 40 V260 H200 V40Z" fill="#0b1626"/><path d="M0 60 V260 H18 C24 200 22 120 24 52Z" fill="#0b1626"/><path d="M34 46 L44 0" stroke="#ff7a3a" stroke-width="2.4"/>'; },
       route: '<path d="M26 54 C40 44 70 40 100 44 C130 48 150 40 166 44 L168 230 L22 230 C24 170 22 110 26 54Z"/>',
-      open: { type: "photo", slot: "trails/golden-gate.jpg", city: "San Francisco", miles: null, title: "Seven by seven", text: "On the bridge, at the end of it." } },
+      open: { type: "photo", slot: "trails/golden-gate.jpg", city: "San Francisco", miles: 29.9, title: "Seven by seven", text: "On the bridge, at the end of it." } },
     { id: "island", tree: "sequoia", tw: 250, color: "#ff4bc8", r: 1.8, label: "The long island", status: "Planned",
       base: function () { return '<rect width="200" height="260" fill="#0b1626"/><g transform="rotate(29 100 130)"><rect x="76" y="-10" width="48" height="290" rx="20" fill="#050607"/>' + '<g stroke="#2a2f36" stroke-width=".6">' + Array.apply(null, Array(40)).map(function (_, i) { return '<line x1="76" y1="' + (i * 7) + '" x2="124" y2="' + (i * 7) + '"/>'; }).join("") + '<line x1="88" y1="-10" x2="88" y2="280"/><line x1="100" y1="-10" x2="100" y2="280"/><line x1="112" y1="-10" x2="112" y2="280"/></g><rect x="88" y="90" width="24" height="44" fill="#0f2416"/></g>'; },
       route: '<g transform="rotate(29 100 130)"><rect x="74" y="-6" width="52" height="282" rx="22" stroke-dasharray="5 4"/></g>',
@@ -247,7 +247,7 @@ JN.star("campfire.html", "Follow the star to the fire in the clearing");</script
     { id: "rivers", tree: "sycamore", tw: 140, color: "#7b6bff", r: -2.2, label: "Between two rivers", status: "Planned",
       base: function () { return grid(12, 0, 100, 130) + '<path d="M0 0 C30 60 22 140 40 260 L0 260Z" fill="#0b1626"/><path d="M200 0 C176 70 186 160 166 260 L200 260Z" fill="#0b1626"/>' + [[103, 130], [60, 80], [140, 80], [60, 180], [140, 180]].map(function (p) { return '<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 7) + '" width="14" height="14" fill="#0f2416"/>'; }).join(""); },
       route: '<path d="M42 30 L172 30 C168 110 176 180 166 236 L48 236 C36 170 40 100 42 30Z" stroke-dasharray="5 4"/>',
-      open: { type: "photo", slot: "trails/philly.jpg", city: "Philadelphia", miles: null, status: "Planned", title: "Between two rivers", text: "Planned: the city between the Delaware and the Schuylkill." } }
+      open: { type: "photo", slot: "trails/philly.jpg", city: "Philadelphia", miles: 100, status: "Planned", title: "Between two rivers", text: "Philly Walks: a circumnavigation of the city along its actual political line. Planned." } }
   ];
   var grove = document.getElementById("grove");
   maps.forEach(function (m) {
