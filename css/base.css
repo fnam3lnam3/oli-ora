@@ -40,6 +40,20 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
+
+/* a small golden compass for a cursor */
+:root { --compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.4' fill='%23140f08' fill-opacity='.38' stroke='%23d9b35c' stroke-width='1.2'/%3E%3Cpath d='M12 3.6v1.8M12 18.6v1.8M3.6 12h1.8M18.6 12h1.8' stroke='%23d9b35c' stroke-width='1' stroke-linecap='round'/%3E%3Cpath d='M12 5.8l2.5 6.2h-5z' fill='%23f0cf83' stroke='%23140f08' stroke-width='.5'/%3E%3Cpath d='M12 18.2l-2.5-6.2h5z' fill='%23a8802f' stroke='%23140f08' stroke-width='.5'/%3E%3Ccircle cx='12' cy='12' r='1.1' fill='%23140f08' stroke='%23f0cf83' stroke-width='.6'/%3E%3C/svg%3E") 12 12; }
+*, *::before, *::after { cursor: var(--compass), auto !important; }
+
+/* text arrives as you read */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .8s var(--ease); }
+.rv.rv-in { opacity: 1; transform: none; }
+
+/* sapphire navy: selection and link press, never a red */
+:root { --sapphire: #0f2a6b; --sapphire-lit: #1f4aa8; }
+::selection { background: var(--sapphire); color: #f4efe6; text-shadow: none; }
+::-moz-selection { background: var(--sapphire); color: #f4efe6; }
+.below a:hover, .below a:active, .measure a:hover, .measure a:active { color: var(--sapphire-lit); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.15; letter-spacing: 0.005em; }

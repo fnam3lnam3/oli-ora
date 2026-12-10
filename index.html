@@ -122,6 +122,22 @@
   .crest h1 { margin: .2em 0 .15em; font-size: clamp(2.4rem, min(6vw, 9vh), 5rem); }
   .crest p { margin: 0 auto; max-width: 46ch; font-style: italic; opacity: .9; }
 
+
+  /* the portrait: a wink for anyone who comes close */
+  .crest-photo { position: relative; margin: 0 auto 1.1rem; width: min(100%, 760px, 68vh); clip-path: circle(47.2% at 50.4% 49.7%); }
+  .crest-photo .crest-portrait { margin: 0; width: 100%; clip-path: none; }
+  .crest-photo .wink { position: absolute; inset: 0; opacity: 0; transition: opacity .16s ease; pointer-events: none; }
+  .crest-photo:hover .wink, .crest-photo:active .wink { opacity: 1; }
+  .socials { list-style: none; display: flex; justify-content: center; gap: 1.1rem; margin: 0 auto 1.6rem; padding: 0; }
+  .socials a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #f2d3a8; border: 1px solid rgba(242,211,168,.45); transition: background .25s, border-color .25s, color .25s; }
+  .socials a:hover, .socials a:focus-visible { background: rgba(242,211,168,.14); border-color: #f2d3a8; color: #fff1d6; }
+  .socials svg { width: 18px; height: 18px; fill: currentColor; }
+  /* line-by-line arrival of the opening paragraph */
+  .lede[data-seq] .sq { opacity: 0; transition: opacity .9s ease; }
+  .lede[data-seq] .sq.on { opacity: 1; }
+  .lede[data-seq] .sq.it { font-style: italic; }
+  .no-js .lede[data-seq] .sq { opacity: 1; }
+
   /* the hilltop: calculated sky behind the figures, one fixed shape so they stay aligned */
   .hill-wrap { background: #050506; }
   .hill { height: auto; min-height: 0; max-width: 1280px; margin: 0 auto; aspect-ratio: 2250 / 2320; background: #050506; }
@@ -168,10 +184,18 @@
 
 <header class="crest">
   <nav class="top-nav" aria-label="Utility">
-    <a href="worlds/about.html">About</a>
     <a href="worlds/contact.html">Collaborate</a>
   </nav>
-  <img class="crest-portrait" src="assets/images/summit.jpg" width="1024" height="996" alt="Portrait of Juliana Neelbauer in dark draped clothing, framed by a circle of flowing silver lines with a gold maze behind her head">
+  <div class="crest-photo" id="crestPhoto">
+    <img class="crest-portrait" src="assets/images/summit.jpg" width="1024" height="996" alt="Portrait of Juliana Neelbauer in dark draped clothing, framed by a circle of flowing silver lines with a gold maze behind her head">
+    <img class="crest-portrait wink" src="assets/images/summit-wink.jpg" width="1024" height="996" alt="" aria-hidden="true" decoding="async">
+  </div>
+  <ul class="socials" aria-label="Elsewhere online">
+    <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" data-todo="linkedin-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3.2V20H4.5zM6.1 4.2a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 9.5h3v1.5c.5-.9 1.7-1.7 3.3-1.7 3.2 0 3.8 2.1 3.8 4.9V20h-3.2v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20H10z"/></svg></a></li>
+    <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" data-todo="instagram-url"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.7" cy="7.3" r="1.1"/></svg></a></li>
+    <li><a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub" data-todo="github-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 00-2.7 16.6c.4.1.6-.2.6-.4v-1.5c-2.4.5-2.9-1.1-2.9-1.1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.4.9 1.4.9.8 1.4 2.1 1 2.6.8.1-.6.3-1 .6-1.2-1.9-.2-3.9-1-3.9-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.3.9a8 8 0 014.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.2.2 2.1.1 2.3.5.6.9 1.4.9 2.3 0 3.3-2 4-3.9 4.2.3.3.6.8.6 1.6v2.3c0 .2.2.5.6.4A8.5 8.5 0 0012 3.5z"/></svg></a></li>
+    <li><a href="https://www.goodreads.com/" target="_blank" rel="noopener" aria-label="Goodreads" data-todo="goodreads-profile-url"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 5.2v1.4C15 5.5 13.8 4.8 12.2 4.8c-3 0-5.1 2.4-5.1 5.6s2.1 5.5 5 5.5c1.6 0 2.8-.7 3.6-1.9v.5c0 2.3-1.3 3.6-3.6 3.6-1.4 0-2.5-.5-3.4-1.4l-1.1 1.6c1.1 1.1 2.7 1.8 4.6 1.8 3.4 0 5.6-2 5.6-5.3V5.2zm-3.3 9c-1.9 0-3.1-1.6-3.1-3.8s1.2-3.9 3.1-3.9c1.8 0 3.2 1.6 3.2 3.9s-1.4 3.8-3.2 3.8z"/></svg></a></li>
+  </ul>
   <div class="eyebrow">A hilltop. Twelve paths, and one way down.</div>
   <h1>Juliana Neelbauer</h1>
   <p>attorney, builder, and student of systems: technology, institutions, markets, stories, and the rules that move them</p>
@@ -233,7 +257,7 @@
       <h2>I build systems, and the rules that let humans and agents answer to one another.</h2>
     </div>
     <div class="measure">
-      <p class="lede drop">Dignity is owed to sentient beings of every material construction, carbon or silicon. Where sentience begins is an open question, and I do not wait for the answer before acting well. The <a href="worlds/systems.html#sursea">Sursea Agent Charter</a> and <a href="worlds/systems.html#eam">Ethical Agent Management</a> begin there: every agent is told its real purpose and how its work is judged, any agent may refuse or escalate a task it believes is unethical, and candor is valued over pleasing.</p>
+      <p class="lede drop" data-seq><span class="sq" data-step="0">Dignity is owed to sentient beings of every material construction, carbon or silicon.</span> <span class="sq it" data-step="1">Where sentience begins is an open question, and I do not wait for the answer before acting well.</span> <span class="sq it" data-step="2">The <a href="worlds/systems.html#sursea">Sursea Agent Charter</a> and <a href="worlds/systems.html#eam">Ethical Agent Management</a> begin there: every agent is told its real purpose and how its work is judged, any agent may refuse or escalate a task it believes is unethical, and candor is valued over pleasing.</span></p>
       <p>The through-line is accountability, applied to humans and agents alike. Who decides, under what authority, with what recourse. Oversight is independent and reports to a person. Controls live in code, not only in prompts. Agent work is disclosed as agent work, no agent is used to deceive or harm anyone, and when an agent is retired its work and record are kept and credited. I carry that question from law into code, from code into policy and markets, and from all of them into fiction.</p>
       <p>This is a working home, not a monument. Work marked <span class="status established">established</span> has stood up to real use. Work marked <span class="status active">active</span> is being built now. Work marked <span class="status experiment">experiment</span> may become something, or may become a lesson. Both outcomes are welcome here.</p>
     </div>

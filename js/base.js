@@ -136,4 +136,34 @@
       sessionStorage.removeItem("jn-path-color");
     }
   } catch (err) {}
+
+  /* ---------- 8. Text arrives as you read ----------
+     Paragraphs fade up as they enter the screen. A paragraph marked data-seq reveals by
+     sentence: the first group after a third of a second, then each italic sentence half a second apart. */
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t0 = performance.now();
+  function revealSeq(p) {
+    var wait = Math.max(0, 333 - (performance.now() - t0));
+    p.querySelectorAll(".sq").forEach(function (sq, i) {
+      setTimeout(function () { sq.classList.add("on"); }, wait + i * 500);
+    });
+  }
+  function initReveal() {
+    var skip = ".hill, .lightbox, .toast, .whisper, .lines, .world-bar, figcaption, .colophon, [aria-live]";
+    var els = [].filter.call(document.querySelectorAll("main p, .below p"), function (p) { return !p.closest(skip) && !p.hasAttribute("data-seq"); });
+    var seqs = [].slice.call(document.querySelectorAll("[data-seq]"));
+    if (reduceMotion || !("IntersectionObserver" in window)) { seqs.forEach(function (p) { p.querySelectorAll(".sq").forEach(function (s) { s.classList.add("on"); }); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target.hasAttribute("data-seq")) { revealSeq(e.target); return; }
+        var wait = Math.max(0, 333 - (performance.now() - t0));
+        setTimeout(function () { e.target.classList.add("rv-in"); }, wait);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function (p) { p.classList.add("rv"); io.observe(p); });
+    seqs.forEach(function (p) { io.observe(p); });
+  }
+  initReveal();
 })();
