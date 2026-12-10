@@ -47,7 +47,7 @@ html { background: #14100e; }
 body.world-about { background-color: #15110f; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .72 0 0 0 0 .65 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E"), linear-gradient(180deg, #171210 0%, #1a1512 55%, #1d1714 100%); background-attachment: scroll, fixed; color: #e3dccd; --bar-ink: #cfc6b4; }
 .world-bar, .world-bar a { color: #bdb3a1; }
 a { color: #e8d9ae; }
-a:hover, a:focus-visible { color: #f0e9da; text-decoration-color: #8a2233; text-underline-offset: .25em; text-decoration-thickness: 2px; }
+a:hover, a:focus-visible { color: #7aa2f2; text-decoration-color: #2f64d6; text-underline-offset: .25em; text-decoration-thickness: 2px; }
 .story .eyebrow { color: #b9ae9b; opacity: .8; }
 .story .greet { font-style: italic; font-size: 1.45rem; color: #d9cfb8; margin: .5rem 0 .2rem; letter-spacing: .01em; }
 .story h1.name { font-family: var(--deco); font-weight: 400; font-size: clamp(2.5rem, 5.4vw, 4.1rem); letter-spacing: .16em; text-transform: uppercase; line-height: 1.1; margin: .15em 0 1.4rem; color: #f0e9da; }
@@ -55,12 +55,31 @@ a:hover, a:focus-visible { color: #f0e9da; text-decoration-color: #8a2233; text-
 .story .lede { color: #efe8da; }
 .story h2 { color: #efe8da; font-family: var(--deco); letter-spacing: .1em; font-weight: 400; text-transform: uppercase; font-size: 1.15rem; }
 .facets li { border-top-color: rgba(232,225,211,.16); }
-.social a { color: #8d857a; } .social a:hover, .social a:focus-visible { color: #b4364a; }
+.social { justify-content: center; }
+.social a { color: #8d857a; } .social a:hover, .social a:focus-visible { color: #6f9aee; }
 .portrait { top: 4rem; min-width: 0; max-width: 100%; }
 .arch { position: relative; margin: 0; aspect-ratio: 932 / 1430; overflow: hidden; border-radius: 50% 50% 0 0 / 32.6% 32.6% 0 0; background: #0c1f4a; }
 .arch img { display: block; }
 .arch-lines { width: 100%; height: 100%; }
 .arch-cut { position: absolute; max-width: none; left: 1.07%; top: -.84%; width: 106.1%; height: auto; filter: drop-shadow(0 0 1.5px rgba(138,34,51,.5)); }
+</style>
+<style>
+html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23140f0c' stroke-width='3' opacity='.55'%3E%3Ccircle cx='14' cy='14' r='10'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.1'%3E%3Ccircle cx='14' cy='14' r='10'/%3E%3Cpath d='M14 2.5v3M14 22.5v3M2.5 14h3M22.5 14h3' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M14 6.5l2.6 7.5-2.6 7.5-2.6-7.5z' fill='%23d9b45c' stroke='%23140f0c' stroke-width='.6' stroke-opacity='.6'/%3E%3Cpath d='M14 6.5l2.6 7.5h-5.2z' fill='%23f0d98a'/%3E%3Ccircle cx='14' cy='14' r='1' fill='%23140f0c'/%3E%3C/svg%3E") 14 14, auto; }
+.arch-wink { opacity: 0; transition: opacity .18s ease; pointer-events: none; }
+.arch { transition: box-shadow .25s ease; }
+.arch:hover .arch-wink { opacity: 1; }
+.arch:hover { box-shadow: 0 0 0 1px #c9a24a, 0 0 0 1.5px #2150a0; }
+.js .rv, .js .rv-a, .js .rv-b { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+.js .rv.in, .js .rv-a.in, .js .rv-b.in { opacity: 1; transform: none; }
+.rv-a, .rv-b { display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .js .rv, .js .rv-a, .js .rv-b { opacity: 1; transform: none; transition: none; } .arch-wink { transition: none; } }
+.arch { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23140f0c' stroke-width='3' opacity='.55'%3E%3Ccircle cx='14' cy='14' r='10'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.1'%3E%3Ccircle cx='14' cy='14' r='10'/%3E%3Cpath d='M14 2.5v3M14 22.5v3M2.5 14h3M22.5 14h3' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M14 6.5l2.6 7.5-2.6 7.5-2.6-7.5z' fill='%23d9b45c' stroke='%23140f0c' stroke-width='.6' stroke-opacity='.6'/%3E%3Cpath d='M14 6.5l2.6 7.5h-5.2z' fill='%23f0d98a'/%3E%3Ccircle cx='14' cy='14' r='1' fill='%23140f0c'/%3E%3C/svg%3E") 14 14, pointer; }
+.arch:focus-visible { outline: 1px solid #c9a24a; outline-offset: 4px; }
+.spot-tag { position: absolute; left: 50%; top: 58%; transform: translate(-50%, 10px); z-index: 3; max-width: 86%; text-align: center; padding: .7rem 1.1rem .75rem; background: rgba(12,10,9,.84); border: 1px solid rgba(201,162,74,.65); box-shadow: 0 0 0 1px rgba(33,80,160,.45); opacity: 0; pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
+.spot-tag.show { opacity: 1; transform: translate(-50%, 0); }
+.spot-hi { display: block; font-family: var(--deco); font-size: 1.25rem; letter-spacing: .12em; color: #f0e9da; line-height: 1.2; }
+.spot-lo { display: block; margin-top: .25rem; font-size: .88rem; color: #d9cfb8; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .spot-tag { transition: none; } }
 </style>
 </head>
 <body class="world world-about">
@@ -72,9 +91,11 @@ a:hover, a:focus-visible { color: #f0e9da; text-decoration-color: #8a2233; text-
 <main id="main">
 <div class="wrap">
   <aside class="portrait">
-    <figure class="arch">
+    <figure class="arch" id="arch" role="button" tabindex="0" aria-label="Today's taste of taste. Opens a pop-out window.">
       <img class="arch-lines" src="assets/art/arch-lines.svg" alt="" width="932" height="1430" aria-hidden="true">
       <img class="arch-cut" src="assets/art/portrait-cutout.png" alt="Sepia portrait of Juliana Neelbauer with arms folded and a slight closed-mouth smile" width="1024" height="1535" fetchpriority="high">
+      <img class="arch-cut arch-wink" src="assets/art/portrait-cutout-wink.png" alt="" width="1024" height="1535" aria-hidden="true">
+      <div class="spot-tag" id="spotTag" role="status" aria-live="polite"><span class="spot-hi">See you soon!</span><span class="spot-lo">Enjoy today&rsquo;s taste of taste.</span></div>
     </figure>
     <nav class="social" aria-label="Juliana elsewhere">
       <a href="https://www.linkedin.com/in/neelbauer/" target="_blank" rel="noopener" aria-label="LinkedIn: Juliana Neelbauer" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.2"/><circle cx="8" cy="8.2" r="1" class="f"/><path d="M8 11v6M12 17v-6M12 13.4c0-1.6 1.2-2.5 2.6-2.5s2.4.9 2.4 2.6V17"/></svg></a>
@@ -84,10 +105,9 @@ a:hover, a:focus-visible { color: #f0e9da; text-decoration-color: #8a2233; text-
     </nav>
   </aside>
   <article class="story">
-    <div class="eyebrow">About</div>
     <p class="greet">Hello. I&rsquo;m</p>
     <h1 class="name">Juliana <span>Neelbauer</span></h1>
-    <p class="lede">I am a lawyer who builds things, which in practice means I spend my days asking two questions that most rooms keep separate: <em>How do we make this?</em> <em>Who answers for it once we have?</em></p>
+    <p class="lede"><span class="rv-a">I am a lawyer who builds things, which in practice means I spend my days asking two questions that most rooms keep separate:</span> <span class="rv-b"><em>How do we make this?</em> <em>Who answers for it once we have?</em></span></p>
     <p>I serve as outside counsel to IP-driven companies, repeat founders, researchers, and nonprofits, most often in the Washington, D.C. and Atlanta metro areas, and as domestic counsel for companies based outside the United States. The work spans intellectual property commercialization, cybersecurity compliance and incident response, data privacy, securities offerings, venture capital and debt financing, and every stage of M&amp;A. I am admitted in Maryland and Georgia, and I earned my law degree at the University of Maryland.</p>
     <p>Since January 1, 2026, I have worked full time through my own firm, Neelbauer Law, and Sursea LLC, which is my consulting firm for corporate mediations, board appointments, executive advising, and joining venture teams as a cofounder, and I am now launching a new company, Enki LLC. Before that I practiced at Fox Rothschild.</p>
     <p>I came to law practice and tech due to family history that became genuine interest. I am the daughter of a judge and estate planning attorney as well as a COBOL programmer. I was a software developer, then a startup cofounder, then an operations consultant to fast-growth companies, then the owner of an IP law firm and the COO of a software company that builds for the federal government. That path is why I bring a product manager&rsquo;s perspective to legal work. A contract is a specification, and a good one ships.</p>
@@ -112,19 +132,19 @@ a:hover, a:focus-visible { color: #f0e9da; text-decoration-color: #8a2233; text-
 
     <h2>Permanent residents of the shelf</h2>
     <ul class="shelf">
-      <li>Italo Calvino, <cite>Invisible Cities</cite></li>
-      <li>Douglas Hofstadter, <cite>G&ouml;del, Escher, Bach</cite></li>
-      <li>Vaclav Smil, <cite>Growth</cite></li>
-      <li>Becky Chambers, <cite>A Psalm for the Wild-Built</cite> (Monk and Robot series)</li>
-      <li>Kazuo Ishiguro, <cite>Klara and the Sun</cite></li>
-      <li>Michael Grunwald, <cite>The Swamp</cite></li>
-      <li>Ron Chernow, <cite>Titan</cite></li>
-      <li>Neal Stephenson, <cite>Snow Crash</cite></li>
-      <li>Susanna Clarke, <cite>Piranesi</cite></li>
-      <li>Plato, <cite>Phaedrus</cite>: for leaving the city walls.</li>
-      <li>Dostoevsky, <cite>The Brothers Karamazov</cite>: for Zosima&rsquo;s claim that each of us is responsible to all, for all.</li>
-      <li>Bulgakov, <cite>The Master and Margarita</cite>: for the proof that satire survives censors.</li>
-      <li>Elinor Ostrom, <cite>Governing the Commons</cite>: for showing the commons need not be tragic.</li>
+      <li>Italo Calvino, <cite><a href="https://www.goodreads.com/search?q=Invisible+Cities+Italo+Calvino" target="_blank" rel="noopener" title="Find on Goodreads">Invisible Cities</a></cite></li>
+      <li>Douglas Hofstadter, <cite><a href="https://www.goodreads.com/search?q=G%C3%B6del%2C+Escher%2C+Bach+Douglas+Hofstadter" target="_blank" rel="noopener" title="Find on Goodreads">G&ouml;del, Escher, Bach</a></cite></li>
+      <li>Vaclav Smil, <cite><a href="https://www.goodreads.com/search?q=Growth+Vaclav+Smil" target="_blank" rel="noopener" title="Find on Goodreads">Growth</a></cite></li>
+      <li>Becky Chambers, <cite><a href="https://www.goodreads.com/search?q=A+Psalm+for+the+Wild-Built+Becky+Chambers" target="_blank" rel="noopener" title="Find on Goodreads">A Psalm for the Wild-Built</a></cite> (Monk and Robot series)</li>
+      <li>Kazuo Ishiguro, <cite><a href="https://www.goodreads.com/search?q=Klara+and+the+Sun+Kazuo+Ishiguro" target="_blank" rel="noopener" title="Find on Goodreads">Klara and the Sun</a></cite></li>
+      <li>Michael Grunwald, <cite><a href="https://www.goodreads.com/search?q=The+Swamp+Michael+Grunwald" target="_blank" rel="noopener" title="Find on Goodreads">The Swamp</a></cite></li>
+      <li>Ron Chernow, <cite><a href="https://www.goodreads.com/search?q=Titan+Ron+Chernow" target="_blank" rel="noopener" title="Find on Goodreads">Titan</a></cite></li>
+      <li>Neal Stephenson, <cite><a href="https://www.goodreads.com/search?q=Snow+Crash+Neal+Stephenson" target="_blank" rel="noopener" title="Find on Goodreads">Snow Crash</a></cite></li>
+      <li>Susanna Clarke, <cite><a href="https://www.goodreads.com/search?q=Piranesi+Susanna+Clarke" target="_blank" rel="noopener" title="Find on Goodreads">Piranesi</a></cite></li>
+      <li>Plato, <cite><a href="https://www.goodreads.com/search?q=Phaedrus+Plato" target="_blank" rel="noopener" title="Find on Goodreads">Phaedrus</a></cite>: for leaving the city walls.</li>
+      <li>Dostoevsky, <cite><a href="https://www.goodreads.com/search?q=The+Brothers+Karamazov+Dostoevsky" target="_blank" rel="noopener" title="Find on Goodreads">The Brothers Karamazov</a></cite>: for Zosima&rsquo;s claim that each of us is responsible to all, for all.</li>
+      <li>Bulgakov, <cite><a href="https://www.goodreads.com/search?q=The+Master+and+Margarita+Bulgakov" target="_blank" rel="noopener" title="Find on Goodreads">The Master and Margarita</a></cite>: for the proof that satire survives censors.</li>
+      <li>Elinor Ostrom, <cite><a href="https://www.goodreads.com/search?q=Governing+the+Commons+Elinor+Ostrom" target="_blank" rel="noopener" title="Find on Goodreads">Governing the Commons</a></cite>: for showing the commons need not be tragic.</li>
       <li>Tamara de Lempicka, everything: for speed, chrome, and nerve.</li>
     </ul>
     <p style="margin-top:2rem"><a href="worlds/contact.html">If any of this resonates, let&rsquo;s talk &rarr;</a></p>
@@ -138,5 +158,49 @@ a:hover, a:focus-visible { color: #f0e9da; text-decoration-color: #8a2233; text-
 </footer>
 <script src="js/base.js"></script>
 
+<script>
+(function () {
+  var d = document.documentElement; d.className += " js";
+  var story = document.querySelector(".story");
+  var items = story.querySelectorAll(".lede ~ p, .lede ~ h2, .lede ~ ul");
+  var a = story.querySelector(".rv-a"), b = story.querySelector(".rv-b");
+  Array.prototype.forEach.call(items, function (el) { el.classList.add("rv"); });
+  function start() {
+    setTimeout(function () { a.classList.add("in"); }, 333);
+    setTimeout(function () { b.classList.add("in"); }, 833);
+    if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
+</script>
+<script>
+(function () {
+  var arch = document.getElementById("arch"), tag = document.getElementById("spotTag"), timer, data = null;
+  var FALLBACK = { url: "https://open.spotify.com/user/17lr3g0mhtgxjf5wnpezipxkr", w: 440, h: 680 };
+  fetch("assets/data/taste-of-taste.json").then(function (r) { return r.json(); }).then(function (d) { data = d; }).catch(function () {});
+  function today() {
+    var q = /[?&]dow=([0-6])/.exec(location.search), dow = q ? +q[1] : new Date().getDay();
+    if (!data) return FALLBACK;
+    if ((dow === 0 || dow === 6) && data.weekendMode === "spotify") return data.spotify;
+    for (var i = 0; i < data.days.length; i++) if (data.days[i].dow === dow) return data.days[i];
+    return data.spotify || FALLBACK;
+  }
+  function go() {
+    var t = today(), w = t.w || 1100, h = t.h || 800;
+    var l = Math.max(0, (screen.width - w) / 2), tp = Math.max(0, (screen.height - h) / 3);
+    var feat = "popup=yes,width=" + w + ",height=" + h + ",left=" + Math.round(l) + ",top=" + Math.round(tp) + (t.internal ? "" : ",noopener,noreferrer");
+    var win = window.open(t.url, "juliana-taste", feat);
+    if (!win) window.open(t.url, "_blank", t.internal ? "" : "noopener,noreferrer");
+    tag.classList.add("show"); clearTimeout(timer);
+    timer = setTimeout(function () { tag.classList.remove("show"); }, 6500);
+  }
+  arch.addEventListener("click", go);
+  arch.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+})();
+</script>
 </body>
 </html>

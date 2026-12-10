@@ -1,0 +1,69 @@
+{
+ "note": "Taste of taste. Clicking Juliana's photo on the homepage opens today's link in a pop-out window. Edit freely. dow: 0 is Sunday through 6 Saturday, in the visitor's own time zone. Set weekendMode to \"spotify\" to send both weekend days to Spotify instead of their own entries.",
+ "weekendMode": "byDay",
+ "spotify": {
+  "name": "Spotify",
+  "url": "https://open.spotify.com/user/17lr3g0mhtgxjf5wnpezipxkr",
+  "w": 440,
+  "h": 680
+ },
+ "days": [
+  {
+   "dow": 0,
+   "day": "Sunday",
+   "name": "The Dance Floor",
+   "url": "worlds/dancefloor.html",
+   "w": 1000,
+   "h": 780,
+   "internal": true
+  },
+  {
+   "dow": 1,
+   "day": "Monday",
+   "name": "IMDb: top biographies with awards",
+   "url": "https://www.imdb.com/search/title/?genres=biography&groups=top_1000&has=awards",
+   "w": 1100,
+   "h": 800
+  },
+  {
+   "dow": 2,
+   "day": "Tuesday",
+   "name": "McSweeney's: lists",
+   "url": "https://www.mcsweeneys.net/columns/lists",
+   "w": 1100,
+   "h": 800
+  },
+  {
+   "dow": 3,
+   "day": "Wednesday",
+   "name": "Library of Congress",
+   "url": "https://www.loc.gov/",
+   "w": 1100,
+   "h": 800
+  },
+  {
+   "dow": 4,
+   "day": "Thursday",
+   "name": "PIVOT think tank",
+   "url": "https://thepivot.org/about",
+   "w": 1100,
+   "h": 800
+  },
+  {
+   "dow": 5,
+   "day": "Friday",
+   "name": "Startup Shell",
+   "url": "https://startupshell.org/",
+   "w": 1100,
+   "h": 800
+  },
+  {
+   "dow": 6,
+   "day": "Saturday",
+   "name": "AllTrails: explore",
+   "url": "https://www.alltrails.com/explore",
+   "w": 1100,
+   "h": 800
+  }
+ ]
+}
