@@ -27,3 +27,11 @@
 | `art-deco-portrait-v5-half-shrink.jpg` | Wider jaw, features at true proportions and sized halfway between v2 and v3, single eyebrows. Current homepage image. |
 
 The scene itself (gold maze halo, silver flowing lines on black, dark draped clothing) is the reference for the site's gold and black look.
+
+## Primary design and alternates
+
+The art deco portrait is the primary design for this version of the site. Its master is `docs/style-guide/art-deco-portrait-master-2026-12-11.jpg` (also in the private `claude-brand` repo under `assets/portraits/`). Alternates live in `docs/style-guide/alternates/` and never overwrite the master.
+
+| Alternate | Change from the master |
+|---|---|
+| `art-deco-portrait-alt-dense-maze.jpg` | The maze engraved in the gold halo is twice as dense: a new ring of walls between each pair of original rings, with connecting walls. |
