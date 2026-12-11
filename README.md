@@ -2,7 +2,7 @@
 
 A hilltop with twelve paths and one way down. Each opens a different world.
 
-Plain HTML, CSS, and JavaScript. No framework, no build step, no trackers, no cookies, no external fonts, no third-party scripts. Every file is owned outright and runs on any static host.
+Plain HTML, CSS, and JavaScript. No framework, no build step, no cookies, no ad trackers, no external fonts, no third-party scripts. One small first-party visitor counter (js/visit.js) reports to a private dashboard; see privacy.html. Every file is owned outright and runs on any static host.
 
 ## Map of the site
 
@@ -62,7 +62,7 @@ Other hosts work identically (Cloudflare Pages, Netlify, Vercel, or any VPS runn
 ## Sovereignty, concretely
 
 - No requests leave the visitor's browser except iframes you deliberately embed (Technica, Bitcamp) and links they click.
-- No analytics. If you want counts later, use server logs or a self-hosted tool such as GoatCounter or Plausible CE.
+- Analytics: only the private visitor count described in privacy.html. Its Worker and dashboard live outside this repo.
 - Content is copyright Juliana Neelbauer, all rights reserved (see `NOTICE`); code is MIT (see `LICENSE`).
 
 ## Lean launch (current `main`)

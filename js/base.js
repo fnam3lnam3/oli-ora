@@ -225,7 +225,7 @@
   /* ---------- 6. A note for those who open the console ---------- */
   if (window.console && console.log) {
     console.log("%cHello, fellow builder.", "font:600 16px Georgia,serif;color:#b5532f");
-    console.log("No frameworks, no trackers, no cookies. View source freely.\nMachine-readable: /llms.txt  /api/profile.json  /sitemap.xml\nTry typing: socrates, kb3tag, chekhov, gogol, manuscripts. Or the old code.");
+    console.log("No frameworks, no ad trackers, no cookies, one private visitor count (see privacy.html). View source freely.\nMachine-readable: /llms.txt  /api/profile.json  /sitemap.xml\nTry typing: socrates, kb3tag, chekhov, gogol, manuscripts. Or the old code.");
   }
 
   /* ---------- 7. Entry fade from the color of the path you walked ---------- */

@@ -6,7 +6,7 @@ Callsign: KB3TAG
 /* SITE */
 Standards: HTML, CSS, JavaScript. Nothing else.
 Frameworks: None.
-Trackers, cookies, analytics: None.
+Cookies and ad trackers: none. Visitor count: unique visitors per day by state and city, no IP addresses stored. See /privacy.html.
 Fonts: Whatever your system already owns.
 Hosting: Static files. Portable to any host on earth.
 
