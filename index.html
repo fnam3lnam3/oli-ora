@@ -123,11 +123,9 @@
   .crest p { margin: 0 auto; max-width: 46ch; font-style: italic; opacity: .9; }
 
 
-  /* the portrait: a wink for anyone who comes close */
+  /* the portrait */
   .crest-photo { position: relative; margin: 0 auto 1.1rem; width: min(100%, 760px, 68vh); clip-path: circle(47.2% at 50.4% 49.7%); }
   .crest-photo .crest-portrait { margin: 0; width: 100%; clip-path: none; }
-  .crest-photo .wink { position: absolute; inset: 0; opacity: 0; transition: opacity .16s ease; pointer-events: none; }
-  .crest-photo:hover .wink, .crest-photo:active .wink { opacity: 1; }
   .socials { list-style: none; display: flex; justify-content: center; gap: 1.1rem; margin: 0 auto 1.6rem; padding: 0; }
   .socials a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #f2d3a8; border: 1px solid rgba(242,211,168,.45); transition: background .25s, border-color .25s, color .25s; }
   .socials a:hover, .socials a:focus-visible { background: rgba(242,211,168,.14); border-color: #f2d3a8; color: #fff1d6; }
@@ -188,7 +186,6 @@
   </nav>
   <div class="crest-photo" id="crestPhoto">
     <img class="crest-portrait" src="assets/images/summit.jpg" width="1024" height="996" alt="Portrait of Juliana Neelbauer in dark draped clothing, framed by a circle of flowing silver lines with a gold maze behind her head">
-    <img class="crest-portrait wink" src="assets/images/summit-wink.jpg" width="1024" height="996" alt="" aria-hidden="true" decoding="async">
   </div>
   <ul class="socials" aria-label="Elsewhere online">
     <li><a href="https://www.linkedin.com/in/neelbauer/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5h3.2V20H4.5zM6.1 4.2a1.9 1.9 0 110 3.8 1.9 1.9 0 010-3.8zM10 9.5h3v1.5c.5-.9 1.7-1.7 3.3-1.7 3.2 0 3.8 2.1 3.8 4.9V20h-3.2v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20H10z"/></svg></a></li>
