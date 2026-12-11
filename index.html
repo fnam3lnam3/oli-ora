@@ -164,7 +164,7 @@ html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www
   var items = story.querySelectorAll(".lede ~ p, .lede ~ h2, .lede ~ ul");
   var a = story.querySelector(".rv-a"), b = story.querySelector(".rv-b"), c = story.querySelector(".rv-c");
   Array.prototype.forEach.call(items, function (el) { el.classList.add("rv"); });
-  var unlocked = false, io = null, t1, t2, t3, t4;
+  var unlocked = false, io = null, t1, t2, t3;
   function observe() {
     if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(items, function (el) { el.classList.add("in"); }); return; }
     io = new IntersectionObserver(function (es) {
@@ -172,26 +172,25 @@ html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.05 });
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   }
-  function unlock() { if (unlocked) return; unlocked = true; observe(); }
-  /* the rest of the page waits until the whole first paragraph has materialized */
-  function rapid() {              /* scrolled early: both parts of the first paragraph appear at once, quickly */
+  /* Nothing below the first paragraph appears until the visitor scrolls. */
+  function onScrollIntent() {
     if (unlocked) return;
-    clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4);
-    d.className += " fast"; a.classList.add("in"); b.classList.add("in"); c.classList.add("in");
-    t3 = setTimeout(unlock, 120);
-    detach();
+    unlocked = true; detach();
+    if (!c.classList.contains("in")) {      /* scrolled early: finish the first paragraph quickly */
+      clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
+      d.className += " fast"; a.classList.add("in"); b.classList.add("in"); c.classList.add("in");
+    }
+    setTimeout(observe, 120);
   }
-  function onScroll() { if (window.scrollY > 4) rapid(); }
-  function onIntent(e) { if (e.type === "keydown" && ["ArrowDown", "PageDown", " ", "End"].indexOf(e.key) < 0) return; rapid(); }
-  function detach() { window.removeEventListener("scroll", onScroll); window.removeEventListener("wheel", onIntent); window.removeEventListener("touchmove", onIntent); window.removeEventListener("keydown", onIntent); }
+  function onKey(e) { if (["ArrowDown", "PageDown", " ", "End"].indexOf(e.key) >= 0) onScrollIntent(); }
+  function onScroll() { if (window.scrollY > 4) onScrollIntent(); }
+  function detach() { window.removeEventListener("scroll", onScroll); window.removeEventListener("wheel", onScrollIntent); window.removeEventListener("touchmove", onScrollIntent); window.removeEventListener("keydown", onKey); }
   function start() {
-    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("wheel", onIntent, { passive: true });
-    window.addEventListener("touchmove", onIntent, { passive: true }); window.addEventListener("keydown", onIntent);
+    window.addEventListener("scroll", onScroll, { passive: true }); window.addEventListener("wheel", onScrollIntent, { passive: true });
+    window.addEventListener("touchmove", onScrollIntent, { passive: true }); window.addEventListener("keydown", onKey);
     t1 = setTimeout(function () { a.classList.add("in"); }, 333);
     t2 = setTimeout(function () { b.classList.add("in"); }, 833);
-    t4 = setTimeout(function () { c.classList.add("in"); }, 1333);
-    t3 = setTimeout(function () { detach(); unlock(); }, 2700);   /* safety net, e.g. reduced motion */
-    c.addEventListener("transitionend", function h(e) { if (e.propertyName !== "opacity") return; c.removeEventListener("transitionend", h); detach(); unlock(); });
+    t3 = setTimeout(function () { c.classList.add("in"); }, 1333);
   }
   if (document.readyState === "complete") start(); else window.addEventListener("load", start);
 })();
