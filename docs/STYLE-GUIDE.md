@@ -34,4 +34,9 @@ The art deco portrait is the primary design for this version of the site. Its ma
 
 | Alternate | Change from the master |
 |---|---|
-| `art-deco-portrait-alt-dense-maze.jpg` | The maze engraved in the gold halo is twice as dense: a new ring of walls between each pair of original rings, with connecting walls. |
+| `art-deco-portrait-alt-dress-purple.jpg` | Dress recolored a deep jewel-toned purple (amethyst). Silver lines, skin, hair and halo unchanged. |
+| `art-deco-portrait-alt-dress-sapphire.jpg` | The same dress in deep jewel-toned sapphire blue, for contrast. |
+| `art-deco-portrait-alt-dress-emerald.jpg` | The same dress in deep jewel-toned emerald green, for contrast. |
+| `art-deco-portrait-alt-dress-triptych.jpg` | The three dress colors side by side. |
+
+Rejected: a double-density halo maze (2026-12-11). It read as janky and was removed.
