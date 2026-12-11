@@ -1,0 +1,26 @@
+# Style guide: juliananeelbauer.com
+
+## Visual direction
+
+- Photorealism throughout. Default palette is gold on black. A world page may carry its own theme colors and style instead (for example, the Forest is green).
+- Natural subjects match their real appearance. Tree bark matches the species named.
+- Portrait retouching is light: mild oxblood lips, a hint of blush, dark brown eyes. No effect should read as an effect.
+- Text selection and pressed or hovered links on light pages are sapphire navy (`#0f2a6b`, lit `#1f4aa8`). Never a red.
+- The cursor is a small golden compass.
+- Paragraphs fade up as they scroll into view. The homepage opening paragraph arrives sentence by sentence.
+
+## Writing
+
+- No em dashes.
+- Capitalize the first word of a sentence that follows a colon.
+- Concise, precise language.
+
+## Reference images (`docs/style-guide/`)
+
+| File | What it is |
+|---|---|
+| `art-deco-portrait-v0-unretouched.jpg` | The original art deco homepage portrait, as first supplied. |
+| `art-deco-portrait-v1.jpg` | The same portrait with the light retouch (oxblood lips, blush, brown eyes). On the homepage until 2026-12-11. |
+| `art-deco-portrait-v2-real-face.jpg` | The art deco scene with Juliana's face from the sepia studio portrait, recolored to the scene. Current homepage image. |
+
+The scene itself (gold maze halo, silver flowing lines on black, dark draped clothing) is the reference for the site's gold and black look.
