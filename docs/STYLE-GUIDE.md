@@ -34,9 +34,9 @@ The art deco portrait is the primary design for this version of the site. Its ma
 
 | Alternate | Change from the master |
 |---|---|
-| `art-deco-portrait-alt-dress-purple.jpg` | Dress recolored a deep jewel-toned purple (amethyst). Silver lines, skin, hair and halo unchanged. |
+| `art-deco-portrait-alt-dress-purple.jpg` | In all three, the silver lines and the black bands between them stay black and silver as painted; only the plain fabric takes the color. Dress recolored a deep jewel-toned purple (amethyst). Silver lines, skin, hair and halo unchanged. |
 | `art-deco-portrait-alt-dress-sapphire.jpg` | The same dress in deep jewel-toned sapphire blue, for contrast. |
-| `art-deco-portrait-alt-dress-emerald.jpg` | The same dress in deep jewel-toned emerald green, for contrast. |
+| `art-deco-portrait-alt-dress-emerald.jpg` | The same dress in deep jewel-toned emerald green. **Chosen 2026-12-11; now on the homepage.** |
 | `art-deco-portrait-alt-dress-triptych.jpg` | The three dress colors side by side. |
 
 Rejected: a double-density halo maze (2026-12-11). It read as janky and was removed.
