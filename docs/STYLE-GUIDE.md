@@ -21,6 +21,7 @@
 |---|---|
 | `art-deco-portrait-v0-unretouched.jpg` | The original art deco homepage portrait, as first supplied. |
 | `art-deco-portrait-v1.jpg` | The same portrait with the light retouch (oxblood lips, blush, brown eyes). On the homepage until 2026-12-11. |
-| `art-deco-portrait-v2-real-face.jpg` | The art deco scene with Juliana's face from the sepia studio portrait, recolored to the scene. Current homepage image. |
+| `art-deco-portrait-v2-real-face.jpg` | The art deco scene with Juliana's face from the sepia studio portrait, recolored to the scene. Superseded: features were slightly stretched and too large. |
+| `art-deco-portrait-v3-true-proportions.jpg` | As v2, with her features at their true proportions to one another (uniform scale only) and set smaller within the face. Current homepage image. |
 
 The scene itself (gold maze halo, silver flowing lines on black, dark draped clothing) is the reference for the site's gold and black look.
