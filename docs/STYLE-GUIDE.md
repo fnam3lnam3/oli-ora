@@ -30,13 +30,16 @@ The scene itself (gold maze halo, silver flowing lines on black, dark draped clo
 
 ## Primary design and alternates
 
+Kept dress colors (2026-12-12): black (the master, on the homepage), terracotta and purple. Comparison on the homepage: `docs/style-guide/alternates/homepage-mockup-terracotta-purple-black.jpg`.
+
 The art deco portrait is the primary design for this version of the site. Its master is `docs/style-guide/art-deco-portrait-master-2026-12-11.jpg` (also in the private `claude-brand` repo under `assets/portraits/`). Alternates live in `docs/style-guide/alternates/` and never overwrite the master.
 
 | Alternate | Change from the master |
 |---|---|
 | `art-deco-portrait-alt-dress-purple.jpg` | In all three, the silver lines and the black bands between them stay black and silver as painted; only the plain fabric takes the color. Dress recolored a deep jewel-toned purple (amethyst). Silver lines, skin, hair and halo unchanged. |
 | `art-deco-portrait-alt-dress-sapphire.jpg` | The same dress in deep jewel-toned sapphire blue, for contrast. |
-| `art-deco-portrait-alt-dress-emerald.jpg` | The same dress in deep jewel-toned emerald green. **Chosen 2026-12-11; now on the homepage.** |
+| `art-deco-portrait-alt-dress-emerald.jpg` | The same dress in deep jewel-toned emerald green. Set aside 2026-12-12. |
+| `art-deco-portrait-alt-dress-terracotta.jpg` | The same dress in the site's terracotta accent, `#b5532f`. |
 | `art-deco-portrait-alt-dress-triptych.jpg` | The three dress colors side by side. |
 
 Rejected: a double-density halo maze (2026-12-11). It read as janky and was removed.
