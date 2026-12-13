@@ -29,6 +29,7 @@ body { --bar-ink: #1b1a17; }
 .story h2 { font-size: 1.5rem; }
 .facets { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1.5rem; font-size: .95em; }
 .facets li { border-top: 1px solid var(--rule); padding: .5rem 0; }
+.facets .cq { display: block; margin-top: .15rem; font-size: .9em; opacity: .85; }
 .facets a { text-decoration: none; } .facets a:hover { text-decoration: underline; }
 .shelf { font-size: .95em; }
 .shelf li { margin: .35em 0; }
@@ -67,7 +68,7 @@ a:hover, a:focus-visible { color: #7aa2f2; text-decoration-color: #2f64d6; text-
 <style>
 html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 28 28'%3E%3Cg fill='none' stroke='%23140f0c' stroke-width='3' opacity='.55'%3E%3Ccircle cx='14' cy='14' r='10'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.1'%3E%3Ccircle cx='14' cy='14' r='10'/%3E%3Cpath d='M14 2.5v3M14 22.5v3M2.5 14h3M22.5 14h3' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M14 6.5l2.6 7.5-2.6 7.5-2.6-7.5z' fill='%23d9b45c' stroke='%23140f0c' stroke-width='.6' stroke-opacity='.6'/%3E%3Cpath d='M14 6.5l2.6 7.5h-5.2z' fill='%23f0d98a'/%3E%3Ccircle cx='14' cy='14' r='1' fill='%23140f0c'/%3E%3C/svg%3E") 7 7, auto; }
 .arch-wink { opacity: 0; transition: opacity .18s ease; pointer-events: none; }
-.arch { transition: box-shadow .25s ease; }
+.arch { transition: box-shadow .25s ease; box-shadow: 0 0 0 1px #c9a24a; }
 .arch:hover .arch-wink { opacity: 1; }
 .arch:hover { box-shadow: 0 0 0 1px #c9a24a, 0 0 0 1.5px #2150a0; }
 .js .rv, .js .rv-a, .js .rv-b, .js .rv-c { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
@@ -109,27 +110,27 @@ html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www
   <article class="story">
     <p class="greet">Welcome. I&rsquo;m</p>
     <h1 class="name">Juliana <span>Neelbauer</span></h1>
-    <p class="lede"><span class="rv-a">I am a lawyer who builds things, which in practice means I spend my days asking two questions that most rooms keep separate:</span> <span class="rv-b"><em>How do we make this?</em></span> <span class="rv-c"><em>Who answers for it once we have?</em></span></p>
-    <p>I serve as outside counsel to IP-driven companies, repeat founders, researchers, and nonprofits, most often in the Washington, D.C. and Atlanta metro areas, and as domestic counsel for companies based outside the United States. The work spans intellectual property commercialization, cybersecurity compliance and incident response, data privacy, securities offerings, venture capital and debt financing, and every stage of M&amp;A. I am admitted in Maryland and Georgia, and I earned my law degree at the University of Maryland.</p>
-    <p>Since January 1, 2026, I have worked full time through my own firm, <a href="https://neelbauerlaw.com" target="_blank" rel="noopener">Neelbauer Law</a>, and <a href="https://sursea.net" target="_blank" rel="noopener">Sursea LLC</a>, which is my consulting firm for corporate mediations, board appointments, executive advising, and joining venture teams as a cofounder, and I am now launching a new company, Enki LLC. Before that I practiced at Fox Rothschild.</p>
-    <p>I came to law practice and tech due to family history that became genuine interest. I am the daughter of a judge and estate planning attorney as well as a COBOL programmer. I was a software developer, then a startup cofounder, then an operations consultant to fast-growth companies, then the owner of an IP law firm and the COO of a software company that builds for the federal government. That path is why I bring a product manager&rsquo;s perspective to legal work. A contract is a specification, and a good one ships.</p>
-    <p>Lately my work sits where technology meets the structures meant to govern it: AI agents and the charters that should bind them; energy and the contracts that finance compute; space and the law of resources no one has owned before.</p>
-    <p>The stage matters more than it sounds. I played Pinocchio as a child actor, ran the undergraduate program at Penn&rsquo;s ArtsHouse, hosted a premier tech industry pitch series in Washington, and now lecture at Maryland, Emory, and Georgetown. Every one of those rooms taught me that competence is a moral act. Whoever builds a thing answers for it, and deserves what it earns. I never hand off that responsibility, and I advise my clients not to. In a market this fast, integrity is the scarcest asset in the room.</p>
+    <p class="lede"><span class="rv-a">I am a lawyer who builds, so I ask two questions:</span> <span class="rv-b"><em>How do we make this?</em></span> <span class="rv-c"><em>Who answers for it once we have?</em></span></p>
+    <p>Outside counsel to IP-driven companies, founders, researchers, and nonprofits, on M&amp;A, private equity roll-ups, data center supply chains, compute offtake, and public-private partnerships. Licensing and IP protection. Data compliance that goes beyond a drafted privacy policy. Maryland Law, double science major at Penn, admitted in Maryland and Georgia.</p>
+    <p>I work through <a href="https://neelbauerlaw.com" target="_blank" rel="noopener">Neelbauer Law</a> and <a href="https://sursea.net" target="_blank" rel="noopener">Sursea LLC</a>, my firm for cofounder dispute resolution, nonprofit governance, government contracting, and board of directors services, and I am launching Enki LLC. Formerly Fox Rothschild.</p>
+    <p>Daughter of a judge and a COBOL programmer, I have been a developer, cofounder, and COO. To me a contract is a specification, and a good one ships.</p>
+    <p>Lately my work is AI agents and their charters, energy contracts, and space law.</p>
+    <p>The stage matters more than it sounds. I played Pinocchio, ran Penn&rsquo;s ArtsHouse, and lecture at Maryland, Emory, and Georgetown. Every room taught me that competence is a moral act.</p>
 
     <h2>What drives the work</h2>
-    <p>Accountability, mostly, and the conviction that it is a design problem before it is a legal one. Human flourishing, which is what accountability is for. And intellectual honesty, which means marking clearly on this site what is established, what is underway, and what is an experiment I may abandon.</p>
+    <p>Accountability as design, flourishing as its purpose, and honesty about what is established and what is experiment.</p>
 
     <h2>Outside the office</h2>
     <ul class="facets">
-      <li>Running around entire cities and over mountains, sometimes while rucking a child</li>
-      <li>Rocket launches, listening as KB3TAG</li>
-      <li>Creating builds, art, manga, and music with my kids, always</li>
-      <li>Building playlists, summoning the dance floor</li>
-      <li>Writing a novel, worldbuilding for four volumes</li>
-      <li>Hackathons bi-annually and on weekends, with my former students and my children</li>
-      <li>Theater, from both sides of the curtain</li>
-      <li>Fungi and frog identification now, formerly <a href="worlds/quarry.html">fossil plants</a></li>
-      <li>Board service, directing with strategy and honor</li>
+      <li>Running cities and mountains</li>
+      <li>Rocket launches, some at home<br><em class="cq">CQ, CQ, KB3TAG</em></li>
+      <li>Art and music production with my kids</li>
+      <li>Playlists that summon dance floors</li>
+      <li>A novel, four volumes deep</li>
+      <li>Hackathons with my students</li>
+      <li>Theater, both sides of the curtain</li>
+      <li>Fungi and frogs, formerly <a href="worlds/quarry.html">fossil plants</a></li>
+      <li>Board service</li>
     </ul>
 
     <h2>Permanent residents of the shelf</h2>
@@ -137,19 +138,20 @@ html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www
       <li>Italo Calvino, <cite><a href="https://www.goodreads.com/search?q=Invisible+Cities+Italo+Calvino" target="_blank" rel="noopener" title="Find on Goodreads">Invisible Cities</a></cite></li>
       <li>Douglas Hofstadter, <cite><a href="https://www.goodreads.com/search?q=G%C3%B6del%2C+Escher%2C+Bach+Douglas+Hofstadter" target="_blank" rel="noopener" title="Find on Goodreads">G&ouml;del, Escher, Bach</a></cite></li>
       <li>Vaclav Smil, <cite><a href="https://www.goodreads.com/search?q=Growth+Vaclav+Smil" target="_blank" rel="noopener" title="Find on Goodreads">Growth</a></cite></li>
-      <li>Becky Chambers, <cite><a href="https://www.goodreads.com/search?q=A+Psalm+for+the+Wild-Built+Becky+Chambers" target="_blank" rel="noopener" title="Find on Goodreads">A Psalm for the Wild-Built</a></cite> (Monk and Robot series)</li>
+      <li>Becky Chambers, <cite><a href="https://www.goodreads.com/search?q=A+Psalm+for+the+Wild-Built+Becky+Chambers" target="_blank" rel="noopener" title="Find on Goodreads">A Psalm for the Wild-Built</a></cite></li>
       <li>Kazuo Ishiguro, <cite><a href="https://www.goodreads.com/search?q=Klara+and+the+Sun+Kazuo+Ishiguro" target="_blank" rel="noopener" title="Find on Goodreads">Klara and the Sun</a></cite></li>
       <li>Michael Grunwald, <cite><a href="https://www.goodreads.com/search?q=The+Swamp+Michael+Grunwald" target="_blank" rel="noopener" title="Find on Goodreads">The Swamp</a></cite></li>
       <li>Ron Chernow, <cite><a href="https://www.goodreads.com/search?q=Titan+Ron+Chernow" target="_blank" rel="noopener" title="Find on Goodreads">Titan</a></cite></li>
       <li>Neal Stephenson, <cite><a href="https://www.goodreads.com/search?q=Snow+Crash+Neal+Stephenson" target="_blank" rel="noopener" title="Find on Goodreads">Snow Crash</a></cite></li>
       <li>Susanna Clarke, <cite><a href="https://www.goodreads.com/search?q=Piranesi+Susanna+Clarke" target="_blank" rel="noopener" title="Find on Goodreads">Piranesi</a></cite></li>
-      <li>Plato, <cite><a href="https://www.goodreads.com/search?q=Phaedrus+Plato" target="_blank" rel="noopener" title="Find on Goodreads">Phaedrus</a></cite>: for leaving the city walls.</li>
-      <li>Dostoevsky, <cite><a href="https://www.goodreads.com/search?q=The+Brothers+Karamazov+Dostoevsky" target="_blank" rel="noopener" title="Find on Goodreads">The Brothers Karamazov</a></cite>: for Zosima&rsquo;s claim that each of us is responsible to all, for all.</li>
-      <li>Bulgakov, <cite><a href="https://www.goodreads.com/search?q=The+Master+and+Margarita+Bulgakov" target="_blank" rel="noopener" title="Find on Goodreads">The Master and Margarita</a></cite>: for the proof that satire survives censors.</li>
-      <li>Elinor Ostrom, <cite><a href="https://www.goodreads.com/search?q=Governing+the+Commons+Elinor+Ostrom" target="_blank" rel="noopener" title="Find on Goodreads">Governing the Commons</a></cite>: for showing the commons need not be tragic.</li>
-      <li>Tamara de Lempicka, everything, beginning with <cite><a href="https://www.goodreads.com/book/show/600642.Tamara_de_Lempicka" target="_blank" rel="noopener" title="Find on Goodreads">Lempicka</a></cite> by Gilles N&eacute;ret: for speed, chrome, and nerve.</li>
+      <li>Plato, <cite><a href="https://www.goodreads.com/search?q=Phaedrus+Plato" target="_blank" rel="noopener" title="Find on Goodreads">Phaedrus</a></cite>, for leaving the walls.</li>
+      <li>Dostoevsky, <cite><a href="https://www.goodreads.com/search?q=The+Brothers+Karamazov+Dostoevsky" target="_blank" rel="noopener" title="Find on Goodreads">The Brothers Karamazov</a></cite>, for responsibility to all.</li>
+      <li>Bulgakov, <cite><a href="https://www.goodreads.com/search?q=The+Master+and+Margarita+Bulgakov" target="_blank" rel="noopener" title="Find on Goodreads">The Master and Margarita</a></cite>, for satire that outlives censors.</li>
+      <li>Elinor Ostrom, <cite><a href="https://www.goodreads.com/search?q=Governing+the+Commons+Elinor+Ostrom" target="_blank" rel="noopener" title="Find on Goodreads">Governing the Commons</a></cite>, for the untragic commons.</li>
+      <li>Tamara de Lempicka, starting with <cite><a href="https://www.goodreads.com/book/show/600642.Tamara_de_Lempicka" target="_blank" rel="noopener" title="Find on Goodreads">Lempicka</a></cite> by Gilles N&eacute;ret, for nerve.</li>
     </ul>
-    <p style="margin-top:2rem"><a href="worlds/contact.html">If any of this resonates, let&rsquo;s talk &rarr;</a></p>
+    <p class="lede" style="margin-top:2rem">My highest goals are to make your deals close and help new markets open.</p>
+    <p style="margin-top:1rem"><a href="worlds/contact.html">Let&rsquo;s talk &rarr;</a></p>
   </article>
 </div>
 </main>
