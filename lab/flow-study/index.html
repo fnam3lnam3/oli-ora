@@ -4,45 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flow study</title>
-<meta name="claude:search" content="An animated full-screen artwork: a gilded art deco portrait set in a beveled glass rim, with silver and black streamlines flowing around it like a wake behind a cylinder. Gold leaf discs engraved with solvable circular mazes toss in the current, and a click traces each maze's solution. A generative flow-field piece in the spirit of a Kármán vortex street.">
+<meta name="claude:search" content="An animated full-screen artwork and puzzle: a gilded art deco portrait in a beveled glass rim at the top left, with silver streamlines flowing past it like hot plasma, wakes and eddies forming behind gold coins engraved with solvable circular mazes that spell words, and the real contour lines of Sugarloaf Mountain, Maryland and Sawnee Mountain, Georgia held in the corners until the current washes them away. Solving the coins spells LOVE on the halo.">
 <style>
-:root{color-scheme:dark;--ink:#e9e4d8;--gold:#d6b25e;--bg:#101219}
+:root{color-scheme:dark;--ink:#e9e4d8;--gold:#d6b25e;--bg:#0c0d12}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 body{font:15px/1.5 "Times New Roman",Times,serif;color:var(--ink)}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
-#fx{cursor:default}
-#card{position:fixed;left:16px;bottom:16px;max-width:min(420px,calc(100vw - 32px));background:rgba(12,13,18,.78);border:1px solid rgba(214,178,94,.35);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px)}
-#card h1{font-size:20px;line-height:1.1;margin:0 0 2px;font-weight:400;color:var(--gold)}
-#card p{margin:4px 0}
-#card label{display:flex;align-items:center;gap:10px;margin:6px 0 2px}
+#fx{cursor:default;touch-action:manipulation}
+#key{position:fixed;left:14px;bottom:14px;width:48px;height:48px;border-radius:50%;padding:0;border:none;cursor:pointer;
+  background:#b8913f url(leaf.jpg) center/180% no-repeat;
+  box-shadow:inset 2px 2px 3px rgba(255,244,205,.55),inset -3px -3px 5px rgba(60,38,8,.6),0 3px 8px rgba(0,0,0,.6);display:grid;place-items:center}
+#key svg{width:28px;height:28px;filter:drop-shadow(.6px .6px 0 rgba(255,238,190,.55))}
+#key:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#hint{position:fixed;left:72px;bottom:20px;font-size:14px;color:#d9d2c2;background:rgba(10,11,15,.62);border:1px solid rgba(214,178,94,.25);border-radius:18px;padding:6px 12px;max-width:calc(100vw - 90px);pointer-events:none}
+#card{position:fixed;left:14px;bottom:72px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow:auto;background:rgba(10,11,15,.9);border:1px solid rgba(214,178,94,.4);border-radius:10px;padding:12px 16px;backdrop-filter:blur(6px);display:none}
+#card.open{display:block}
+#card h1{font-size:20px;line-height:1.1;margin:0 0 4px;font-weight:400;color:var(--gold)}
+#card h2{font-size:15px;margin:12px 0 2px;font-weight:700;color:var(--gold)}
+#card p{margin:4px 0;font-size:14px;color:#d6d0c2}
+#card code{font-family:"Times New Roman",Times,serif;font-style:italic;color:#efe7d2}
+#card label{display:flex;align-items:center;gap:10px;margin:8px 0 2px}
 #card input[type=range]{flex:1;accent-color:var(--gold);height:44px}
 #card output{font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
-summary{cursor:pointer;color:var(--gold);min-height:32px;display:flex;align-items:center}
-details p{font-size:14px;color:#cfc9bc}
-button{font:inherit;color:var(--ink);background:rgba(214,178,94,.12);border:1px solid rgba(214,178,94,.45);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.b{font:inherit;color:var(--ink);background:rgba(214,178,94,.12);border:1px solid rgba(214,178,94,.45);border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
+button.b:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 #err{position:fixed;inset:0;display:none;place-items:center;text-align:center;padding:24px}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
-<canvas id="fx"></canvas>
+<canvas id="fx" aria-label="Flow study artwork. Gold maze coins drift past the portrait; the key at the bottom left explains the controls and the mathematics."></canvas>
 <div id="err"><p>This piece needs WebGL, which this browser has turned off.</p></div>
-<div id="card">
-  <h1>Flow study</h1>
-  <p>Streamlines past the portrait at Reynolds number <output id="reOut">180</output>, just below the onset of chaos.</p>
-  <p>Each gold coin spells a word around its rim. Start at the center, find the one opening the maze truly reaches, and click its letter. Hover over a coin to slow it.</p>
-  <p id="count" aria-live="polite"></p>
-  <label for="re">Re <input id="re" type="range" min="50" max="189" step="1" value="180"></label>
-  <div class="row"><button id="all" type="button">Show all solutions</button><button id="pause" type="button">Pause</button></div>
-  <details>
-    <summary>How it is built</summary>
-    <p>The lines are contours of a stream function: a uniform current, a doublet that turns it around the glass rim, a slow swell, and a Kármán vortex street shed behind the portrait.</p>
-    <p>Re 180 sits just under about 190, where the two-dimensional wake of a cylinder stops being periodic and three-dimensional instability begins the route to turbulence. The shedding rate follows Williamson's Strouhal fit, St = 0.2175 minus 5.1064 / Re. The street keeps von Kármán's stable spacing ratio, 0.281, and its vortex strength comes from his drift relation; vortex cores spread at the viscous rate set by Re.</p>
-    <p>Each coin starts as a perfect circular maze, generated by depth-first search. One rim opening is the true exit; every other opening is a false door, cut off from the center by a sealed passage, so exactly one path leads out. The gold is matched to the leaf of the halo: its texture is built from the halo's own colors, and its grooves use the halo's groove color. Its ring count rises with the disc's own Reynolds number, Re times its diameter over the portrait's, up to the same critical value, and its cell count doubles outward as the rings lengthen, an echo of the period-doubling road to chaos. Discs drift with inertia in the current, spin with the local vorticity, and pitch at the shedding frequency.</p>
-  </details>
+<button id="key" type="button" aria-expanded="false" aria-controls="card" title="The key: the mathematics of the flow">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="rgb(81,57,28)" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="16" r="5.2"/><path d="M15.2 16H27M22.5 16v4.2M26 16v3"/></g><circle cx="10" cy="16" r="1.6" fill="rgb(81,57,28)"/></svg>
+</button>
+<p id="hint" aria-live="polite"></p>
+<div id="card" role="region" aria-label="The key">
+  <h1>The key</h1>
+  <p>Each coin spells a word around its rim. Touch a coin to hold it still for seven seconds, trace its maze from the center to the one opening that truly gets out, and click that letter. A solved coin stays where it is. Touch the portrait to return home.</p>
+  <p id="count"></p>
+  <label for="re">Reynolds number <input id="re" type="range" min="50" max="189" step="1" value="180"> <output id="reOut">180</output></label>
+  <div class="row"><button class="b" id="all" type="button">Show all solutions</button><button class="b" id="pause" type="button">Pause</button></div>
+  <h2>The current</h2>
+  <p>The lines are contours of a stream function <code>&psi;</code>, so they never cross, and they crowd together wherever the flow runs fast. <code>&psi;</code> sums a uniform stream turned around the portrait's rim by a doublet, <code>U y (1 &minus; R&sup2;/r&sup2;)</code>; a slow swell; and a K&aacute;rm&aacute;n vortex street shed behind the portrait.</p>
+  <p>At Re 180 the wake sits just under about 190, where a cylinder's wake leaves two-dimensional periodic shedding and turns three-dimensional on the road to turbulence. Shedding follows the Strouhal fit of Fey, K&ouml;nig and Eckelmann (1998), <code>St = 0.2175 &minus; 5.1064/Re</code>. The street keeps von K&aacute;rm&aacute;n's stable spacing ratio, 0.281, its strength comes from his drift relation, and each core spreads by Lamb&ndash;Oseen diffusion, <code>r&sup2; = r&#8320;&sup2; + 4&nu;t</code>.</p>
+  <h2>The coins</h2>
+  <p>A coin disturbs the stream in proportion to how fast the fluid slips past it: a doublet <code>&minus;a&sup2;(u&#8347; &times; r)/r&sup2;</code> built on the slip velocity <code>u&#8347;</code>. A coin carried along with the current barely parts it; a held coin parts it completely. Each coin has its own Reynolds number, <code>Re&#8342; = Re &middot; (2a/D) &middot; |u&#8347;|/U</code>. Above about 5, a pair of standing F&ouml;ppl eddies forms behind it, and the bubble grows as <code>L/2a &asymp; 0.05 Re&#8342;</code>. Above 47 the pair starts to rock and shed at the same Strouhal rate.</p>
+  <p>Coins lag the current with a Stokes response time that grows with the square of their size, spin at half the local vorticity (Fax&eacute;n's law), and pitch at the shedding frequency. Each maze's ring count rises with the coin's Reynolds number, and its cell count doubles outward, an echo of the period-doubling road to chaos.</p>
+  <h2>The heat</h2>
+  <p>The glow is a temperature field. By Bernoulli, static temperature rises where the flow slows, <code>T &minus; T&#8734; &prop; U&sup2; &minus; u&sup2;</code>, so stagnation points burn and the fast gaps between coins run cold. Viscous dissipation, <code>&Phi; &prop; &mu;&omega;&sup2;</code>, adds heat in vortex cores and wakes. The fine filaments in hot regions are a stylized stand-in for shear-layer roll-up, not a solved field.</p>
+  <h2>The mountains</h2>
+  <p>The corners hold real contours every 100 feet, from USGS 3DEP elevation by way of the AWS Terrain Tiles: the top 600 feet of Sugarloaf Mountain, Maryland (summit 1,282 feet), at the top right, and the top 1,000 feet of Sawnee Mountain, Georgia (summit 1,946 feet), at the bottom right. Touch a summit to open its trail on AllTrails. The swell and the passing vortices make the contours tremble; after 90 seconds of viewing, the current washes them away until the page is reloaded.</p>
+  <p>This is a two-dimensional, incompressible model: it borrows a plasma's look, not magnetohydrodynamics.</p>
 </div>
 <script>
 {
@@ -50,33 +65,82 @@ const gl=document.getElementById('gl'), fx=document.getElementById('fx'), ctx=fx
 const g=gl.getContext('webgl',{antialias:true,premultipliedAlpha:false});
 const reIn=document.getElementById('re'), reOut=document.getElementById('reOut');
 const btnAll=document.getElementById('all'), btnPause=document.getElementById('pause'), countEl=document.getElementById('count');
+const keyBtn=document.getElementById('key'), card=document.getElementById('card'), hintEl=document.getElementById('hint');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MAXV=40, MAXD=32, RE_C=190;
-let W=0,H=0,dprG=1,dprC=1,S={},vort=[],discs=[],t=0,paused=reduce,showAll=false,last=0,nextShed=0,shedSign=1;
+const RE_C=190, MAXD=12, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
+let MAXV=40;
+let W=0,H=0,dprG=1,dprC=1,S={},vort=[],discs=[],t=0,paused=reduce,showAll=false,last=0,nextShed=0,shedSign=1,viewT=0,haloT={};
+const HOME=/\/lab\/flow-study\//.test(location.pathname)?'../../index.html':'https://claude.ai/artifact/G9HdRCbWHZL6eeaxpXBkuF';
+const PEAKS=[
+  {key:'A',name:'Sugarloaf Mountain',elev:'1,282 ft',src:'topo-sugarloaf.png',levels:6,url:'https://www.alltrails.com/trail/us/maryland/am-thomas-trail-to-sugarloaf-mountain',corner:'tr'},
+  {key:'B',name:'Sawnee Mountain',elev:'1,946 ft',src:'topo-sawnee.png',levels:10,url:'https://www.alltrails.com/poi/us/georgia/sawnee-mountain',corner:'br'}];
+const clock=()=>performance.now()/1000;
 
 /* ---------- WebGL ---------- */
+let fu=64;
 if(!g||!g.getExtension('OES_standard_derivatives')){document.getElementById('err').style.display='grid'}
+else{fu=g.getParameter(g.MAX_FRAGMENT_UNIFORM_VECTORS)||64}
+MAXV=Math.max(12,Math.min(48,fu-2*MAXD-20));
 const vs=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
 const fs=`#extension GL_OES_standard_derivatives : enable
 precision highp float;
-uniform vec2 uC;uniform float uR,uB,uSp,uT,uDim;uniform vec3 uSw;
-uniform vec4 uV[${MAXV}];uniform int uNV;uniform vec4 uD[${MAXD}];uniform int uND;
-uniform sampler2D uImg;uniform vec2 uImgC,uImgSize;uniform float uImgR;uniform float uRc;
-float psi(vec2 p){
+uniform vec2 uC;uniform float uR,uB,uSp,uT,uDim,uRc,uHw,uG0;uniform vec3 uSw;
+uniform vec4 uV[${MAXV}];uniform int uNV;uniform vec4 uD[${2*MAXD}];uniform int uND;
+uniform sampler2D uImg,uTA,uTB;uniform vec2 uImgC,uImgSize;uniform float uImgR;
+uniform vec4 uBoxA,uBoxB;uniform vec3 uLv;uniform float uU;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
+/* s0: stream around the rim; sv: swell, vortices, coins; hv: dissipation heat */
+void fields(vec2 p,out float s0,out float sv,out float hv){
   vec2 d=p-uC;float r2=max(dot(d,d),1.);
-  float s=d.y*(1.-uRc*uRc/r2);
-  s+=uSw.x*sin(p.x*uSw.y-uT*uSw.z)*cos(p.y*uSw.y*.55+.7);
-  for(int i=0;i<${MAXV};i++){if(i>=uNV)break;vec2 q=p-uV[i].xy;s-=uV[i].z*.0795775*log(dot(q,q)+uV[i].w*uV[i].w);}
-  for(int i=0;i<${MAXD};i++){if(i>=uND)break;vec2 q=p-uD[i].xy;float a2=uD[i].z*uD[i].z;s-=a2*q.y/(dot(q,q)+a2*.12);}
-  return s;}
+  s0=d.y*(1.-uRc*uRc/r2);
+  sv=uSw.x*sin(p.x*uSw.y-uT*uSw.z)*cos(p.y*uSw.y*.55+.7);
+  hv=0.;
+  for(int i=0;i<${MAXV};i++){if(i>=uNV)break;vec4 v=uV[i];vec2 q=p-v.xy;float qq=dot(q,q);
+    sv-=v.z*.0795775*log(qq+v.w*v.w);
+    float om=abs(v.z)/(v.w*v.w)/uG0;hv+=min(om*om,1.5)*exp(-qq/(2.2*v.w*v.w));}
+  for(int i=0;i<${MAXD};i++){if(i>=uND)break;vec4 A=uD[2*i],U=uD[2*i+1];vec2 q=p-A.xy;float a2=A.z*A.z;
+    sv-=a2*(U.x*q.y-U.y*q.x)/(dot(q,q)+a2*.12);}
+}
+float dv(vec4 c){return (c.r*255.*256.+c.b*255.)/65535.;}
+float topo(vec4 box,sampler2D tx,float lv,vec2 p,out float m){
+  vec2 uv=(p-box.xy)/box.z;uv.y=1.-uv.y;uv.x-=uLv.y;m=0.;
+  if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)return 0.;
+  /* 16-bit elevation, filtered by hand so contours stay smooth */
+  vec2 st=uv*384.-.5,i=floor(st),f=fract(st);
+  vec4 c00=texture2D(tx,(i+vec2(.5,.5))/384.),c10=texture2D(tx,(i+vec2(1.5,.5))/384.),c01=texture2D(tx,(i+vec2(.5,1.5))/384.),c11=texture2D(tx,(i+vec2(1.5,1.5))/384.);
+  float e=mix(mix(dv(c00),dv(c10),f.x),mix(dv(c01),dv(c11),f.x),f.y);
+  m=mix(mix(c00.g,c10.g,f.x),mix(c01.g,c11.g,f.x),f.y)*box.w;return e*lv*uSp;}
+float lineA(float s,float hw,out float x){
+  float gr=max(length(vec2(dFdx(s),dFdy(s))),.6);
+  float dd=abs(fract(s/uSp+.5)-.5)*uSp/gr;x=dd/hw;
+  return 1.-smoothstep(.72,1.28,x);}
 vec3 flow(vec2 p){
-  float s=psi(p);float f=s/uSp;
-  float gr=max(length(vec2(dFdx(s),dFdy(s))),.75);
-  float d=abs(fract(f+.5)-.5)*uSp/gr;
-  float hw=uSp*.12;float a=1.-smoothstep(hw-.8,hw+.8,d);
-  float n=fract(sin(dot(floor(p*.5),vec2(12.9898,78.233)))*43758.5453);
-  vec3 bg=vec3(.063,.071,.098)+(n-.5)*.012;
-  vec3 ln=vec3(.78,.795,.82)+(n-.5)*.05;
+  float s0,sv,hv;fields(p,s0,sv,hv);
+  float sf=s0+sv;
+  float spd=length(vec2(dFdx(sf),dFdy(sf)));
+  /* heat: Bernoulli static temperature, viscous dissipation, and warm parcels carried along the streamlines */
+  float parcel=vnoise(vec2((p.x-uT*uU)/(uSp*7.),sf/(uSp*2.6)))-.5;
+  float heat=clamp(.9*(1.-spd*spd)+1.1*hv+1.1*parcel,-1.,1.4);
+  float hh=clamp(heat,0.,1.);
+  float n1=vnoise(p/(uSp*2.2)+vec2(-uT*.45,uT*.15));
+  float s=sf+uSp*.45*hh*(n1-.5);
+  float hw=uHw*(1.+.18*hh);
+  float xf,xa,xb;float a=lineA(s,hw,xf);
+  float mA,mB;
+  float tA=topo(uBoxA,uTA,uLv.x,p,mA),tB=topo(uBoxB,uTB,uLv.z,p,mB);
+  float shim=uSp*(.10+.9*uLv.y)*(vnoise(p/(uSp*1.6)+vec2(uT*.7,-uT*.3))-.5)+.35*uSw.x*sin(p.x*uSw.y-uT*uSw.z)*cos(p.y*uSw.y*.55+.7);
+  float aA=lineA(tA+shim,uHw*.8,xa),aB=lineA(tB+shim,uHw*.8,xb);
+  a=mix(a,aA,mA);a=mix(a,aB,mB);
+  float x=mix(mix(xf,xa,mA),xb,mB);
+  float tube=.88+.12*sin(clamp(x,0.,1.)*3.14159);
+  float n=hash(floor(p*.5));
+  vec3 bg=vec3(.045,.05,.068)+(n-.5)*.01;
+  bg+=vec3(.26,.14,.04)*hh*.22+vec3(-.008,0.,.03)*max(-heat,0.);
+  vec3 cold=vec3(.40,.45,.52),cool=vec3(.52,.53,.55),hot=vec3(1.,.86,.6);
+  vec3 ln=mix(cool,hot,hh*.85);ln=mix(ln,cold,max(-heat,0.)*.8);
+  ln*=(.9+.25*hh)*tube;
   return mix(bg,ln,a);}
 vec3 portrait(vec2 p){
   vec2 d=p-uC;float k=uImgR/uR;
@@ -87,14 +151,12 @@ void main(){
   float inner=uR-uB*.5,outer=uR+uB*.5;
   float t=clamp((r-inner)/uB,0.,1.);float inB=step(inner,r)*step(r,outer);
   float slope=cos(3.14159*t)*3.14159;
-  float disp=slope*uB*.16*inB;
-  vec2 q=p-n*disp;
+  vec2 q=p-n*slope*uB*.16*inB;
   vec3 cf=flow(q);
   vec2 pp=q;float rp=length(pp-uC);if(rp>uR*.995)pp=uC+(pp-uC)/rp*uR*.995;
   vec3 cp=portrait(r<inner?p:pp);
   float side=smoothstep(.44,.56,t);
   vec3 c=r<inner?cp:(r>outer?cf:mix(cp,cf,side));
-  /* glass rim: lighting, gilt edges, soft shadow */
   vec3 nrm=normalize(vec3(-n*slope*.55,1.));
   vec3 L=normalize(vec3(-.45,.55,.75));
   float spec=pow(max(dot(reflect(-L,nrm),vec3(0.,0.,1.)),0.),36.);
@@ -103,71 +165,71 @@ void main(){
   float gilt=(exp(-pow((r-inner)/1.6,2.))+exp(-pow((r-outer)/1.6,2.)));
   c=mix(c,vec3(.84,.69,.36),clamp(gilt,0.,1.)*.85);
   float rs=length(p-(uC+vec2(uB*.35,-uB*.55)));
-  float sh=step(outer,r)*exp(-max(rs-outer,0.)/(uB*.9))*.55;
-  c*=1.-sh;
-  float vig=smoothstep(1.2,.2,length((p/uImgSize.xy)*0.))+0.;
+  c*=1.-step(outer,r)*exp(-max(rs-outer,0.)/(uB*.9))*.55;
   gl_FragColor=vec4(c*uDim,1.);}`;
 function sh(type,src){const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));return s}
 let prog,U={};
+function tex(unit,image,near){const tx=g.createTexture();g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,tx);
+  const fl=near?g.NEAREST:g.LINEAR;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,fl);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,fl);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image);}
 if(g){
   prog=g.createProgram();g.attachShader(prog,sh(g.VERTEX_SHADER,vs));g.attachShader(prog,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(prog);g.useProgram(prog);
   const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
   const al=g.getAttribLocation(prog,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
-  for(const k of['uC','uR','uB','uSp','uT','uDim','uSw','uV','uNV','uD','uND','uImg','uImgC','uImgSize','uImgR','uRc'])U[k]=g.getUniformLocation(prog,k);
+  for(const k of['uC','uR','uB','uSp','uT','uDim','uSw','uV','uNV','uD','uND','uImg','uTA','uTB','uImgC','uImgSize','uImgR','uRc','uHw','uG0','uBoxA','uBoxB','uLv','uU'])U[k]=g.getUniformLocation(prog,k);
+  /* blank terrain until the files arrive */
+  const blank=document.createElement('canvas');blank.width=blank.height=1;tex(1,blank);tex(2,blank);
 }
 const img=new Image();let imgReady=false;
-img.onload=()=>{if(!g)return;const tx=g.createTexture();g.bindTexture(g.TEXTURE_2D,tx);
-  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
-  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
-  g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,img);imgReady=true;if(paused)frame(performance.now())};
+img.onload=()=>{if(!g)return;tex(0,img);imgReady=true;if(paused)render()};
 img.src='portrait.jpg';
-const IMG={cx:513.5,cy:489,r:478,w:1024,h:996};
+for(const P of PEAKS){const im=new Image();im.onload=()=>{if(g){tex(P.key==='A'?1:2,im,true);if(paused)render()}};im.src=P.src}
+const IMG={cx:513.5,cy:489,r:478,w:1024,h:996,hx:516,hy:232,hr:167};
 
 /* ---------- physics (CSS px, y up) ---------- */
 function geom(){
   const m=Math.min(W,H);
-  const R=Math.min(H*.33,W*.24,420);
-  const B=Math.max(14,R*.075);
-  const cx=W<700?W*.5:W*.36, cy=H*.55;
-  const Rc=R+B*.5, D=2*Rc, Re=+reIn.value;
+  const R=Math.min(H*.3,W*.26,380);
+  const B=Math.max(12,R*.075);
+  const Rc=R+B*.5, mg=Math.max(10,R*.06);
+  const cx=Rc+mg, cy=H-Rc-mg, D=2*Rc, Re=+reIn.value;
   const St=.2175-5.1064/Re, Uv=Math.max(46,m*.07);
   const uvv=.88, T=D/(St*Uv), l=uvv*Uv*T, h=.281*l;
   const G=2*l*(1-uvv)/Math.tanh(Math.PI*.281);
-  const sp=R*.072;
+  /* line spacing and width taken from the portrait itself: about 50 and 9 image pixels */
+  const sp=R*(50/IMG.r), hw=R*(4.6/IMG.r);
   const k=2*Math.PI/(3.2*D);
-  S={R,B,cx,cy,Rc,D,Re,St,Uv,uvv,T,l,h,G,sp,k,A:.14/k,om:k*Uv*.5,c0:.18*D,nu:Uv*D/Re};
+  const box=Math.min(W*.36,H*.44);
+  S={R,B,cx,cy,Rc,D,Re,St,Uv,uvv,T,l,h,G,sp,hw,k,A:.14/k,om:k*Uv*.5,c0:.18*D,nu:Uv*D/Re,box};
+  PEAKS[0].bx=W-box;PEAKS[0].by=H-box;PEAKS[1].bx=W-box;PEAKS[1].by=0;
 }
 function psiAt(x,y,skip){
   const dx=x-S.cx,dy=y-S.cy,r2=Math.max(dx*dx+dy*dy,1);
   let s=dy*(1-S.Rc*S.Rc/r2);
   s+=S.A*Math.sin(x*S.k-t*S.om)*Math.cos(y*S.k*.55+.7);
   for(const v of vort){const qx=x-v.x,qy=y-v.y;s-=v.g*.0795775*Math.log(qx*qx+qy*qy+v.c*v.c)}
-  for(const d of discs){if(d===skip)continue;const qx=x-d.x,qy=y-d.y,a2=d.a*d.a;s-=a2*qy/(qx*qx+qy*qy+a2*.12)}
+  for(const d of discs){
+    if(d!==skip){const qx=x-d.x,qy=y-d.y,a2=d.a*d.a;s-=a2*(d.ux*qy-d.uy*qx)/(qx*qx+qy*qy+a2*.12)}
+    if(d!==skip)for(const v of d.ed){const qx=x-v.x,qy=y-v.y;s-=v.g*.0795775*Math.log(qx*qx+qy*qy+v.c*v.c)}}
   return s}
 function vel(x,y,skip){const h=1.5;
   const u=(psiAt(x,y+h,skip)-psiAt(x,y-h,skip))/(2*h), v=-(psiAt(x+h,y,skip)-psiAt(x-h,y,skip))/(2*h);
   return[u*S.Uv,v*S.Uv]}
 function vortZ(x,y,skip){const h=6,c=psiAt(x,y,skip);
   return-(psiAt(x+h,y,skip)+psiAt(x-h,y,skip)+psiAt(x,y+h,skip)+psiAt(x,y-h,skip)-4*c)/(h*h)*S.Uv}
-
-function shed(age){
-  shedSign=-shedSign;
-  vort.push({x0:S.cx+1.1*S.D,y:S.cy+(shedSign>0?-S.h/2:S.h/2),age,g:0,c:S.c0,sgn:shedSign});
-}
-function seedStreet(){
-  vort=[];shedSign=1;const half=S.T/2;
+function shed(age){shedSign=-shedSign;vort.push({x0:S.cx+1.1*S.D,y:S.cy+(shedSign>0?-S.h/2:S.h/2),age,g:0,c:S.c0,sgn:shedSign})}
+function seedStreet(){vort=[];shedSign=1;const half=S.T/2;
   for(let age=(W-S.cx)/(S.uvv*S.Uv)+S.T;age>0;age-=half){shed(age)}
-  nextShed=half;stepVort(0);
-}
+  nextShed=half;stepVort(0)}
 function stepVort(dt){
   for(const v of vort){v.age+=dt;
-    const ramp=Math.min(1,v.age/(.5*S.T));const sm=ramp*ramp*(3-2*ramp);
+    const ramp=Math.min(1,v.age/(.5*S.T)),sm=ramp*ramp*(3-2*ramp);
     v.x=v.x0+S.uvv*S.Uv*v.age;
     v.g=S.G*v.sgn*sm*Math.exp(-v.age/(14*S.T));
-    v.c=Math.sqrt(S.c0*S.c0+4*S.nu*v.age*.02)}
+    v.c=Math.sqrt(S.c0*S.c0+4*S.nu*v.age*.25)}
   vort=vort.filter(v=>v.x<W+S.l);
-  while(vort.length>MAXV)vort.shift();
-}
+  while(vort.length>Math.max(4,MAXV-2*MAXD))vort.shift()}
 
 /* ---------- mazes ---------- */
 const WORDS=['STRONG','SMART','BOLD','BRAVE','LIGHT','TRUE','KIND','FAST','SEEK','LEARN','GROW','BUILD'];
@@ -214,6 +276,7 @@ function buildMaze(n,k,ci,rand){
     if(ok.length===1&&ok[0]===exits[ci])return{n,cells,open,exits,ci,path,id,E};
   }
   return null}
+
 function makeCoin(x,y,a,word,ci,seedIn){
   const seed=seedIn||Math.floor(Math.random()*1e9),rand=rng(seed);
   const Red=S.Re*(2*a)/S.D, n=Math.min(9,5+Math.floor(4*Red/RE_C));
@@ -261,8 +324,10 @@ function makeCoin(x,y,a,word,ci,seedIn){
     else{if(i===0){pts.push([0,0]);continue}pts.push([Math.cos(ang(pi,pj))*mid(i),Math.sin(ang(pi,pj))*mid(i)]);arcTo(mid(i),ang(pi,pj),ang(i,j))}}
   const ea=ang(n,M.exits[ci]);pts.push([Math.cos(ea)*(rim+w*.6),Math.sin(ea)*(rim+w*.6)]);
   const letters=M.exits.map((j,q)=>({ch:word[q],ang:ang(n,j),ok:q===ci,love:LOVE[word]===word[q]&&q===ci}));
-  return{x,y,a,word,ci,seed,vx:S.Uv*.8,vy:0,th:Math.random()*6.28,ph:Math.random()*6.28,tex:cv,
-    pts:pts.map(p=>[p[0]/R,p[1]/R]),letters,lr:(rim+(R-rim)*.5)/R,sol:0,want:showAll,n,tau:.5*(a/40)**2+.15,solved:false,glow:0,wrong:0,hover:false}
+
+  return{x,y,a,word,ci,seed,vx:S.Uv*.8,vy:0,ux:0,uy:0,ed:[],shed:0,th:Math.random()*6.28,ph:Math.random()*6.28,pitch:0,tex:cv,
+    pts:pts.map(p=>[p[0]/R,p[1]/R]),letters,lr:(rim+(R-rim)*.5)/R,sol:0,want:showAll,n,
+    tau:.9*(a/40)**2+.35,solved:false,glow:0,wrong:0,hover:false,holdUntil:0,red:0}
 }
 function correctIndex(word){const L=LOVE[word];if(L)return word.indexOf(L);return Math.floor(Math.random()*word.length)}
 function freeSpot(a,fromLeft){
@@ -273,53 +338,92 @@ function freeSpot(a,fromLeft){
     return[x,y]}
   return[fromLeft?-a*2:Math.random()*W,Math.random()*H]}
 function seedDiscs(){discs=[];
-  const amin=Math.max(34,S.R*.17),amax=Math.max(40,S.R*.235);
-  const order=WORDS.slice().sort(()=>Math.random()-.5);
-  for(const word of order){const a=amin+Math.random()*(amax-amin),[x,y]=freeSpot(a,false);discs.push(makeCoin(x,y,a,word,correctIndex(word)))}
+  const amin=Math.max(30,S.R*.17),amax=Math.max(36,S.R*.235);
+  for(const word of WORDS.slice().sort(()=>Math.random()-.5)){const a=amin+Math.random()*(amax-amin),[x,y]=freeSpot(a,false);discs.push(makeCoin(x,y,a,word,correctIndex(word)))}
   updateCount()}
+const held=d=>d.solved||d.holdUntil>clock();
+function wake(d,dt){
+  /* slip velocity of the fluid past the coin, in units of the free stream */
+  const[u,v]=vel(d.x,d.y,d);
+  d.ux=(u-d.vx)/S.Uv;d.uy=(v-d.vy)/S.Uv;
+  const ur=Math.hypot(d.ux,d.uy);d.red=S.Re*(2*d.a/S.D)*ur;
+  d.ed=[];if(d.red<5||ur<1e-4)return;
+  const ex=d.ux/ur,ey=d.uy/ur,nx=-ey,ny=ex;
+  /* Föppl pair: bubble length L/2a ~ 0.05 Re_d, capped once shedding begins */
+  const L=2*d.a*Math.min(.05*d.red,2.35), G0=1.25*d.a*ur*Math.min(1,(d.red-5)/22);
+  let osc=0;
+  if(d.red>47){const st=.2175-5.1064/d.red;d.shed+=2*Math.PI*st*ur*S.Uv/(2*d.a)*dt;osc=Math.min(1,(d.red-47)/30)*.75}
+  const sn=Math.sin(d.shed);
+  for(const sg of[1,-1]){
+    const lat=sg*(.58*d.a+.08*L)+osc*sn*.3*d.a, dist=d.a+.45*L;
+    d.ed.push({x:d.x+ex*dist+nx*lat,y:d.y+ey*dist+ny*lat,g:-sg*G0*(1+sg*osc*sn),c:Math.max(6,.38*d.a)})}
+}
 function stepDiscs(dt){
+  const now=clock();
+  for(const d of discs)wake(d,dt);
   for(const d of discs){
-    let[u,v]=vel(d.x,d.y,d);if(d.hover){u*=.18;v*=.18}
-    const k=Math.min(1,dt/(d.hover?.25:d.tau));
-    d.vx+=(u-d.vx)*k;d.vy+=(v-d.vy)*k;
-    for(const e of discs){if(e===d)continue;const dx=d.x-e.x,dy=d.y-e.y,dd=Math.hypot(dx,dy),m=d.a+e.a+8;
-      if(dd<m&&dd>0){const f=(m-dd)/m*S.Uv*.9;d.vx+=dx/dd*f*dt*4;d.vy+=dy/dd*f*dt*4}}
-    d.x+=d.vx*dt;d.y+=d.vy*dt;
-    const dx=d.x-S.cx,dy=d.y-S.cy,dd=Math.hypot(dx,dy),m=S.Rc+d.a+6;
-    if(dd<m){d.x=S.cx+dx/dd*m;d.y=S.cy+dy/dd*m;const vn=(d.vx*dx+d.vy*dy)/dd;if(vn<0){d.vx-=vn*dx/dd;d.vy-=vn*dy/dd}}
-    const w=vortZ(d.x,d.y,d);d.th+=.5*w*dt*(d.hover?.2:1);
-    d.ph+=2*Math.PI*(S.St*S.Uv/S.D)*dt*(1+Math.min(1.5,Math.abs(w)*.4))*(d.hover?.2:1);
-    d.pitch=.5*Math.sin(d.ph)*Math.min(1,.25+Math.abs(w)*.6)*(d.hover?.4:1);
-    if(d.y<-d.a*2)d.y+=H+d.a*4;if(d.y>H+d.a*2)d.y-=H+d.a*4;
-    if(d.x>W+d.a*2){const[x,y]=freeSpot(d.a,true);d.x=x;d.y=y}
+    const H0=held(d);
+    if(H0){d.vx=0;d.vy=0;d.pitch*=Math.max(0,1-dt*6)}
+    else{
+      let[u,v]=vel(d.x,d.y,d);if(d.hover){u*=.25;v*=.25}
+      const k=Math.min(1,dt/(d.hover?.25:d.tau));
+      d.vx+=(u-d.vx)*k;d.vy+=(v-d.vy)*k;
+      for(const e of discs){if(e===d)continue;const dx=d.x-e.x,dy=d.y-e.y,dd=Math.hypot(dx,dy),m=d.a+e.a+8;
+        if(dd<m&&dd>0){const f=(m-dd)/m*S.Uv*(held(e)?1.6:.9);d.vx+=dx/dd*f*dt*4;d.vy+=dy/dd*f*dt*4}}
+      d.x+=d.vx*dt;d.y+=d.vy*dt;
+      const dx=d.x-S.cx,dy=d.y-S.cy,dd=Math.hypot(dx,dy),m=S.Rc+d.a+6;
+      if(dd<m){d.x=S.cx+dx/dd*m;d.y=S.cy+dy/dd*m;const vn=(d.vx*dx+d.vy*dy)/dd;if(vn<0){d.vx-=vn*dx/dd;d.vy-=vn*dy/dd}}
+      const w=vortZ(d.x,d.y,d),f=d.hover?.2:1;
+      d.th+=.5*w*dt*f;
+      d.ph+=2*Math.PI*(S.St*S.Uv/S.D)*dt*(1+Math.min(1.5,Math.abs(w)*.4))*f;
+      d.pitch=.5*Math.sin(d.ph)*Math.min(1,.25+Math.abs(w)*.6)*(d.hover?.4:1);
+      if(d.y<-d.a*2)d.y+=H+d.a*4;if(d.y>H+d.a*2)d.y-=H+d.a*4;
+      if(d.x>W+d.a*2){const[x,y]=freeSpot(d.a,true);d.x=x;d.y=y}}
     d.sol+=((d.want?1:0)-d.sol)*Math.min(1,dt*1.6);
     if(d.solved)d.glow=Math.min(1,d.glow+dt*1.2);
     if(d.wrong>0)d.wrong=Math.max(0,d.wrong-dt*2)}
   if(loveMode)loveT+=dt;
 }
-function updateCount(){const n=discs.filter(d=>d.solved).length;countEl.textContent=`${n} of ${discs.length} solved`;
-  if(n===discs.length&&!loveMode){loveMode=true;loveT=0;countEl.textContent='All solved. Look for LOVE.'}}
+function updateCount(){const n=discs.filter(d=>d.solved).length;
+  const msg=n===discs.length?'All twelve solved. Look to the halo.':`${n} of ${discs.length} coins solved. Touch a coin to hold it.`;
+  countEl.textContent=msg;hintEl.textContent=msg;
+  if(n===discs.length&&!loveMode){loveMode=true;loveT=0}}
 
 /* ---------- drawing ---------- */
-const vbuf=new Float32Array(MAXV*4),dbuf=new Float32Array(MAXD*4);
+const vbuf=new Float32Array(MAXV*4),dbuf=new Float32Array(MAXD*8);
+const toScreen=(x,y)=>[x,H-y];
 function letterPos(d,L){const cp=Math.cos(d.pitch||0),r=d.lr*d.a,lx=Math.cos(L.ang)*r,ly=Math.sin(L.ang)*r*cp,c=Math.cos(-d.th),s=Math.sin(-d.th);
   return[d.x+lx*c-ly*s,(H-d.y)+lx*s+ly*c]}
+function imgToScreen(ix,iy){const k=S.R/IMG.r;return[S.cx+(ix-IMG.cx)*k,(H-S.cy)+(iy-IMG.cy)*k]}
+function topoState(){const w=viewT<TOPO_LIFE?1:Math.max(0,1-(viewT-TOPO_LIFE)/TOPO_WASH);
+  const wash=viewT<TOPO_LIFE?0:Math.pow((viewT-TOPO_LIFE)/TOPO_WASH,1.6)*.55;return{w,wash,live:viewT<TOPO_LIFE}}
+function peakPos(P){return[P.bx+S.box*.5,(H-P.by)-S.box*.5]}
 function render(){
-  if(!g)return;
+  if(!g||!S.R)return;
   g.viewport(0,0,gl.width,gl.height);
-  const k=dprG;
+  const k=dprG,ts=topoState();
   g.uniform2f(U.uC,S.cx*k,S.cy*k);g.uniform1f(U.uR,S.R*k);g.uniform1f(U.uB,S.B*k);g.uniform1f(U.uRc,S.Rc*k);
-  g.uniform1f(U.uSp,S.sp*k);g.uniform1f(U.uT,t);g.uniform1f(U.uDim,imgReady?1:.0);
-  g.uniform3f(U.uSw,S.A*k,S.k/k,S.om);
-  vbuf.fill(0);vort.forEach((v,i)=>{vbuf.set([v.x*k,v.y*k,v.g*k,v.c*k],i*4)});
-  dbuf.fill(0);discs.forEach((d,i)=>{dbuf.set([d.x*k,d.y*k,d.a*k*Math.max(.55,Math.cos(d.pitch||0)),0],i*4)});
-  g.uniform4fv(U.uV,vbuf);g.uniform1i(U.uNV,vort.length);g.uniform4fv(U.uD,dbuf);g.uniform1i(U.uND,discs.length);
-  g.uniform2f(U.uImgC,IMG.cx,IMG.cy);g.uniform2f(U.uImgSize,IMG.w,IMG.h);g.uniform1f(U.uImgR,IMG.r);g.uniform1i(U.uImg,0);
+  g.uniform1f(U.uSp,S.sp*k);g.uniform1f(U.uHw,S.hw*k);g.uniform1f(U.uT,t);g.uniform1f(U.uDim,imgReady?1:0);g.uniform1f(U.uG0,2*S.G/(S.c0*S.c0*k));
+  g.uniform3f(U.uSw,S.A*k,S.k/k,S.om);g.uniform1f(U.uU,S.Uv*k);
+  const all=vort.slice();for(const d of discs)for(const v of d.ed)all.push(v);
+  const nv=Math.min(all.length,MAXV);
+  vbuf.fill(0);for(let i=0;i<nv;i++){const v=all[i];vbuf.set([v.x*k,v.y*k,v.g*k,v.c*k],i*4)}
+  dbuf.fill(0);discs.forEach((d,i)=>{if(i<MAXD){dbuf.set([d.x*k,d.y*k,d.a*k*Math.max(.55,Math.cos(d.pitch||0)),0,d.ux,d.uy,0,0],i*8)}});
+  g.uniform4fv(U.uV,vbuf);g.uniform1i(U.uNV,nv);g.uniform4fv(U.uD,dbuf);g.uniform1i(U.uND,Math.min(discs.length,MAXD));
+  g.uniform2f(U.uImgC,IMG.cx,IMG.cy);g.uniform2f(U.uImgSize,IMG.w,IMG.h);g.uniform1f(U.uImgR,IMG.r);
+  g.uniform1i(U.uImg,0);g.uniform1i(U.uTA,1);g.uniform1i(U.uTB,2);
+  const[A,B]=PEAKS;
+  g.uniform4f(U.uBoxA,A.bx*k,A.by*k,S.box*k,ts.w);g.uniform4f(U.uBoxB,B.bx*k,B.by*k,S.box*k,ts.w);
+  g.uniform3f(U.uLv,A.levels,ts.wash,B.levels);
   g.drawArrays(g.TRIANGLE_STRIP,0,4);
   ctx.setTransform(dprC,0,0,dprC,0,0);ctx.clearRect(0,0,W,H);
-  const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0;
+  drawPeaks(ts);drawHalo();
+  const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0,now=clock();
   for(const d of discs){const y=H-d.y,cp=Math.cos(d.pitch||0),sp=Math.sin(d.pitch||0);
-    ctx.save();ctx.translate(d.x,y);ctx.rotate(-d.th);ctx.scale(1,cp);
+    ctx.save();ctx.translate(d.x,y);
+    const rem=d.solved?0:d.holdUntil-now;
+    if(rem>0){ctx.beginPath();ctx.arc(0,0,d.a+5,-Math.PI/2,-Math.PI/2+2*Math.PI*rem/HOLD);ctx.strokeStyle='rgba(214,178,94,.75)';ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke()}
+    ctx.rotate(-d.th);ctx.scale(1,cp);
     if(d.glow>0){ctx.save();ctx.shadowColor=`rgba(255,205,110,${.85*d.glow})`;ctx.shadowBlur=d.a*.9*d.glow;
       ctx.beginPath();ctx.arc(0,0,d.a*.98,0,7);ctx.fillStyle='rgba(200,160,70,1)';ctx.fill();ctx.restore()}
     ctx.save();ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=d.a*.45;ctx.shadowOffsetX=d.a*.12;ctx.shadowOffsetY=d.a*.2+sp*d.a*.15;
@@ -334,47 +438,91 @@ function render(){
       ctx.lineJoin='round';ctx.lineCap='round';
       ctx.strokeStyle=`rgba(181,83,47,${.9*Math.min(1,d.sol*1.5)})`;ctx.lineWidth=Math.max(1.6,d.a*.05);ctx.stroke()}
     ctx.restore();
-    /* letters stay upright so they read at a glance */
     const fs=Math.max(11,d.a*.23);ctx.font=`700 ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';ctx.textBaseline='middle';
     for(const L of d.letters){const[lx,ly]=letterPos(d,L);
-      const hit=d.solved&&L.ok;
-      if(hit){const lv=loveMode&&L.love?pulse:0;
+      if(d.solved&&L.ok){const lv=loveMode&&L.love?pulse:0;
         ctx.save();ctx.shadowColor=`rgba(232,120,70,${.7+.3*lv})`;ctx.shadowBlur=fs*(.6+1.4*lv);
-        ctx.lineWidth=Math.max(1,fs*.09);ctx.strokeStyle='rgba(70,22,8,.85)';ctx.strokeText(L.ch,lx,ly);ctx.fillStyle=lv>0?`rgb(${181+60*lv},${83+50*lv},${47+30*lv})`:TERRA;ctx.fillText(L.ch,lx,ly);
+        ctx.lineWidth=Math.max(1,fs*.09);ctx.strokeStyle='rgba(70,22,8,.85)';ctx.strokeText(L.ch,lx,ly);
+        ctx.fillStyle=lv>0?`rgb(${181+60*lv},${83+50*lv},${47+30*lv})`:TERRA;ctx.fillText(L.ch,lx,ly);
         ctx.shadowBlur=0;ctx.fillStyle=`rgba(255,225,190,${.35+.4*lv})`;ctx.fillText(L.ch,lx-.4,ly-.5);ctx.restore()}
       else{ctx.fillStyle='rgba(255,238,190,.55)';ctx.fillText(L.ch,lx+.6,ly+.7);
         ctx.fillStyle=d.wrong>0&&L===d.wrongL?`rgba(120,30,20,${.6+.4*d.wrong})`:GROOVE;ctx.fillText(L.ch,lx,ly)}}
   }
 }
+function drawPeaks(ts){
+  if(!ts.live)return;
+  const fade=Math.min(1,viewT/2)*Math.min(1,(TOPO_LIFE-viewT)/3);
+  const fs=Math.max(11,Math.min(14,S.box*.045));
+  for(const P of PEAKS){const[x,y]=peakPos(P);
+    ctx.save();ctx.globalAlpha=fade;
+    ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+5.5,y+4);ctx.lineTo(x-5.5,y+4);ctx.closePath();
+    ctx.shadowColor='rgba(255,205,110,.8)';ctx.shadowBlur=8;ctx.fillStyle='#d6b25e';ctx.fill();ctx.shadowBlur=0;
+    ctx.font=`italic ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';
+    const label=`${P.name}, ${P.elev}`,tw=ctx.measureText(label).width,lx=Math.min(Math.max(x,tw/2+6),W-tw/2-6);
+    const ly=P.corner==='br'?y-10:y+9;ctx.textBaseline=P.corner==='br'?'bottom':'top';
+    ctx.fillStyle='rgba(8,9,12,.85)';ctx.fillText(label,lx+.8,ly+.8);
+    ctx.fillStyle='#e8d6a6';ctx.fillText(label,lx,ly);ctx.restore()}
+}
+/* LOVE on the halo: each letter glows as its coin is solved, then settles into embossed gold */
+const HALO={L:160,O:122,V:58,E:20};
+function drawHalo(){
+  const k=S.R/IMG.r,fs=IMG.hr*.2*k,now=clock();
+  ctx.font=`700 ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const ch of'LOVE'){if(haloT[ch]==null)continue;
+    const age=now-haloT[ch],ang=HALO[ch]*Math.PI/180,r=IMG.hr*.8;
+    const[x,y]=imgToScreen(IMG.hx+Math.cos(ang)*r,IMG.hy-Math.sin(ang)*r);
+    const rot=Math.PI/2-ang;
+    const glow=Math.max(0,1-age/2.2),settle=Math.min(1,age/2.2);
+    const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0;
+    ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=Math.min(1,age*2);
+    if(glow>0||pulse>0){ctx.shadowColor=`rgba(232,120,70,${Math.max(glow,pulse*.55)})`;ctx.shadowBlur=fs*(.5+1.3*Math.max(glow,pulse*.6));
+      ctx.fillStyle=`rgba(240,150,95,${glow*.9})`;ctx.fillText(ch,0,0);ctx.shadowBlur=0}
+    ctx.globalAlpha=Math.min(1,age*2)*settle;
+    ctx.fillStyle='rgba(255,240,200,.7)';ctx.fillText(ch,-.8,-.8);
+    ctx.fillStyle='rgba(50,32,10,.85)';ctx.fillText(ch,.9,.9);
+    ctx.fillStyle='rgb(176,134,58)';ctx.fillText(ch,0,0);
+    ctx.restore()}
+}
 function frame(now){
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+  if(document.visibilityState==='visible')viewT+=dt;
   if(!paused){t+=dt;nextShed-=dt;while(nextShed<=0){shed(0);nextShed+=S.T/2}stepVort(dt);stepDiscs(dt)}
   render();
-  if(!paused||loveMode)requestAnimationFrame(frame);
+  requestAnimationFrame(frame);
 }
 function resize(){
   W=innerWidth;H=innerHeight;dprG=Math.min(devicePixelRatio||1,1.5);dprC=Math.min(devicePixelRatio||1,2);
   gl.width=Math.round(W*dprG);gl.height=Math.round(H*dprG);fx.width=Math.round(W*dprC);fx.height=Math.round(H*dprC);
   geom();seedStreet();
-  if(!discs.length)seedDiscs();else for(const d of discs){const n=makeCoin(Math.min(d.x,W),Math.min(d.y,H),d.a,d.word,d.ci,d.seed);Object.assign(n,{solved:d.solved,glow:d.glow,want:d.want,sol:d.sol});Object.assign(d,n)}
-  for(let i=0;i<3;i++)stepDiscs(.016);render();
+  if(!discs.length)seedDiscs();else for(const d of discs){const n=makeCoin(Math.min(d.x,W),Math.min(d.y,H),d.a,d.word,d.ci,d.seed);Object.assign(n,{solved:d.solved,glow:d.glow,want:d.want,sol:d.sol,holdUntil:d.holdUntil});Object.assign(d,n)}
+  stepDiscs(.016);render();
 }
-/* physics uses y up; canvas events give y down */
-function pick(e){const r=fx.getBoundingClientRect(),x=e.clientX-r.left,yc=e.clientY-r.top;
-  for(const d of discs){for(const L of d.letters){const[lx,ly]=letterPos(d,L);if(Math.hypot(lx-x,ly-yc)<Math.max(11,d.a*.17))return{d,L}}}
-  const d=discs.find(d=>Math.hypot(d.x-x,(H-d.y)-yc)<d.a*1.05);return d?{d}:null}
-fx.addEventListener('pointermove',e=>{const p=pick(e);for(const d of discs)d.hover=!!p&&p.d===d;fx.style.cursor=p&&p.L&&!p.d.solved?'pointer':'default'});
+/* ---------- input ---------- */
+function pick(x,yc){
+  for(const d of discs){for(const L of d.letters){const[lx,ly]=letterPos(d,L);if(Math.hypot(lx-x,ly-yc)<Math.max(12,d.a*.17))return{d,L}}}
+  const d=discs.find(d=>Math.hypot(d.x-x,(H-d.y)-yc)<d.a*1.08);if(d)return{d};
+  if(topoState().live)for(const P of PEAKS){const[px,py]=peakPos(P);if(Math.hypot(px-x,py-yc)<26)return{peak:P}}
+  if(Math.hypot(x-S.cx,yc-(H-S.cy))<S.R)return{home:true};
+  return null}
+const pt=e=>{const r=fx.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+fx.addEventListener('pointermove',e=>{const p=pick(...pt(e));for(const d of discs)d.hover=!!p&&p.d===d;
+  fx.style.cursor=p&&(p.L&&!p.d.solved||p.peak||p.home||p.d)?'pointer':'default';
+  fx.title=p&&p.home?'Return home':p&&p.peak?`${p.peak.name} on AllTrails`:''});
 fx.addEventListener('pointerleave',()=>{for(const d of discs)d.hover=false});
-fx.addEventListener('click',e=>{const p=pick(e);if(!p||!p.L||p.d.solved)return;
-  if(p.L.ok){p.d.solved=true;updateCount()}else{p.d.wrong=1;p.d.wrongL=p.L}
-  if(paused){p.d.glow=p.d.solved?1:0;render();if(loveMode)requestAnimationFrame(frame)}});
-btnAll.addEventListener('click',()=>{showAll=!showAll;btnAll.textContent=showAll?'Hide solutions':'Show all solutions';for(const d of discs){d.want=showAll;if(paused)d.sol=showAll?1:0}if(paused)render()});
-btnPause.addEventListener('click',()=>{paused=!paused;btnPause.textContent=paused?'Play':'Pause';if(!paused){last=0;requestAnimationFrame(frame)}});
-reIn.addEventListener('input',()=>{reOut.textContent=reIn.value;geom();seedStreet();for(const d of discs){const n=makeCoin(d.x,d.y,d.a,d.word,d.ci);Object.assign(n,{vx:d.vx,vy:d.vy,want:d.want,sol:d.sol,solved:d.solved,glow:d.glow});Object.assign(d,n)}render()});
+fx.addEventListener('pointerdown',e=>{const p=pick(...pt(e));if(p&&p.d&&!p.d.solved){p.d.holdUntil=clock()+HOLD;p.d.vx=p.d.vy=0}});
+fx.addEventListener('click',e=>{const p=pick(...pt(e));if(!p)return;
+  if(p.home){if(HOME.startsWith('http'))window.open(HOME,'_blank','noopener');else location.href=HOME;return}
+  if(p.peak){window.open(p.peak.url,'_blank','noopener');return}
+  if(!p.L||p.d.solved)return;
+  if(p.L.ok){p.d.solved=true;const ch=LOVE[p.d.word];if(ch)haloT[ch]=clock();updateCount()}else{p.d.wrong=1;p.d.wrongL=p.L}});
+keyBtn.addEventListener('click',()=>{const o=card.classList.toggle('open');keyBtn.setAttribute('aria-expanded',o)});
+btnAll.addEventListener('click',()=>{showAll=!showAll;btnAll.textContent=showAll?'Hide solutions':'Show all solutions';for(const d of discs){d.want=showAll;if(paused)d.sol=showAll?1:0}});
+btnPause.addEventListener('click',()=>{paused=!paused;btnPause.textContent=paused?'Play':'Pause'});
+reIn.addEventListener('input',()=>{reOut.textContent=reIn.value;geom();seedStreet();for(const d of discs){const n=makeCoin(d.x,d.y,d.a,d.word,d.ci);Object.assign(n,{vx:d.vx,vy:d.vy,want:d.want,sol:d.sol,solved:d.solved,glow:d.glow,holdUntil:d.holdUntil});Object.assign(d,n)}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(resize,150)});
 if(reduce)btnPause.textContent='Play';
-window.__flow={get discs(){return discs},letterPos,get loveMode(){return loveMode}};
-const leaf=new Image();leaf.onload=()=>{leafImg=leaf;resize();if(!paused)requestAnimationFrame(frame)};leaf.src='leaf.jpg';
+window.__flow={get discs(){return discs},letterPos,get loveMode(){return loveMode},peakPos,PEAKS,get S(){return S},setView(v){viewT=v}};
+const leaf=new Image();leaf.onload=()=>{leafImg=leaf;resize();requestAnimationFrame(frame)};leaf.src='leaf.jpg';
 }
 </script>
 </body>
