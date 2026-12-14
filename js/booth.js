@@ -1,5 +1,5 @@
 /* Floor booth: a glass geodesic of twenty faces, each face a playlist.
-   It floats and turns in the lights. Touch a face and it holds still while that playlist opens;
+   It floats and turns in the lights, and turns to other sides as the cursor moves left or right (or a finger drags across). Touch a face and it holds still while that playlist opens;
    touch anywhere else and it floats and turns again.
    Today's twenty come from the master list in assets/data/playlists.json: face i shows
    master[(i + day) % length], so every face moves one playlist ahead each day.
@@ -33,6 +33,7 @@
   var HUE = F.map(function (_, n) { return (n * 137.5) % 360; });
 
   var W = 0, H = 0, dpr = 1, R = 0, cxp = 0, cyp = 0;
+  var yaw = 0, yawTarget = 0, lastX = null, dragged = 0, over = false;
   var rot = 0, spin = 1, spinTarget = 1, last = 0, selected = -1, hover = -1, hitFaces = [];
 
   function size() {
@@ -43,11 +44,13 @@
     R = Math.min(W, H) * 0.5; cxp = W / 2; cyp = H / 2;
   }
 
-  function project(t) {
-    var a = t * 0.23, b = t * 0.17 + 0.35;
+  var STAND = Math.atan2(P, 1);   /* stand it on a vertex, so every face can be turned to the front */
+  function project(a) {
+    var b = 0.25, cs = Math.cos(STAND), sn = Math.sin(STAND);
     return V.map(function (v) {
-      var x = v[0] * Math.cos(a) + v[2] * Math.sin(a), z = -v[0] * Math.sin(a) + v[2] * Math.cos(a);
-      var y = v[1] * Math.cos(b) - z * Math.sin(b), z2 = v[1] * Math.sin(b) + z * Math.cos(b);
+      var vy = v[1] * cs + v[2] * sn, vz = -v[1] * sn + v[2] * cs;
+      var x = v[0] * Math.cos(a) + vz * Math.sin(a), z = -v[0] * Math.sin(a) + vz * Math.cos(a);
+      var y = vy * Math.cos(b) - z * Math.sin(b), z2 = vy * Math.sin(b) + z * Math.cos(b);
       return [x, y, z2];
     });
   }
@@ -55,9 +58,10 @@
   function draw(ms) {
     var t = ms / 1000, dt = last ? Math.min(0.05, t - last) : 0; last = t;
     spin += (spinTarget - spin) * Math.min(1, dt * 4);
-    rot += dt * spin;
+    if (!over) yawTarget += dt * spin * 0.23;   /* slow idle turn, sideways only */
+    yaw = still ? yawTarget : yaw + (yawTarget - yaw) * Math.min(1, dt * 10);
     var bob = Math.sin(t * 0.7) * R * 0.035;
-    var pts = project(rot), s = R * 0.66 / 1.9, cy = cyp + bob;
+    var pts = project(yaw), s = R * 0.66 / 1.9, cy = cyp + bob;
     function scr(p) { var k = 4.5 / (4.5 + p[2]); return [cxp + p[0] * s * k * 1.0, cy + p[1] * s * k * 1.0]; }
     ctx.clearRect(0, 0, W, H);
 
@@ -124,8 +128,20 @@
     for (var i = hitFaces.length - 1; i >= 0; i--) if (inTri(x, y, hitFaces[i].s)) return hitFaces[i].n;   /* nearest first */
     return -1;
   }
+  /* left and right movement turns the solid; up and down does nothing. It holds still while a playlist is open. */
+  function turn(e) {
+    var dx = lastX === null ? 0 : e.clientX - lastX; lastX = e.clientX;
+    dragged += Math.abs(dx);
+    if (selected < 0 && W) yawTarget -= dx * (2 * Math.PI / W);
+  }
+  cv.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") { over = true; lastX = e.clientX; } });
+  cv.addEventListener("pointerdown", function (e) { lastX = e.clientX; dragged = 0; if (e.pointerType === "touch") over = true; });
+  cv.addEventListener("pointerup", function (e) { if (e.pointerType === "touch") { over = false; lastX = null; } });
+  cv.addEventListener("pointercancel", function () { over = false; lastX = null; });
   cv.addEventListener("pointermove", function (e) {
-    if (e.pointerType === "touch") return;
+    turn(e);
+    if (e.pointerType === "touch") { if (still) draw(8000); return; }
+    over = true;
     hover = faceAt(e); cv.style.cursor = hover >= 0 ? "pointer" : "default";
     if (hover >= 0 && picks[hover]) {
       var r = wrap.getBoundingClientRect();
@@ -134,8 +150,9 @@
     } else tip.hidden = true;
     if (still) draw(8000);
   });
-  cv.addEventListener("pointerleave", function () { hover = -1; tip.hidden = true; });
+  cv.addEventListener("pointerleave", function () { hover = -1; tip.hidden = true; over = false; lastX = null; });
   cv.addEventListener("click", function (e) {
+    if (dragged > 12 && e.pointerType === "touch") { dragged = 0; return; }   /* that was a swipe, not a tap */
     var n = faceAt(e);
     if (n >= 0) { e.stopPropagation(); open(n); } else close();
   });
