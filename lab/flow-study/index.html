@@ -11,7 +11,7 @@
 html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
 body{font:15px/1.5 "Times New Roman",Times,serif;color:var(--ink)}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
-#fx{cursor:default;touch-action:manipulation}
+#fx{cursor:default;touch-action:none}
 #key{position:fixed;left:14px;bottom:14px;width:48px;height:48px;border-radius:50%;padding:0;border:none;cursor:pointer;
   background:#b8913f url(leaf.jpg) center/180% no-repeat;
   box-shadow:inset 2px 2px 3px rgba(255,244,205,.55),inset -3px -3px 5px rgba(60,38,8,.6),0 3px 8px rgba(0,0,0,.6);display:grid;place-items:center}
@@ -62,7 +62,7 @@ button.b:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline
 </div>
 <div id="card" role="region" aria-label="Key">
   <h1>Key</h1>
-  <p>Each coin spells a word around its rim. Touch a coin to hold it still for seven seconds, trace its maze from the center to the one opening that truly gets out, and click that letter. A solved coin stays where it is. Touch the portrait to return home. The clock beside the key runs while the page is open; touch it to see the fastest times, kept in this browser.</p>
+  <p>Each coin spells a word around its rim. Touch a coin to hold it still for seven seconds, trace its maze from the center to the one opening that truly gets out, and click that letter. A solved coin stays where it is. Some solved letters are placed for you on the halo; drag each of the others down to the gold space where it belongs, and a letter used rightly turns bold black. Touch the portrait to return home. The clock beside the key runs while the page is open; touch it to see the fastest times, kept in this browser.</p>
   <p id="count"></p>
   <label for="re">Reynolds number <input id="re" type="range" min="50" max="189" step="1" value="180"> <output id="reOut">180</output></label>
   <div class="row"><button class="b" id="all" type="button">Show all solutions</button><button class="b" id="pause" type="button">Pause</button></div>
@@ -87,7 +87,7 @@ const btnAll=document.getElementById('all'), btnPause=document.getElementById('p
 const keyBtn=document.getElementById('key'), card=document.getElementById('card'), hintEl=document.getElementById('hint');
 const board=document.getElementById('board'),hCount=document.getElementById('hcount'),hClock=document.getElementById('hclock'),hBest=document.getElementById('hbest'),finishF=document.getElementById('finish'),fName=document.getElementById('fname'),fTime=document.getElementById('ftime'),timesEl=document.getElementById('times'),noTimes=document.getElementById('notimes');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RE_C=190, MAXD=13, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
+const RE_C=190, MAXD=14, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
 let MAXV=40;
 let W=0,H=0,dprG=1,dprC=1,S={},vort=[],discs=[],t=0,paused=reduce,showAll=false,last=0,nextShed=0,shedSign=1,viewT=0,haloT={};
 /* home: an optional <meta name="flow-home"> wins; served at lab/flow-study/ it is the site's own homepage; otherwise a same-site referrer, then the public site */
@@ -262,10 +262,12 @@ function stepVort(dt){
   while(vort.length>Math.max(4,MAXV-2*MAXD))vort.shift()}
 
 /* ---------- mazes ---------- */
-const ORDER=['TRUE','LIGHT','BOLD','BUILD','SMART','STRONG','FAST','GROW','HOPE','KIND','LEARN','BRAVE','SEEK'];
+const ORDER=['TRUE','LIGHT','BOLD','BUILD','SMART','STRONG','FAST','GROW','NOBLE','KIND','HOPE','LEARN','BRAVE','SEEK'];
 const WORDS=ORDER;
 const LOVE={LEARN:'L',HOPE:'O',BRAVE:'V',SEEK:'E'};
-const ANS=[0,3,1,1,2,2,3,0,1,3,0,3,1];
+const ANS=[0,3,1,1,2,2,3,0,1,3,1,0,3,1];
+/* the first ten coins fill the ten gold spaces at the bottom; the last four are used for the halo by the game */
+const SL=ORDER.slice(0,10).map((w,i)=>w[ANS[i]]),slotFill=Array(10).fill(null);
 const TERRA='#b5532f', GROOVE='rgb(81,57,28)';
 let leafImg=null,loveMode=false,loveT=0;
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -359,7 +361,7 @@ function makeCoin(x,y,a,word,ci,seedIn){
 
   return{x,y,a,word,ci,seed,vx:S.Uv*.8,vy:0,ux:0,uy:0,ed:[],shed:0,th:Math.random()*6.28,ph:Math.random()*6.28,pitch:0,tex:cv,
     pts:pts.map(p=>[p[0]/R,p[1]/R]),letters,lr:(rim+(R-rim)*.5)/R,sol:0,want:showAll,n,
-    tau:.9*(a/40)**2+.35,solved:false,glow:0,wrong:0,hover:false,holdUntil:0,red:0}
+    tau:.9*(a/40)**2+.35,solved:false,glow:0,wrong:0,hover:false,holdUntil:0,red:0,used:false,usedAt:0,dragging:false,glide:null}
 }
 function correctIndex(word){return ANS[ORDER.indexOf(word)]}
 function freeSpot(a,fromLeft){
@@ -415,6 +417,7 @@ function stepDiscs(dt){
   const now=clock();
   for(const d of discs)wake(d,dt);
   for(const d of discs){
+    if(d.glide){const g=d.glide,k=Math.min(1,dt*7);d.x+=(g.x-d.x)*k;d.y+=(g.y-d.y)*k;if(Math.hypot(g.x-d.x,g.y-d.y)<1){d.x=g.x;d.y=g.y;d.glide=null}}
     const H0=held(d);
     if(H0){d.vx=0;d.vy=0;d.pitch*=Math.max(0,1-dt*6)}
     else{
@@ -445,15 +448,16 @@ function stepDiscs(dt){
     if(d.wrong>0)d.wrong=Math.max(0,d.wrong-dt*2)}
   if(loveMode)loveT+=dt;
 }
-function updateCount(){const n=discs.filter(d=>d.solved).length;
-  const msg=n===discs.length?`All ${discs.length} solved. Look to the halo.`:`${n} of ${discs.length} coins solved. Touch a coin to hold it.`;
+function updateCount(){const n=discs.filter(d=>d.solved).length,placed=slotFill.filter(Boolean).length;
+  const done=n===discs.length&&placed===SL.length;
+  const msg=done?`All ${discs.length} solved. Look to the halo.`:n===discs.length?'Every maze is solved. Drag each coin still showing a terracotta letter down to its gold space.':`${n} of ${discs.length} coins solved. Touch a coin to hold it${n?'; drag a solved coin to its gold space below':''}.`;
   countEl.textContent=msg;hCount.textContent=`${n} of ${discs.length} solved`;if(W)uiRects();
-  if(n===discs.length&&!loveMode){loveMode=true;loveT=0;finished=true;finalT=playT;openFinish()}}
+  if(done&&!loveMode){loveMode=true;loveT=0;finished=true;finalT=playT;openFinish()}}
 /* ---------- clock and fastest times ---------- */
 let playT=0,finished=false,finalT=0,shownSec=-1,memTimes=[];
 const fmt=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(sec).padStart(2,'0')};
-function loadTimes(){try{return JSON.parse(localStorage.getItem('flowCoins.times')||'[]')}catch(e){return memTimes}}
-function saveTimes(a){memTimes=a;try{localStorage.setItem('flowCoins.times',JSON.stringify(a))}catch(e){}}
+function loadTimes(){try{return JSON.parse(localStorage.getItem('flowCoins.times.v2')||'[]')}catch(e){return memTimes}}
+function saveTimes(a){memTimes=a;try{localStorage.setItem('flowCoins.times.v2',JSON.stringify(a))}catch(e){}}
 function renderTimes(){const a=loadTimes();timesEl.textContent='';
   a.slice(0,5).forEach((r,i)=>{const li=document.createElement('li'),n=document.createElement('span'),v=document.createElement('span');n.textContent=`${i+1}. ${r.name}`;v.textContent=fmt(r.t);li.append(n,v);timesEl.append(li)});
   noTimes.style.display=a.length?'none':'block';hBest.textContent=a.length?` \u00b7 best ${fmt(a[0].t)}`:'';if(W)uiRects()}
@@ -493,9 +497,9 @@ function render(){
   g.uniform3f(U.uLv,A.levels,ts.wash,B.levels);g.uniform2f(U.uE0,A.e0,B.e0);
   g.drawArrays(g.TRIANGLE_STRIP,0,4);
   ctx.setTransform(dprC,0,0,dprC,0,0);ctx.clearRect(0,0,W,H);
-  drawPeaks(ts);drawHalo();drawSlots();
+  drawPeaks(ts);drawHalo();
   const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0,now=clock();
-  for(const d of discs){const y=H-d.y,cp=Math.cos(d.pitch||0),sp=Math.sin(d.pitch||0);
+  for(const d of discs.slice().sort((a,b)=>(a.dragging?1:0)-(b.dragging?1:0))){const y=H-d.y,cp=Math.cos(d.pitch||0),sp=Math.sin(d.pitch||0);
     ctx.save();ctx.translate(d.x,y);
     const rem=d.solved?0:d.holdUntil-now;
     if(rem>0){ctx.beginPath();ctx.arc(0,0,d.a+5,-Math.PI/2,-Math.PI/2+2*Math.PI*rem/HOLD);ctx.strokeStyle='rgba(214,178,94,.75)';ctx.lineWidth=2;ctx.lineCap='round';ctx.stroke()}
@@ -516,14 +520,17 @@ function render(){
     ctx.restore();
     const fs=Math.max(11,d.a*.23);ctx.font=`700 ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';ctx.textBaseline='middle';
     for(const L of d.letters){const[lx,ly]=letterPos(d,L);
-      if(d.solved&&L.ok){const lv=loveMode&&L.love?pulse:0;
-        ctx.save();ctx.shadowColor=`rgba(232,120,70,${.7+.3*lv})`;ctx.shadowBlur=fs*(.6+1.4*lv);
-        ctx.lineWidth=Math.max(1,fs*.09);ctx.strokeStyle='rgba(70,22,8,.85)';ctx.strokeText(L.ch,lx,ly);
-        ctx.fillStyle=lv>0?`rgb(${181+60*lv},${83+50*lv},${47+30*lv})`:TERRA;ctx.fillText(L.ch,lx,ly);
-        ctx.shadowBlur=0;ctx.fillStyle=`rgba(255,225,190,${.35+.4*lv})`;ctx.fillText(L.ch,lx-.4,ly-.5);ctx.restore()}
+      if(d.solved&&L.ok){
+        const u=d.used?Math.min(1,(now-d.usedAt)/1.1):0;
+        if(u<1){ctx.save();ctx.globalAlpha=1-u;ctx.shadowColor='rgba(232,120,70,.8)';ctx.shadowBlur=fs*.7;
+          ctx.lineWidth=Math.max(1,fs*.09);ctx.strokeStyle='rgba(70,22,8,.85)';ctx.strokeText(L.ch,lx,ly);
+          ctx.fillStyle=TERRA;ctx.fillText(L.ch,lx,ly);ctx.shadowBlur=0;ctx.fillStyle='rgba(255,225,190,.5)';ctx.fillText(L.ch,lx-.4,ly-.5);ctx.restore()}
+        if(u>0){ctx.save();ctx.globalAlpha=u;ctx.fillStyle='rgba(255,238,190,.6)';ctx.fillText(L.ch,lx+.7,ly+.8);
+          ctx.lineJoin='round';ctx.lineWidth=Math.max(1.2,fs*.12);ctx.strokeStyle='#050404';ctx.strokeText(L.ch,lx,ly);ctx.fillStyle='#050404';ctx.fillText(L.ch,lx,ly);ctx.restore()}}
       else{ctx.fillStyle='rgba(255,238,190,.55)';ctx.fillText(L.ch,lx+.6,ly+.7);
         ctx.fillStyle=d.wrong>0&&L===d.wrongL?`rgba(120,30,20,${.6+.4*d.wrong})`:GROOVE;ctx.fillText(L.ch,lx,ly)}}
   }
+  drawSlots();
 }
 function drawPeaks(ts){
   if(!ts.live)return;
@@ -535,38 +542,49 @@ function drawPeaks(ts){
     ctx.shadowColor='rgba(255,205,110,.8)';ctx.shadowBlur=8;ctx.fillStyle='#d6b25e';ctx.fill();ctx.shadowBlur=0;
     ctx.restore()}
 }
-/* empty golden spaces along the bottom, grouped 4, 3, 3; they are never filled in */
-const SLOTS=[4,3,3];
+/* the ten gold spaces along the bottom, grouped 4, 3, 3; a solved coin is dragged down onto the space where its letter belongs */
+const GROUPS=[4,3,3];
+let slotR=[],slotErr={},dragging=null,dragSlot=-1,lastDrag=0;
+function layoutSlots(){
+  const w=Math.max(18,Math.min(30,(W-24)/15.2)),g=w*.38,gw=w*1.25,h=w*1.2;
+  const total=GROUPS.reduce((t,n)=>t+n*w+(n-1)*g,0)+gw*(GROUPS.length-1);
+  let x=(W-total)/2;const cy=H-(W<640?68:14)-h/2;slotR=[];
+  for(const n of GROUPS){for(let i=0;i<n;i++){slotR.push({x,cx:x+w/2,cy,w,h});x+=w+g}x+=gw-g}}
+function slotAt(px,py){let best=-1,bd=1e9;
+  slotR.forEach((s,i)=>{const dx=Math.abs(px-s.cx),dy=Math.abs(py-s.cy);if(dy<s.h/2+44&&dx<s.w*.95&&dx<bd){bd=dx;best=i}});return best}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function drawSlots(){
-  const w=Math.max(12,Math.min(22,W*.03)),g=w*.38,gw=w*1.25;
-  const total=SLOTS.reduce((t,n)=>t+n*w+(n-1)*g,0)+gw*(SLOTS.length-1);
-  let x=(W-total)/2;const narrow=W<640,y=narrow?H-74:H-22;
-  ctx.save();ctx.lineCap='round';ctx.lineWidth=2;ctx.shadowColor='rgba(255,205,110,.55)';ctx.shadowBlur=6;
-  const gr=ctx.createLinearGradient(0,y-1,0,y+1);gr.addColorStop(0,'#f1d690');gr.addColorStop(1,'#a8822f');ctx.strokeStyle=gr;
-  for(const n of SLOTS){for(let i=0;i<n;i++){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();x+=w+g}x+=gw-g}
-  ctx.restore()}
+  layoutSlots();const now=clock();
+  slotR.forEach((s,i)=>{
+    const filled=slotFill[i],hot=dragging&&dragging.moved&&dragSlot===i,err=Math.max(0,1-(now-(slotErr[i]||-9))/.7);
+    ctx.save();ctx.translate(s.cx,s.cy);if(hot)ctx.scale(1.12,1.12);
+    rr(-s.w/2,-s.h/2,s.w,s.h,Math.min(6,s.w*.22));
+    if(filled){const gr=ctx.createLinearGradient(0,-s.h/2,0,s.h/2);gr.addColorStop(0,'#f3d98f');gr.addColorStop(.55,'#cfa550');gr.addColorStop(1,'#a07a2c');
+      ctx.shadowColor='rgba(255,205,110,.6)';ctx.shadowBlur=7;ctx.fillStyle=gr;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=1;ctx.strokeStyle='#6f5119';ctx.stroke();
+      const fs=s.h*.74;ctx.font=`700 ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillStyle='rgba(255,240,200,.6)';ctx.fillText(SL[i],.7,.9);ctx.lineJoin='round';ctx.lineWidth=fs*.07;ctx.strokeStyle='#050404';ctx.strokeText(SL[i],0,0);ctx.fillStyle='#050404';ctx.fillText(SL[i],0,0)}
+    else{ctx.fillStyle=hot?'rgba(255,224,150,.3)':'rgba(214,178,94,.1)';ctx.fill();
+      ctx.shadowColor=hot?'rgba(255,230,160,.9)':'rgba(255,205,110,.5)';ctx.shadowBlur=hot?14:6;
+      const gr=ctx.createLinearGradient(0,-s.h/2,0,s.h/2);gr.addColorStop(0,'#f1d690');gr.addColorStop(1,'#a8822f');ctx.lineWidth=hot?2.4:1.8;ctx.strokeStyle=gr;ctx.stroke();ctx.shadowBlur=0;
+      if(err>0){rr(-s.w/2,-s.h/2,s.w,s.h,Math.min(6,s.w*.22));ctx.lineWidth=2.4;ctx.strokeStyle=`rgba(190,50,40,${err})`;ctx.stroke()}}
+    ctx.restore()})}
 /* LOVE on the halo: each letter glows as its coin is solved, then settles into embossed gold */
-const HALO={L:160,O:122,V:58,E:20};
+const HALO={L:152,O:112,V:68,E:28},OXB='#5b0b10';
 function drawHalo(){
-  const k=S.R/IMG.r,fs=Math.max(9,IMG.hr*.2*k),now=clock();
+  const k=S.R/IMG.r,fs=Math.max(13,IMG.hr*.3*k),now=clock();
   ctx.font=`700 ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   for(const ch of'LOVE'){if(haloT[ch]==null)continue;
-    const age=now-haloT[ch],ang=HALO[ch]*Math.PI/180,r=IMG.hr*.8;
+    const age=now-haloT[ch],ang=HALO[ch]*Math.PI/180,r=IMG.hr*.78;
     const[x,y]=imgToScreen(IMG.hx+Math.cos(ang)*r,IMG.hy-Math.sin(ang)*r);
-    const rot=Math.PI/2-ang;
-    const glow=Math.max(0,1-age/2.2),settle=Math.min(1,age/2.2);
-    const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0;
-    ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=Math.min(1,age*2);
-    if(glow>0||pulse>0){ctx.shadowColor=`rgba(232,120,70,${Math.max(glow,pulse*.55)})`;ctx.shadowBlur=fs*(.5+1.3*Math.max(glow,pulse*.6));
-      ctx.fillStyle=`rgba(240,150,95,${glow*.9})`;ctx.fillText(ch,0,0);ctx.shadowBlur=0}
-    ctx.shadowColor='transparent';
-    /* settles in the same terracotta as a coin's solved answer letter */
-    ctx.globalAlpha=Math.min(1,age*2)*settle;
-    const lv=pulse;
-    ctx.shadowColor=`rgba(232,120,70,${.7+.3*lv})`;ctx.shadowBlur=fs*(.6+1.4*lv);
-    ctx.lineWidth=Math.max(1,fs*.09);ctx.strokeStyle='rgba(70,22,8,.85)';ctx.strokeText(ch,0,0);
-    ctx.fillStyle=lv>0?`rgb(${181+60*lv},${83+50*lv},${47+30*lv})`:TERRA;ctx.fillText(ch,0,0);
-    ctx.shadowBlur=0;ctx.fillStyle=`rgba(255,225,190,${.35+.4*lv})`;ctx.fillText(ch,-.4,-.5);
+    const fade=Math.min(1,age*2),glow=Math.max(0,1-age/2.4);
+    const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0,gl=Math.max(glow,pulse*.7);
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/2-ang);ctx.globalAlpha=fade;
+    /* a warm glow as each letter arrives, a slow pulse once everything is solved */
+    if(gl>0){ctx.shadowColor=`rgba(255,196,120,${.95*gl})`;ctx.shadowBlur=fs*(.5+1.2*gl)}
+    ctx.lineJoin='round';
+    ctx.fillStyle='rgba(255,236,190,.7)';ctx.fillText(ch,-.9,-1);
+    ctx.lineWidth=Math.max(1.5,fs*.13);ctx.strokeStyle=OXB;ctx.strokeText(ch,0,0);
+    ctx.fillStyle=pulse>0?`rgb(${91+28*pulse},${11+5*pulse},${16+5*pulse})`:OXB;ctx.fillText(ch,0,0);
     ctx.restore()}
 }
 function frame(now){
@@ -581,37 +599,55 @@ function resize(){
   W=innerWidth;H=innerHeight;dprG=Math.min(devicePixelRatio||1,1.5);dprC=Math.min(devicePixelRatio||1,2);
   gl.width=Math.round(W*dprG);gl.height=Math.round(H*dprG);fx.width=Math.round(W*dprC);fx.height=Math.round(H*dprC);
   geom();uiRects();seedStreet();
-  if(!discs.length)seedDiscs();else for(const d of discs){const n=makeCoin(Math.min(d.x,W),Math.min(d.y,H),d.a,d.word,d.ci,d.seed);Object.assign(n,{solved:d.solved,glow:d.glow,want:d.want,sol:d.sol,holdUntil:d.holdUntil});Object.assign(d,n)}
+  if(!discs.length)seedDiscs();else for(const d of discs){const n=makeCoin(Math.min(d.x,W),Math.min(d.y,H),d.a,d.word,d.ci,d.seed);Object.assign(n,{solved:d.solved,glow:d.glow,want:d.want,sol:d.sol,holdUntil:d.holdUntil,used:d.used,usedAt:d.usedAt});Object.assign(d,n)}
   stepDiscs(.016);render();
 }
 /* ---------- input ---------- */
 function pick(x,yc){
-  for(const d of discs){for(const L of d.letters){const[lx,ly]=letterPos(d,L);if(Math.hypot(lx-x,ly-yc)<Math.max(12,d.a*.17))return{d,L}}}
-  const d=discs.find(d=>Math.hypot(d.x-x,(H-d.y)-yc)<d.a*1.08);if(d)return{d};
+  for(let i=discs.length-1;i>=0;i--){const d=discs[i];for(const L of d.letters){const[lx,ly]=letterPos(d,L);if(Math.hypot(lx-x,ly-yc)<Math.max(12,d.a*.17))return{d,L}}}
+  for(let i=discs.length-1;i>=0;i--){const d=discs[i];if(Math.hypot(d.x-x,(H-d.y)-yc)<d.a*1.08)return{d}}
   if(topoState().live)for(const P of PEAKS){const[px,py]=peakPos(P);if(Math.hypot(px-x,py-yc)<26)return{peak:P}}
   if(Math.hypot(x-S.cx,yc-(H-S.cy))<S.R)return{home:true};
   return null}
 const pt=e=>{const r=fx.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-fx.addEventListener('pointermove',e=>{const p=pick(...pt(e));for(const d of discs)d.hover=!!p&&p.d===d;
-  fx.style.cursor=p&&(p.L&&!p.d.solved||p.peak||p.home||p.d)?'pointer':'default';
-  fx.title=p&&p.home?'Return home':p&&p.peak?'Open the trail on AllTrails':''});
+fx.addEventListener('pointermove',e=>{const[x,y]=pt(e);
+  if(dragging){const D=dragging,d=D.d;if(!D.moved&&Math.hypot(x-D.sx,y-D.sy)<5)return;
+    D.moved=true;d.dragging=true;d.glide=null;
+    d.x=Math.min(Math.max(x+D.ox,d.a),W-d.a);d.y=Math.min(Math.max((H-y)+D.oy,d.a),H-d.a);
+    dragSlot=slotAt(x,y);fx.style.cursor='grabbing';return}
+  const p=pick(x,y);for(const d of discs)d.hover=!!p&&p.d===d;
+  fx.style.cursor=p&&p.d&&p.d.solved?'grab':p&&(p.L||p.peak||p.home||p.d)?'pointer':'default';
+  fx.title=p&&p.home?'Return home':p&&p.peak?'Open the trail on AllTrails':p&&p.d&&p.d.solved?'Drag to its gold space':''});
 fx.addEventListener('pointerleave',()=>{for(const d of discs)d.hover=false});
-fx.addEventListener('pointerdown',e=>{const p=pick(...pt(e));if(p&&p.d&&!p.d.solved){p.d.holdUntil=clock()+HOLD;p.d.vx=p.d.vy=0}});
-fx.addEventListener('click',e=>{const p=pick(...pt(e));if(!p)return;
+fx.addEventListener('pointerdown',e=>{const[x,y]=pt(e),p=pick(x,y);
+  if(p&&p.d&&!p.d.solved){p.d.holdUntil=clock()+HOLD;p.d.vx=p.d.vy=0}
+  else if(p&&p.d){const d=p.d;dragging={d,ox:d.x-x,oy:d.y-(H-y),sx:x,sy:y,moved:false,home:{x:d.x,y:d.y}};d.glide=null;try{fx.setPointerCapture(e.pointerId)}catch(_){}}});
+/* a drop on the right gold space places the letter and the coin glides home; a wrong space flashes and the coin glides home; anywhere else the coin stays where it was left */
+function endDrag(e,cancel){if(!dragging)return;const D=dragging,d=D.d;dragging=null;d.dragging=false;
+  try{fx.releasePointerCapture(e.pointerId)}catch(_){}
+  const[x,y]=pt(e),i=D.moved&&!cancel?slotAt(x,y):-1;dragSlot=-1;
+  if(D.moved)lastDrag=performance.now();
+  if(i<0)return;
+  if(!LOVE[d.word]&&!d.used&&!slotFill[i]&&SL[i]===d.word[d.ci]){slotFill[i]=d;d.used=true;d.usedAt=clock();updateCount()}
+  else slotErr[i]=clock();
+  d.glide={x:D.home.x,y:D.home.y}}
+fx.addEventListener('pointerup',e=>endDrag(e,false));
+fx.addEventListener('pointercancel',e=>endDrag(e,true));
+fx.addEventListener('click',e=>{if(performance.now()-lastDrag<400)return;const p=pick(...pt(e));if(!p)return;
   if(p.home){if(/^https?:/.test(HOME)&&new URL(HOME).origin!==location.origin)window.open(HOME,'_blank','noopener');else location.href=HOME;return}
   if(p.peak){window.open(p.peak.url,'_blank','noopener');return}
   if(!p.L||p.d.solved)return;
-  if(p.L.ok){p.d.solved=true;const ch=LOVE[p.d.word];if(ch)haloT[ch]=clock();updateCount()}else{p.d.wrong=1;p.d.wrongL=p.L}});
+  if(p.L.ok){p.d.solved=true;const ch=LOVE[p.d.word];if(ch){haloT[ch]=clock();p.d.used=true;p.d.usedAt=clock()}updateCount()}else{p.d.wrong=1;p.d.wrongL=p.L}});
 keyBtn.addEventListener('click',()=>{const o=card.classList.toggle('open');keyBtn.setAttribute('aria-expanded',o);if(o)setBoard(false)});
 btnAll.addEventListener('click',()=>{showAll=!showAll;btnAll.textContent=showAll?'Hide solutions':'Show all solutions';for(const d of discs){d.want=showAll;if(paused)d.sol=showAll?1:0}});
 btnPause.addEventListener('click',()=>{paused=!paused;btnPause.textContent=paused?'Play':'Pause'});
-reIn.addEventListener('input',()=>{reOut.textContent=reIn.value;geom();seedStreet();for(const d of discs){const n=makeCoin(d.x,d.y,d.a,d.word,d.ci);Object.assign(n,{vx:d.vx,vy:d.vy,want:d.want,sol:d.sol,solved:d.solved,glow:d.glow,holdUntil:d.holdUntil});Object.assign(d,n)}});
+reIn.addEventListener('input',()=>{reOut.textContent=reIn.value;geom();seedStreet();for(const d of discs){const n=makeCoin(d.x,d.y,d.a,d.word,d.ci);Object.assign(n,{vx:d.vx,vy:d.vy,want:d.want,sol:d.sol,solved:d.solved,glow:d.glow,holdUntil:d.holdUntil,used:d.used,usedAt:d.usedAt});Object.assign(d,n)}});
 document.addEventListener('pointerdown',e=>{if(board.classList.contains('open')&&!board.contains(e.target)&&!hintEl.contains(e.target)&&!finishF.classList.contains('open'))setBoard(false);if(card.classList.contains('open')&&!card.contains(e.target)&&!keyBtn.contains(e.target)){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.contains('open')){setBoard(false);hintEl.focus()}if(e.key==='Escape'&&card.classList.contains('open')){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false');keyBtn.focus()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(resize,150)});
 if(reduce)btnPause.textContent='Play';
 renderTimes();
-window.__flow={get playT(){return playT},get discs(){return discs},letterPos,get loveMode(){return loveMode},peakPos,PEAKS,get S(){return S},setView(v){viewT=v}};
+window.__flow={get slotR(){return slotR},SL,get slotFill(){return slotFill},get playT(){return playT},get discs(){return discs},letterPos,get loveMode(){return loveMode},peakPos,PEAKS,get S(){return S},setView(v){viewT=v}};
 const leaf=new Image();leaf.onload=()=>{leafImg=leaf;if(g)tex(3,leaf,false,true);resize();requestAnimationFrame(frame)};leaf.src='leaf.jpg';
 }
 </script>
