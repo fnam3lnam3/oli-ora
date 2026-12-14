@@ -17,7 +17,20 @@ canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
   box-shadow:inset 2px 2px 3px rgba(255,244,205,.55),inset -3px -3px 5px rgba(60,38,8,.6),0 3px 8px rgba(0,0,0,.6);display:grid;place-items:center}
 #key svg{width:28px;height:28px;filter:drop-shadow(.6px .6px 0 rgba(255,238,190,.55))}
 #key:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#hint{position:fixed;left:72px;bottom:20px;font-size:14px;color:#d9d2c2;background:rgba(10,11,15,.62);border:1px solid rgba(214,178,94,.25);border-radius:18px;padding:6px 12px;max-width:calc(100vw - 90px);pointer-events:none}
+#hint{position:fixed;left:72px;bottom:20px;font:14px/1.3 "Times New Roman",Times,serif;color:#d9d2c2;background:rgba(10,11,15,.62);border:1px solid rgba(214,178,94,.25);border-radius:18px;padding:7px 12px;max-width:calc(100vw - 90px);cursor:pointer;text-align:left}
+#hint:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#hclock{font-variant-numeric:tabular-nums;color:#e8d6a6}
+#board{position:fixed;left:14px;bottom:72px;width:min(300px,calc(100vw - 28px));background:rgba(10,11,15,.92);border:1px solid rgba(214,178,94,.4);border-radius:10px;padding:12px 16px;display:none}
+#board.open{display:block}
+#board h1{font-size:18px;margin:0 0 6px;font-weight:400;color:var(--gold)}
+#board ol{margin:4px 0 2px;padding:0;list-style:none;font-size:14px;color:#d6d0c2}
+#board li{display:flex;justify-content:space-between;gap:12px}
+#board li span:last-child{font-variant-numeric:tabular-nums;color:#e8d6a6}
+#board .none{font-size:14px;color:#a9a293;margin:4px 0}
+#finish{display:none;margin-bottom:8px}
+#finish.open{display:block}
+#finish p{margin:0 0 6px;font-size:15px}
+#finish input{font:inherit;width:100%;padding:6px 8px;min-height:40px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid rgba(214,178,94,.45);border-radius:6px}
 #card{position:fixed;left:14px;bottom:72px;width:min(440px,calc(100vw - 28px));max-height:calc(100vh - 96px);overflow:auto;background:rgba(10,11,15,.9);border:1px solid rgba(214,178,94,.4);border-radius:10px;padding:12px 16px;backdrop-filter:blur(6px);display:none}
 #card.open{display:block}
 #card h1{font-size:20px;line-height:1.1;margin:0 0 4px;font-weight:400;color:var(--gold)}
@@ -40,10 +53,16 @@ button.b:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline
 <button id="key" type="button" aria-expanded="false" aria-controls="card" title="Key: the mathematics of the flow">
   <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="rgb(81,57,28)" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="16" r="5.2"/><path d="M15.2 16H27M22.5 16v4.2M26 16v3"/></g><circle cx="10" cy="16" r="1.6" fill="rgb(81,57,28)"/></svg>
 </button>
-<p id="hint" aria-live="polite"></p>
+<button id="hint" type="button" aria-expanded="false" aria-controls="board" title="Fastest times"><span id="hcount"></span> &middot; <span id="hclock">0:00</span><span id="hbest"></span></button>
+<div id="board" role="region" aria-label="Fastest times">
+  <form id="finish"><p id="ftime"></p><label for="fname" style="display:block;font-size:14px;color:#cfc9bc;margin-bottom:4px">Your name for the board (optional)</label><input id="fname" maxlength="24" autocomplete="nickname"><div class="row"><button class="b" type="submit">Save</button><button class="b" type="button" id="fskip">Skip</button></div></form>
+  <h1>Fastest times</h1>
+  <ol id="times"></ol><p class="none" id="notimes">No times yet. Solve all the coins to set one.</p>
+  <p class="none">Kept in this browser.</p>
+</div>
 <div id="card" role="region" aria-label="Key">
   <h1>Key</h1>
-  <p>Each coin spells a word around its rim. Touch a coin to hold it still for seven seconds, trace its maze from the center to the one opening that truly gets out, and click that letter. A solved coin stays where it is. Touch the portrait to return home.</p>
+  <p>Each coin spells a word around its rim. Touch a coin to hold it still for seven seconds, trace its maze from the center to the one opening that truly gets out, and click that letter. A solved coin stays where it is. Touch the portrait to return home. The clock beside the key runs while the page is open; touch it to see the fastest times, kept in this browser.</p>
   <p id="count"></p>
   <label for="re">Reynolds number <input id="re" type="range" min="50" max="189" step="1" value="180"> <output id="reOut">180</output></label>
   <div class="row"><button class="b" id="all" type="button">Show all solutions</button><button class="b" id="pause" type="button">Pause</button></div>
@@ -66,6 +85,7 @@ const g=gl.getContext('webgl',{antialias:true,premultipliedAlpha:false});
 const reIn=document.getElementById('re'), reOut=document.getElementById('reOut');
 const btnAll=document.getElementById('all'), btnPause=document.getElementById('pause'), countEl=document.getElementById('count');
 const keyBtn=document.getElementById('key'), card=document.getElementById('card'), hintEl=document.getElementById('hint');
+const board=document.getElementById('board'),hCount=document.getElementById('hcount'),hClock=document.getElementById('hclock'),hBest=document.getElementById('hbest'),finishF=document.getElementById('finish'),fName=document.getElementById('fname'),fTime=document.getElementById('ftime'),timesEl=document.getElementById('times'),noTimes=document.getElementById('notimes');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RE_C=190, MAXD=13, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
 let MAXV=40;
@@ -427,8 +447,23 @@ function stepDiscs(dt){
 }
 function updateCount(){const n=discs.filter(d=>d.solved).length;
   const msg=n===discs.length?`All ${discs.length} solved. Look to the halo.`:`${n} of ${discs.length} coins solved. Touch a coin to hold it.`;
-  countEl.textContent=msg;hintEl.textContent=msg;if(W)uiRects();
-  if(n===discs.length&&!loveMode){loveMode=true;loveT=0}}
+  countEl.textContent=msg;hCount.textContent=`${n} of ${discs.length} solved`;if(W)uiRects();
+  if(n===discs.length&&!loveMode){loveMode=true;loveT=0;finished=true;finalT=playT;openFinish()}}
+/* ---------- clock and fastest times ---------- */
+let playT=0,finished=false,finalT=0,shownSec=-1,memTimes=[];
+const fmt=t=>{t=Math.floor(t);const h=Math.floor(t/3600),m=Math.floor(t/60)%60,sec=t%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(sec).padStart(2,'0')};
+function loadTimes(){try{return JSON.parse(localStorage.getItem('flowCoins.times')||'[]')}catch(e){return memTimes}}
+function saveTimes(a){memTimes=a;try{localStorage.setItem('flowCoins.times',JSON.stringify(a))}catch(e){}}
+function renderTimes(){const a=loadTimes();timesEl.textContent='';
+  a.slice(0,5).forEach((r,i)=>{const li=document.createElement('li'),n=document.createElement('span'),v=document.createElement('span');n.textContent=`${i+1}. ${r.name}`;v.textContent=fmt(r.t);li.append(n,v);timesEl.append(li)});
+  noTimes.style.display=a.length?'none':'block';hBest.textContent=a.length?` \u00b7 best ${fmt(a[0].t)}`:'';if(W)uiRects()}
+function tickClock(){const sec=Math.floor(finished?finalT:playT);if(sec!==shownSec){shownSec=sec;hClock.textContent=fmt(sec);if(W&&sec%5===0)uiRects()}}
+function setBoard(o){board.classList.toggle('open',o);hintEl.setAttribute('aria-expanded',o);if(o){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false')}}
+function openFinish(){fTime.textContent=`Solved in ${fmt(finalT)}.`;finishF.classList.add('open');renderTimes();setBoard(true);setTimeout(()=>fName.focus(),50)}
+finishF.addEventListener('submit',e=>{e.preventDefault();const name=(fName.value.trim().slice(0,24))||'Anonymous';
+  const a=loadTimes();a.push({name,t:finalT,d:Date.now()});a.sort((x,y)=>x.t-y.t);saveTimes(a.slice(0,10));finishF.classList.remove('open');renderTimes()});
+document.getElementById('fskip').addEventListener('click',()=>{finishF.classList.remove('open')});
+hintEl.addEventListener('click',()=>setBoard(!board.classList.contains('open')));
 
 /* ---------- drawing ---------- */
 const vbuf=new Float32Array(MAXV*4),dbuf=new Float32Array(MAXD*8);
@@ -536,7 +571,8 @@ function drawHalo(){
 }
 function frame(now){
   const dt=Math.min(.05,(now-(last||now))/1000);last=now;
-  if(document.visibilityState==='visible')viewT+=dt;
+  if(document.visibilityState==='visible'){viewT+=dt;if(!finished)playT+=dt}
+  tickClock();
   if(!paused){t+=dt;nextShed-=dt;while(nextShed<=0){shed(0);nextShed+=S.T/2}stepVort(dt);stepDiscs(dt)}
   render();
   requestAnimationFrame(frame);
@@ -566,15 +602,16 @@ fx.addEventListener('click',e=>{const p=pick(...pt(e));if(!p)return;
   if(p.peak){window.open(p.peak.url,'_blank','noopener');return}
   if(!p.L||p.d.solved)return;
   if(p.L.ok){p.d.solved=true;const ch=LOVE[p.d.word];if(ch)haloT[ch]=clock();updateCount()}else{p.d.wrong=1;p.d.wrongL=p.L}});
-keyBtn.addEventListener('click',()=>{const o=card.classList.toggle('open');keyBtn.setAttribute('aria-expanded',o)});
+keyBtn.addEventListener('click',()=>{const o=card.classList.toggle('open');keyBtn.setAttribute('aria-expanded',o);if(o)setBoard(false)});
 btnAll.addEventListener('click',()=>{showAll=!showAll;btnAll.textContent=showAll?'Hide solutions':'Show all solutions';for(const d of discs){d.want=showAll;if(paused)d.sol=showAll?1:0}});
 btnPause.addEventListener('click',()=>{paused=!paused;btnPause.textContent=paused?'Play':'Pause'});
 reIn.addEventListener('input',()=>{reOut.textContent=reIn.value;geom();seedStreet();for(const d of discs){const n=makeCoin(d.x,d.y,d.a,d.word,d.ci);Object.assign(n,{vx:d.vx,vy:d.vy,want:d.want,sol:d.sol,solved:d.solved,glow:d.glow,holdUntil:d.holdUntil});Object.assign(d,n)}});
-document.addEventListener('pointerdown',e=>{if(card.classList.contains('open')&&!card.contains(e.target)&&!keyBtn.contains(e.target)){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.contains('open')){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false');keyBtn.focus()}});
+document.addEventListener('pointerdown',e=>{if(board.classList.contains('open')&&!board.contains(e.target)&&!hintEl.contains(e.target)&&!finishF.classList.contains('open'))setBoard(false);if(card.classList.contains('open')&&!card.contains(e.target)&&!keyBtn.contains(e.target)){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&board.classList.contains('open')){setBoard(false);hintEl.focus()}if(e.key==='Escape'&&card.classList.contains('open')){card.classList.remove('open');keyBtn.setAttribute('aria-expanded','false');keyBtn.focus()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(resize,150)});
 if(reduce)btnPause.textContent='Play';
-window.__flow={get discs(){return discs},letterPos,get loveMode(){return loveMode},peakPos,PEAKS,get S(){return S},setView(v){viewT=v}};
+renderTimes();
+window.__flow={get playT(){return playT},get discs(){return discs},letterPos,get loveMode(){return loveMode},peakPos,PEAKS,get S(){return S},setView(v){viewT=v}};
 const leaf=new Image();leaf.onload=()=>{leafImg=leaf;if(g)tex(3,leaf,false,true);resize();requestAnimationFrame(frame)};leaf.src='leaf.jpg';
 }
 </script>
