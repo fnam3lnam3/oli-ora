@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flow study</title>
-<meta name="claude:search" content="An animated full-screen artwork and puzzle: a gilded art deco portrait in a beveled glass rim at the top left, with silver streamlines flowing past it like hot plasma, wakes and eddies forming behind gold coins engraved with solvable circular mazes that spell words, and the real contour lines of Sugarloaf Mountain, Maryland and Sawnee Mountain, Georgia held in the corners until the current washes them away. Solving the coins spells LOVE on the halo.">
+<meta name="claude:search" content="An animated full-screen artwork and puzzle: a gilded art deco portrait set in a gold coin rim at the top left, with silver streamlines flowing past it like hot plasma, wakes and eddies forming behind gold coins engraved with solvable circular mazes that spell words, and the real contour lines of Sugarloaf Mountain, Maryland and Sawnee Mountain, Georgia held in the corners until the current washes them away. Solving the coins spells LOVE on the halo.">
 <style>
 :root{color-scheme:dark;--ink:#e9e4d8;--gold:#d6b25e;--bg:#0c0d12}
 *{box-sizing:border-box;min-width:0}
@@ -86,7 +86,7 @@ const fs=`#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 uC;uniform float uR,uB,uSp,uT,uDim,uRc,uHw,uG0;uniform vec3 uSw;
 uniform vec4 uV[${MAXV}];uniform int uNV;uniform vec4 uD[${2*MAXD}];uniform int uND;
-uniform sampler2D uImg,uTA,uTB;uniform vec2 uImgC,uImgSize;uniform float uImgR;
+uniform sampler2D uImg,uTA,uTB,uLeaf;uniform vec2 uImgC,uImgSize;uniform float uImgR;
 uniform vec4 uBoxA,uBoxB;uniform vec3 uLv;uniform float uU;uniform vec2 uE0;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
@@ -149,35 +149,44 @@ vec3 portrait(vec2 p){
 void main(){
   vec2 p=gl_FragCoord.xy;vec2 d=p-uC;float r=length(d);vec2 n=d/max(r,1.);
   float inner=uR-uB*.5,outer=uR+uB*.5;
-  float t=clamp((r-inner)/uB,0.,1.);float inB=step(inner,r)*step(r,outer);
-  float slope=cos(3.14159*t)*3.14159;
-  vec2 q=p-n*slope*uB*.16*inB;
-  vec3 cf=flow(q);
-  vec2 pp=q;float rp=length(pp-uC);if(rp>uR*.995)pp=uC+(pp-uC)/rp*uR*.995;
-  vec3 cp=portrait(r<inner?p:pp);
-  float side=smoothstep(.44,.56,t);
-  vec3 c=r<inner?cp:(r>outer?cf:mix(cp,cf,side));
-  vec3 nrm=normalize(vec3(-n*slope*.55,1.));
-  vec3 L=normalize(vec3(-.45,.55,.75));
-  float spec=pow(max(dot(reflect(-L,nrm),vec3(0.,0.,1.)),0.),36.);
-  float diff=dot(nrm,L)-dot(vec3(0.,0.,1.),L);
-  c=mix(c,c*(1.+diff*.9)+spec*vec3(1.,.95,.84)*.85,inB);
+  vec3 c=r<inner?portrait(p):flow(p);
+  /* a struck coin rim in gold leaf: a raised flat band, a beveled inner wall, and a reeded outer edge */
+  float t=(r-inner)/uB;
+  if(t>-.02&&t<1.02){
+    float tt=clamp(t,0.,1.),th=atan(d.y,d.x);
+    float slope=0.;
+    if(tt<.22)slope=2.4*cos(tt/.22*1.5708);          /* inner wall rising from the portrait */
+    else if(tt>.78)slope=-2.2*sin((tt-.78)/.22*1.5708); /* outer edge falling away */
+    float reedN=floor(6.2832*outer/max(uB*.32,3.));
+    float reed=tt>.8?sin(th*reedN):0.;
+    vec3 nrm=normalize(vec3(-n*slope+vec2(-n.y,n.x)*reed*.55*smoothstep(.8,.9,tt),1.));
+    vec3 L=normalize(vec3(-.45,.55,.75));
+    float diff=max(dot(nrm,L),0.);
+    float spec=pow(max(dot(reflect(-L,nrm),vec3(0.,0.,1.)),0.),28.);
+    vec2 luv=p/(uR*1.07)+vec2(.31,.17);
+    vec3 leaf=texture2D(uLeaf,luv).rgb;
+    vec3 gold=leaf*(.42+.85*diff)+spec*vec3(1.,.93,.76)*.75;
+    gold*=1.-.35*smoothstep(.16,.22,tt)*(1.-smoothstep(.22,.3,tt)); /* crease where wall meets the flat */
+    float cov=smoothstep(-.02,.02,t)*(1.-smoothstep(.98,1.02,t));
+    c=mix(c,gold,cov);}
+  /* the rim's shadow: inward onto the portrait, outward onto the current */
+  if(r<inner)c*=1.-.45*exp(-(inner-r)/(uB*.35));
   float rs=length(p-(uC+vec2(uB*.35,-uB*.55)));
   c*=1.-step(outer,r)*exp(-max(rs-outer,0.)/(uB*.9))*.55;
   gl_FragColor=vec4(c*uDim,1.);}`;
 function sh(type,src){const s=g.createShader(type);g.shaderSource(s,src);g.compileShader(s);if(!g.getShaderParameter(s,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(s));return s}
 let prog,U={};
-function tex(unit,image,near){const tx=g.createTexture();g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,tx);
+function tex(unit,image,near,rep){const tx=g.createTexture();g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.activeTexture(g.TEXTURE0+unit);g.bindTexture(g.TEXTURE_2D,tx);
   const fl=near?g.NEAREST:g.LINEAR;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,fl);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,fl);
-  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  const wr=rep?g.REPEAT:g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,wr);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,wr);
   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,image);}
 if(g){
   prog=g.createProgram();g.attachShader(prog,sh(g.VERTEX_SHADER,vs));g.attachShader(prog,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(prog);g.useProgram(prog);
   const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
   const al=g.getAttribLocation(prog,'a');g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
-  for(const k of['uC','uR','uB','uSp','uT','uDim','uSw','uV','uNV','uD','uND','uImg','uTA','uTB','uImgC','uImgSize','uImgR','uRc','uHw','uG0','uBoxA','uBoxB','uLv','uU','uE0'])U[k]=g.getUniformLocation(prog,k);
+  for(const k of['uC','uR','uB','uSp','uT','uDim','uSw','uV','uNV','uD','uND','uImg','uTA','uTB','uLeaf','uImgC','uImgSize','uImgR','uRc','uHw','uG0','uBoxA','uBoxB','uLv','uU','uE0'])U[k]=g.getUniformLocation(prog,k);
   /* blank terrain until the files arrive */
-  const blank=document.createElement('canvas');blank.width=blank.height=1;tex(1,blank);tex(2,blank);
+  const blank=document.createElement('canvas');blank.width=blank.height=1;tex(1,blank);tex(2,blank);tex(3,blank);
 }
 const img=new Image();let imgReady=false;
 img.onload=()=>{if(!g)return;tex(0,img);imgReady=true;if(paused)render()};
@@ -428,7 +437,7 @@ function render(){
   dbuf.fill(0);discs.forEach((d,i)=>{if(i<MAXD){dbuf.set([d.x*k,d.y*k,d.a*k*Math.max(.55,Math.cos(d.pitch||0)),0,d.ux,d.uy,0,0],i*8)}});
   g.uniform4fv(U.uV,vbuf);g.uniform1i(U.uNV,nv);g.uniform4fv(U.uD,dbuf);g.uniform1i(U.uND,Math.min(discs.length,MAXD));
   g.uniform2f(U.uImgC,IMG.cx,IMG.cy);g.uniform2f(U.uImgSize,IMG.w,IMG.h);g.uniform1f(U.uImgR,IMG.r);
-  g.uniform1i(U.uImg,0);g.uniform1i(U.uTA,1);g.uniform1i(U.uTB,2);
+  g.uniform1i(U.uImg,0);g.uniform1i(U.uTA,1);g.uniform1i(U.uTB,2);g.uniform1i(U.uLeaf,3);
   const[A,B]=PEAKS;
   g.uniform4f(U.uBoxA,A.bx*k,A.by*k,S.box*k,ts.w);g.uniform4f(U.uBoxB,B.bx*k,B.by*k,S.box*k,ts.w);
   g.uniform3f(U.uLv,A.levels,ts.wash,B.levels);g.uniform2f(U.uE0,A.e0,B.e0);
@@ -537,7 +546,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&card.classList.cont
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(resize,150)});
 if(reduce)btnPause.textContent='Play';
 window.__flow={get discs(){return discs},letterPos,get loveMode(){return loveMode},peakPos,PEAKS,get S(){return S},setView(v){viewT=v}};
-const leaf=new Image();leaf.onload=()=>{leafImg=leaf;resize();requestAnimationFrame(frame)};leaf.src='leaf.jpg';
+const leaf=new Image();leaf.onload=()=>{leafImg=leaf;if(g)tex(3,leaf,false,true);resize();requestAnimationFrame(frame)};leaf.src='leaf.jpg';
 }
 </script>
 </body>
