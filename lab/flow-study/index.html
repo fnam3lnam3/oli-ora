@@ -200,7 +200,7 @@ function geom(){
   const m=Math.min(W,H);
   /* coins keep their screen size; the portrait shrinks until its maze crown is just wider than the largest coin */
   const Rref=Math.min(H*.3,W*.26,380), amin=Math.max(24,Rref*.17), amax=Math.max(28,Rref*.235);
-  const R=Math.min(Rref,1.12*2*amax/(2*IMG.hr/IMG.r));
+  const R=Math.min(Rref,1.0*2*amax/(2*IMG.hr/IMG.r));
   const B=Math.max(4,R*.025);
   const Rc=R+B*.5, mg=Math.max(10,R*.06);
   const cx=Rc+mg, cy=H-Rc-mg, D=2*Rc, Re=+reIn.value;
@@ -345,6 +345,7 @@ function correctIndex(word){return ANS[ORDER.indexOf(word)]}
 function freeSpot(a,fromLeft){
   for(let tries=0;tries<80;tries++){
     const x=fromLeft?-a*2-Math.random()*40:a+Math.random()*(W-2*a), y=a+8+Math.random()*Math.max(1,H-2*a-16);
+    if(fromLeft&&y>S.cy-S.Rc-a-14&&tries<70)continue;
     if(Math.hypot(x-S.cx,y-S.cy)<S.Rc+a+24)continue;
     if(discs.some(d=>Math.hypot(d.x-x,d.y-y)<d.a+a+(fromLeft?10:30)))continue;
     if(UI.some(r=>x+a>r.x0&&x-a<r.x1&&y+a>r.y0&&y-a<r.y1))continue;
@@ -364,6 +365,11 @@ function keepVisible(d,dt){
   if(d.y<y0){d.y+=(y0-d.y)*k;if(d.vy<0)d.vy=0}
   if(d.y>y1){d.y+=(y1-d.y)*k;if(d.vy>0)d.vy=0}
   if(held(d)){const x0=d.a+m,x1=W-d.a-m;if(d.x<x0)d.x+=(x0-d.x)*k;if(d.x>x1)d.x+=(x1-d.x)*k}
+  else if(d.x<d.a+m+4){
+    /* the left edge is an inflow: a coin there is always carried in, and steered off the portrait's stagnation point */
+    d.vx=Math.max(d.vx,.5*S.Uv);}
+  /* the portrait sits in the top-left corner with no room for a coin above or beside it, so coins on that side are routed beneath it */
+  if(!held(d)&&d.x<S.cx+S.Rc*.4&&d.y>S.cy-S.Rc-d.a-10){d.vy=Math.min(d.vy,-.9*S.Uv);if(d.x<S.cx)d.vx=Math.min(d.vx,.25*S.Uv)}
   for(const r of UI){const cx=Math.max(r.x0,Math.min(d.x,r.x1)),cy=Math.max(r.y0,Math.min(d.y,r.y1));
     const dx=d.x-cx,dy=d.y-cy,dd=Math.hypot(dx,dy),need=d.a+4;
     if(dd<need){if(dd>.01){d.x+=dx/dd*(need-dd)*k;d.y+=dy/dd*(need-dd)*k}else{d.y+=(r.y1+need-d.y)*k}}}
@@ -372,7 +378,8 @@ function wake(d,dt){
   /* slip velocity of the fluid past the coin, in units of the free stream */
   const[u,v]=vel(d.x,d.y,d);
   d.ux=(u-d.vx)/S.Uv;d.uy=(v-d.vy)/S.Uv;
-  const ur=Math.hypot(d.ux,d.uy);d.red=S.Re*(2*d.a/S.D)*ur;
+  /* cap the slip so two overlapping coins cannot feed each other's doublets without bound */
+  let ur=Math.hypot(d.ux,d.uy);if(ur>1.5){d.ux*=1.5/ur;d.uy*=1.5/ur;ur=1.5}d.red=S.Re*(2*d.a/S.D)*ur;
   d.ed=[];if(d.red<5||ur<1e-4)return;
   const ex=d.ux/ur,ey=d.uy/ur,nx=-ey,ny=ex;
   /* Föppl pair: bubble length L/2a ~ 0.05 Re_d, capped once shedding begins */
@@ -396,6 +403,7 @@ function stepDiscs(dt){
       d.vx+=(u-d.vx)*k;d.vy+=(v-d.vy)*k;
       for(const e of discs){if(e===d)continue;const dx=d.x-e.x,dy=d.y-e.y,dd=Math.hypot(dx,dy),m=d.a+e.a+8;
         if(dd<m&&dd>0){const f=(m-dd)/m*S.Uv*(held(e)?1.6:.9);d.vx+=dx/dd*f*dt*4;d.vy+=dy/dd*f*dt*4}}
+      const sp=Math.hypot(d.vx,d.vy),cap=2.5*S.Uv;if(sp>cap){d.vx*=cap/sp;d.vy*=cap/sp}
       d.x+=d.vx*dt;d.y+=d.vy*dt;
       const dx=d.x-S.cx,dy=d.y-S.cy,dd=Math.hypot(dx,dy),m=S.Rc+d.a+6;
       if(dd<m){d.x=S.cx+dx/dd*m;d.y=S.cy+dy/dd*m;const vn=(d.vx*dx+d.vy*dy)/dd;if(vn<0){d.vx-=vn*dx/dd;d.vy-=vn*dy/dd}}
@@ -405,7 +413,11 @@ function stepDiscs(dt){
       d.pitch=.5*Math.sin(d.ph)*Math.min(1,.25+Math.abs(w)*.6)*(d.hover?.4:1);
       /* a coin that stalls for three seconds is nudged back into the current */
       if(Math.hypot(d.vx,d.vy)<.12*S.Uv)d.still=(d.still||0)+dt;else d.still=0;
-      if(d.still>3){d.vx+=S.Uv*.7;d.vy+=(d.y<H/2?1:-1)*S.Uv*.3;d.still=0}
+      if(d.still>(d.x<W*.25?1:3)){
+        const px=d.x-S.cx,py=d.y-S.cy,pd=Math.hypot(px,py);
+        if(pd<S.Rc+d.a*3){d.vx+=S.Uv*.5+px/pd*S.Uv*.4;d.vy+=(px<0||py<0?-1:1)*S.Uv*.8}
+        else{d.vx+=S.Uv*.7;d.vy+=(d.y<H/2?1:-1)*S.Uv*.3}
+        d.still=0}
       if(d.x>W+d.a*2){const[x,y]=freeSpot(d.a,true);d.x=x;d.y=y}}
     if(!d.solved)keepVisible(d,dt);
     d.sol+=((d.want?1:0)-d.sol)*Math.min(1,dt*1.6);
