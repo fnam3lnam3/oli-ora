@@ -52,6 +52,8 @@ a:hover, a:focus-visible { color: #7aa2f2; text-decoration-color: #2f64d6; text-
 .story .eyebrow { color: #b9ae9b; opacity: .8; }
 .story .greet { font-style: italic; font-size: 1.7rem; color: #d9cfb8; margin: .5rem 0 .3rem; letter-spacing: .01em; }
 .story h1.name { font-family: var(--deco); font-weight: 400; font-size: clamp(2.5rem, 5.4vw, 4.1rem); letter-spacing: .16em; text-transform: uppercase; line-height: 1.1; margin: .15em 0 1.4rem; color: #f0e9da; }
+.story h1.name a, .story h1.name a:hover, .story h1.name a:focus-visible { color: inherit; text-decoration: none; display: block; }
+.story h1.name a:hover span, .story h1.name a:hover { text-shadow: 0 0 10px rgba(201,162,74,.35); }
 .story h1.name span { display: block; letter-spacing: .26em; font-size: .86em; color: #d9cfb8; }
 .story .lede { color: #efe8da; }
 .story .lede .rv-b em, .story .lede .rv-c em { text-shadow: 0 0 7px rgba(201,162,74,.42), 0 0 1px rgba(201,162,74,.55); }
@@ -105,11 +107,14 @@ html, body, a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www
       <a href="https://x.com/neelbauer" target="_blank" rel="noopener" aria-label="X: @neelbauer" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4h4.2l10.8 16h-4.2z"/><path d="M4.8 20l6.2-7M13.2 10.8L19.2 4"/></svg></a>
       <a href="https://www.instagram.com/neelbauerlaw/" target="_blank" rel="noopener" aria-label="Instagram: @neelbauerlaw" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="f"/></svg></a>
       <a href="https://discord.com/invite/39AVMbNEEF" target="_blank" rel="noopener" aria-label="Discord invite" title="Discord"><svg viewBox="2.4 3.2 19.2 19.2" aria-hidden="true"><path d="M7.2 6.6c1.5-.7 3.1-1 4.8-1s3.3.3 4.8 1c1.9 2.9 2.9 6 2.9 9.6-1.2 1-2.6 1.6-4 2l-1-1.7c-.6.2-1.1.3-1.7.3s-1.1-.1-1.7-.3l-1 1.7c-1.4-.4-2.8-1-4-2 0-3.6 1-6.7 2.9-9.6z"/><circle cx="9.3" cy="12" r="1.2" class="f"/><circle cx="14.7" cy="12" r="1.2" class="f"/></svg></a>
+      <a href="https://opentopomap.org/#map=15/39.2625/-77.3931" target="_blank" rel="noopener" aria-label="Sugarloaf Mountain, Maryland: topographic map" title="Sugarloaf Mountain, MD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5L9 9.5l3.2 4.6 2.3-3 7 8.4z"/><circle cx="17.6" cy="5.6" r="2"/><path d="M17.6 1.8v.8M21.4 5.6h-.8M14.6 5.6h-.8M20.3 2.9l-.6.6M14.9 2.9l.6.6"/></svg></a>
+      <a href="https://opentopomap.org/#map=15/34.2367/-84.1606" target="_blank" rel="noopener" aria-label="Sawnee Mountain, Georgia: topographic map" title="Sawnee Mountain, GA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5L9 9.5l3.2 4.6 2.3-3 7 8.4z"/><path d="M18.6 2.6a3 3 0 1 0 2.3 4.7 2.5 2.5 0 0 1-2.3-4.7z"/></svg></a>
+      <a href="https://www.coastalgeorgiahistory.org/visit/st-simons-lighthouse-museum/" target="_blank" rel="noopener" aria-label="St. Simons Island Lighthouse" title="St. Simons Island Lighthouse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 20.5l1.1-11h3.2l1.1 11z"/><path d="M10.2 9.5v-3h3.6v3M9.4 6.5L12 3.8l2.6 2.7M6.5 20.5h11M9.9 13.6h4.2M9.6 17h4.8M9.4 7.3L4.6 5.5M9.4 8.5L4.6 10.3M14.6 7.3l4.8-1.8M14.6 8.5l4.8 1.8"/></svg></a>
     </nav>
   </aside>
   <article class="story">
     <p class="greet">Welcome. I&rsquo;m</p>
-    <h1 class="name">Juliana <span>Neelbauer</span></h1>
+    <h1 class="name"><a href="worlds/contact.html" title="Collaborate">Juliana <span>Neelbauer</span></a></h1>
     <p class="lede"><span class="rv-a">I am a lawyer who builds, so I ask two questions:</span> <span class="rv-b"><em>How do we make this?</em></span> <span class="rv-c"><em>Who answers for it once we have?</em></span></p>
     <p>Outside counsel to IP-driven companies, founders, researchers, and nonprofits, on M&amp;A, private equity roll-ups, data center supply chains, compute offtake, and public-private partnerships. Licensing and IP protection. Data compliance that goes beyond a drafted privacy policy. Maryland Law, double science major at Penn, admitted in Maryland and Georgia.</p>
     <p>I work through <a href="https://neelbauerlaw.com" target="_blank" rel="noopener">Neelbauer Law</a> and <a href="https://sursea.net" target="_blank" rel="noopener">Sursea LLC</a>, my firm for cofounder dispute resolution, nonprofit governance, government contracting, and board of directors services, and I am launching Enki LLC. Formerly Fox Rothschild.</p>
