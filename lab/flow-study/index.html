@@ -472,11 +472,7 @@ function drawPeaks(ts){
     ctx.save();ctx.globalAlpha=fade;
     ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+5.5,y+4);ctx.lineTo(x-5.5,y+4);ctx.closePath();
     ctx.shadowColor='rgba(255,205,110,.8)';ctx.shadowBlur=8;ctx.fillStyle='#d6b25e';ctx.fill();ctx.shadowBlur=0;
-    ctx.font=`italic ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';
-    const label=`${P.name}, ${P.elev}`,tw=ctx.measureText(label).width,lx=Math.min(Math.max(x,tw/2+6),W-tw/2-6);
-    const ly=P.corner==='br'?y-10:y+9;ctx.textBaseline=P.corner==='br'?'bottom':'top';
-    ctx.fillStyle='rgba(8,9,12,.85)';ctx.fillText(label,lx+.8,ly+.8);
-    ctx.fillStyle='#e8d6a6';ctx.fillText(label,lx,ly);ctx.restore()}
+    ctx.restore()}
 }
 /* LOVE on the halo: each letter glows as its coin is solved, then settles into embossed gold */
 const HALO={L:160,O:122,V:58,E:20};
@@ -522,7 +518,7 @@ function pick(x,yc){
 const pt=e=>{const r=fx.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 fx.addEventListener('pointermove',e=>{const p=pick(...pt(e));for(const d of discs)d.hover=!!p&&p.d===d;
   fx.style.cursor=p&&(p.L&&!p.d.solved||p.peak||p.home||p.d)?'pointer':'default';
-  fx.title=p&&p.home?'Return home':p&&p.peak?`${p.peak.name} on AllTrails`:''});
+  fx.title=p&&p.home?'Return home':p&&p.peak?'Open the trail on AllTrails':''});
 fx.addEventListener('pointerleave',()=>{for(const d of discs)d.hover=false});
 fx.addEventListener('pointerdown',e=>{const p=pick(...pt(e));if(p&&p.d&&!p.d.solved){p.d.holdUntil=clock()+HOLD;p.d.vx=p.d.vy=0}});
 fx.addEventListener('click',e=>{const p=pick(...pt(e));if(!p)return;
