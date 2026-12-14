@@ -67,7 +67,7 @@ const reIn=document.getElementById('re'), reOut=document.getElementById('reOut')
 const btnAll=document.getElementById('all'), btnPause=document.getElementById('pause'), countEl=document.getElementById('count');
 const keyBtn=document.getElementById('key'), card=document.getElementById('card'), hintEl=document.getElementById('hint');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const RE_C=190, MAXD=12, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
+const RE_C=190, MAXD=13, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
 let MAXV=40;
 let W=0,H=0,dprG=1,dprC=1,S={},vort=[],discs=[],t=0,paused=reduce,showAll=false,last=0,nextShed=0,shedSign=1,viewT=0,haloT={};
 /* home: an optional <meta name="flow-home"> wins; served at lab/flow-study/ it is the site's own homepage; otherwise a same-site referrer, then the public site */
@@ -200,7 +200,7 @@ function geom(){
   const m=Math.min(W,H);
   /* coins keep their screen size; the portrait shrinks until its maze crown is just wider than the largest coin */
   const Rref=Math.min(H*.3,W*.26,380), amin=Math.max(24,Rref*.17), amax=Math.max(28,Rref*.235);
-  const R=Math.min(Rref,1.12*2*amax/(2*IMG.hr/IMG.r));
+  const R=Math.min(Rref,1.0*2*amax/(2*IMG.hr/IMG.r));
   const B=Math.max(4,R*.025);
   const Rc=R+B*.5, mg=Math.max(10,R*.06);
   const cx=Rc+mg, cy=H-Rc-mg, D=2*Rc, Re=+reIn.value;
@@ -242,8 +242,10 @@ function stepVort(dt){
   while(vort.length>Math.max(4,MAXV-2*MAXD))vort.shift()}
 
 /* ---------- mazes ---------- */
-const WORDS=['STRONG','SMART','BOLD','BRAVE','LIGHT','TRUE','KIND','FAST','SEEK','LEARN','GROW','BUILD'];
-const LOVE={LIGHT:'L',GROW:'O',BRAVE:'V',TRUE:'E'};
+const ORDER=['TRUE','LIGHT','BOLD','BUILD','SMART','STRONG','FAST','GROW','HOPE','KIND','LEARN','BRAVE','SEEK'];
+const WORDS=ORDER;
+const LOVE={LEARN:'L',HOPE:'O',BRAVE:'V',SEEK:'E'};
+const ANS=[0,3,1,1,2,2,3,0,1,3,0,3,1];
 const TERRA='#b5532f', GROOVE='rgb(81,57,28)';
 let leafImg=null,loveMode=false,loveT=0;
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}}
@@ -339,10 +341,11 @@ function makeCoin(x,y,a,word,ci,seedIn){
     pts:pts.map(p=>[p[0]/R,p[1]/R]),letters,lr:(rim+(R-rim)*.5)/R,sol:0,want:showAll,n,
     tau:.9*(a/40)**2+.35,solved:false,glow:0,wrong:0,hover:false,holdUntil:0,red:0}
 }
-function correctIndex(word){const L=LOVE[word];if(L)return word.indexOf(L);return Math.floor(Math.random()*word.length)}
+function correctIndex(word){return ANS[ORDER.indexOf(word)]}
 function freeSpot(a,fromLeft){
   for(let tries=0;tries<80;tries++){
     const x=fromLeft?-a*2-Math.random()*40:a+Math.random()*(W-2*a), y=a+8+Math.random()*Math.max(1,H-2*a-16);
+    if(fromLeft&&y>S.cy-S.Rc-a-14&&tries<70)continue;
     if(Math.hypot(x-S.cx,y-S.cy)<S.Rc+a+24)continue;
     if(discs.some(d=>Math.hypot(d.x-x,d.y-y)<d.a+a+(fromLeft?10:30)))continue;
     if(UI.some(r=>x+a>r.x0&&x-a<r.x1&&y+a>r.y0&&y-a<r.y1))continue;
@@ -362,6 +365,11 @@ function keepVisible(d,dt){
   if(d.y<y0){d.y+=(y0-d.y)*k;if(d.vy<0)d.vy=0}
   if(d.y>y1){d.y+=(y1-d.y)*k;if(d.vy>0)d.vy=0}
   if(held(d)){const x0=d.a+m,x1=W-d.a-m;if(d.x<x0)d.x+=(x0-d.x)*k;if(d.x>x1)d.x+=(x1-d.x)*k}
+  else if(d.x<d.a+m+4){
+    /* the left edge is an inflow: a coin there is always carried in, and steered off the portrait's stagnation point */
+    d.vx=Math.max(d.vx,.5*S.Uv);}
+  /* the portrait sits in the top-left corner with no room for a coin above or beside it, so coins on that side are routed beneath it */
+  if(!held(d)&&d.x<S.cx+S.Rc*.4&&d.y>S.cy-S.Rc-d.a-10){d.vy=Math.min(d.vy,-.9*S.Uv);if(d.x<S.cx)d.vx=Math.min(d.vx,.25*S.Uv)}
   for(const r of UI){const cx=Math.max(r.x0,Math.min(d.x,r.x1)),cy=Math.max(r.y0,Math.min(d.y,r.y1));
     const dx=d.x-cx,dy=d.y-cy,dd=Math.hypot(dx,dy),need=d.a+4;
     if(dd<need){if(dd>.01){d.x+=dx/dd*(need-dd)*k;d.y+=dy/dd*(need-dd)*k}else{d.y+=(r.y1+need-d.y)*k}}}
@@ -370,7 +378,8 @@ function wake(d,dt){
   /* slip velocity of the fluid past the coin, in units of the free stream */
   const[u,v]=vel(d.x,d.y,d);
   d.ux=(u-d.vx)/S.Uv;d.uy=(v-d.vy)/S.Uv;
-  const ur=Math.hypot(d.ux,d.uy);d.red=S.Re*(2*d.a/S.D)*ur;
+  /* cap the slip so two overlapping coins cannot feed each other's doublets without bound */
+  let ur=Math.hypot(d.ux,d.uy);if(ur>1.5){d.ux*=1.5/ur;d.uy*=1.5/ur;ur=1.5}d.red=S.Re*(2*d.a/S.D)*ur;
   d.ed=[];if(d.red<5||ur<1e-4)return;
   const ex=d.ux/ur,ey=d.uy/ur,nx=-ey,ny=ex;
   /* Föppl pair: bubble length L/2a ~ 0.05 Re_d, capped once shedding begins */
@@ -394,6 +403,7 @@ function stepDiscs(dt){
       d.vx+=(u-d.vx)*k;d.vy+=(v-d.vy)*k;
       for(const e of discs){if(e===d)continue;const dx=d.x-e.x,dy=d.y-e.y,dd=Math.hypot(dx,dy),m=d.a+e.a+8;
         if(dd<m&&dd>0){const f=(m-dd)/m*S.Uv*(held(e)?1.6:.9);d.vx+=dx/dd*f*dt*4;d.vy+=dy/dd*f*dt*4}}
+      const sp=Math.hypot(d.vx,d.vy),cap=2.5*S.Uv;if(sp>cap){d.vx*=cap/sp;d.vy*=cap/sp}
       d.x+=d.vx*dt;d.y+=d.vy*dt;
       const dx=d.x-S.cx,dy=d.y-S.cy,dd=Math.hypot(dx,dy),m=S.Rc+d.a+6;
       if(dd<m){d.x=S.cx+dx/dd*m;d.y=S.cy+dy/dd*m;const vn=(d.vx*dx+d.vy*dy)/dd;if(vn<0){d.vx-=vn*dx/dd;d.vy-=vn*dy/dd}}
@@ -403,7 +413,11 @@ function stepDiscs(dt){
       d.pitch=.5*Math.sin(d.ph)*Math.min(1,.25+Math.abs(w)*.6)*(d.hover?.4:1);
       /* a coin that stalls for three seconds is nudged back into the current */
       if(Math.hypot(d.vx,d.vy)<.12*S.Uv)d.still=(d.still||0)+dt;else d.still=0;
-      if(d.still>3){d.vx+=S.Uv*.7;d.vy+=(d.y<H/2?1:-1)*S.Uv*.3;d.still=0}
+      if(d.still>(d.x<W*.25?1:3)){
+        const px=d.x-S.cx,py=d.y-S.cy,pd=Math.hypot(px,py);
+        if(pd<S.Rc+d.a*3){d.vx+=S.Uv*.5+px/pd*S.Uv*.4;d.vy+=(px<0||py<0?-1:1)*S.Uv*.8}
+        else{d.vx+=S.Uv*.7;d.vy+=(d.y<H/2?1:-1)*S.Uv*.3}
+        d.still=0}
       if(d.x>W+d.a*2){const[x,y]=freeSpot(d.a,true);d.x=x;d.y=y}}
     if(!d.solved)keepVisible(d,dt);
     d.sol+=((d.want?1:0)-d.sol)*Math.min(1,dt*1.6);
@@ -412,7 +426,7 @@ function stepDiscs(dt){
   if(loveMode)loveT+=dt;
 }
 function updateCount(){const n=discs.filter(d=>d.solved).length;
-  const msg=n===discs.length?'All twelve solved. Look to the halo.':`${n} of ${discs.length} coins solved. Touch a coin to hold it.`;
+  const msg=n===discs.length?`All ${discs.length} solved. Look to the halo.`:`${n} of ${discs.length} coins solved. Touch a coin to hold it.`;
   countEl.textContent=msg;hintEl.textContent=msg;if(W)uiRects();
   if(n===discs.length&&!loveMode){loveMode=true;loveT=0}}
 
@@ -444,7 +458,7 @@ function render(){
   g.uniform3f(U.uLv,A.levels,ts.wash,B.levels);g.uniform2f(U.uE0,A.e0,B.e0);
   g.drawArrays(g.TRIANGLE_STRIP,0,4);
   ctx.setTransform(dprC,0,0,dprC,0,0);ctx.clearRect(0,0,W,H);
-  drawPeaks(ts);drawHalo();
+  drawPeaks(ts);drawHalo();drawSlots();
   const pulse=loveMode?.5+.5*Math.sin(loveT*2*Math.PI/3.2-Math.PI/2):0,now=clock();
   for(const d of discs){const y=H-d.y,cp=Math.cos(d.pitch||0),sp=Math.sin(d.pitch||0);
     ctx.save();ctx.translate(d.x,y);
@@ -486,6 +500,16 @@ function drawPeaks(ts){
     ctx.shadowColor='rgba(255,205,110,.8)';ctx.shadowBlur=8;ctx.fillStyle='#d6b25e';ctx.fill();ctx.shadowBlur=0;
     ctx.restore()}
 }
+/* empty golden spaces along the bottom, grouped 4, 3, 3; they are never filled in */
+const SLOTS=[4,3,3];
+function drawSlots(){
+  const w=Math.max(12,Math.min(22,W*.03)),g=w*.38,gw=w*1.25;
+  const total=SLOTS.reduce((t,n)=>t+n*w+(n-1)*g,0)+gw*(SLOTS.length-1);
+  let x=(W-total)/2;const narrow=W<640,y=narrow?H-74:H-22;
+  ctx.save();ctx.lineCap='round';ctx.lineWidth=2;ctx.shadowColor='rgba(255,205,110,.55)';ctx.shadowBlur=6;
+  const gr=ctx.createLinearGradient(0,y-1,0,y+1);gr.addColorStop(0,'#f1d690');gr.addColorStop(1,'#a8822f');ctx.strokeStyle=gr;
+  for(const n of SLOTS){for(let i=0;i<n;i++){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke();x+=w+g}x+=gw-g}
+  ctx.restore()}
 /* LOVE on the halo: each letter glows as its coin is solved, then settles into embossed gold */
 const HALO={L:160,O:122,V:58,E:20};
 function drawHalo(){
@@ -500,10 +524,14 @@ function drawHalo(){
     ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.globalAlpha=Math.min(1,age*2);
     if(glow>0||pulse>0){ctx.shadowColor=`rgba(232,120,70,${Math.max(glow,pulse*.55)})`;ctx.shadowBlur=fs*(.5+1.3*Math.max(glow,pulse*.6));
       ctx.fillStyle=`rgba(240,150,95,${glow*.9})`;ctx.fillText(ch,0,0);ctx.shadowBlur=0}
+    ctx.shadowColor='transparent';
+    /* settles in the same terracotta as a coin's solved answer letter */
     ctx.globalAlpha=Math.min(1,age*2)*settle;
-    ctx.fillStyle='rgba(255,240,200,.7)';ctx.fillText(ch,-.8,-.8);
-    ctx.fillStyle='rgba(50,32,10,.85)';ctx.fillText(ch,.9,.9);
-    ctx.fillStyle='rgb(176,134,58)';ctx.fillText(ch,0,0);
+    const lv=pulse;
+    ctx.shadowColor=`rgba(232,120,70,${.7+.3*lv})`;ctx.shadowBlur=fs*(.6+1.4*lv);
+    ctx.lineWidth=Math.max(1,fs*.09);ctx.strokeStyle='rgba(70,22,8,.85)';ctx.strokeText(ch,0,0);
+    ctx.fillStyle=lv>0?`rgb(${181+60*lv},${83+50*lv},${47+30*lv})`:TERRA;ctx.fillText(ch,0,0);
+    ctx.shadowBlur=0;ctx.fillStyle=`rgba(255,225,190,${.35+.4*lv})`;ctx.fillText(ch,-.4,-.5);
     ctx.restore()}
 }
 function frame(now){
