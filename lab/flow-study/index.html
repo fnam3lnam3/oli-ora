@@ -188,7 +188,9 @@ const IMG={cx:513.5,cy:489,r:478,w:1024,h:996,hx:516,hy:232,hr:167};
 /* ---------- physics (CSS px, y up) ---------- */
 function geom(){
   const m=Math.min(W,H);
-  const R=Math.min(H*.3,W*.26,380);
+  /* coins keep their screen size; the portrait shrinks until its maze crown is just wider than the largest coin */
+  const Rref=Math.min(H*.3,W*.26,380), amin=Math.max(24,Rref*.17), amax=Math.max(28,Rref*.235);
+  const R=Math.min(Rref,1.12*2*amax/(2*IMG.hr/IMG.r));
   const B=Math.max(12,R*.075);
   const Rc=R+B*.5, mg=Math.max(10,R*.06);
   const cx=Rc+mg, cy=H-Rc-mg, D=2*Rc, Re=+reIn.value;
@@ -199,7 +201,7 @@ function geom(){
   const sp=R*(50/IMG.r), hw=R*(4.6/IMG.r);
   const k=2*Math.PI/(3.2*D);
   const box=Math.min(W*.36,H*.44);
-  S={R,B,cx,cy,Rc,D,Re,St,Uv,uvv,T,l,h,G,sp,hw,k,A:.14/k,om:k*Uv*.5,c0:.18*D,nu:Uv*D/Re,box};
+  S={amin,amax,R,B,cx,cy,Rc,D,Re,St,Uv,uvv,T,l,h,G,sp,hw,k,A:.14/k,om:k*Uv*.5,c0:.18*D,nu:Uv*D/Re,box};
   PEAKS[0].bx=W-box;PEAKS[0].by=H-box;PEAKS[1].bx=W-box;PEAKS[1].by=0;
 }
 function psiAt(x,y,skip){
@@ -337,7 +339,7 @@ function freeSpot(a,fromLeft){
     return[x,y]}
   return[fromLeft?-a*2:Math.random()*W,Math.random()*H]}
 function seedDiscs(){discs=[];
-  const amin=Math.max(30,S.R*.17),amax=Math.max(36,S.R*.235);
+  const amin=S.amin,amax=S.amax;
   for(const word of WORDS.slice().sort(()=>Math.random()-.5)){const a=amin+Math.random()*(amax-amin),[x,y]=freeSpot(a,false);discs.push(makeCoin(x,y,a,word,correctIndex(word)))}
   updateCount()}
 const held=d=>d.solved||d.holdUntil>clock();
@@ -477,7 +479,7 @@ function drawPeaks(ts){
 /* LOVE on the halo: each letter glows as its coin is solved, then settles into embossed gold */
 const HALO={L:160,O:122,V:58,E:20};
 function drawHalo(){
-  const k=S.R/IMG.r,fs=IMG.hr*.2*k,now=clock();
+  const k=S.R/IMG.r,fs=Math.max(9,IMG.hr*.2*k),now=clock();
   ctx.font=`700 ${fs}px "Times New Roman",Times,serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   for(const ch of'LOVE'){if(haloT[ch]==null)continue;
     const age=now-haloT[ch],ang=HALO[ch]*Math.PI/180,r=IMG.hr*.8;
