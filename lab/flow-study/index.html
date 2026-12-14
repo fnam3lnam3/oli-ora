@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flow study</title>
+<title>Flow Coins Game</title>
 <meta name="claude:search" content="An animated full-screen artwork and puzzle: a gilded art deco portrait set in a gold coin rim at the top left, with silver streamlines flowing past it like hot plasma, wakes and eddies forming behind gold coins engraved with solvable circular mazes that spell words, and the real contour lines of Sugarloaf Mountain, Maryland and Sawnee Mountain, Georgia held in the corners until the current washes them away. Solving the coins spells LOVE on the halo.">
 <style>
 :root{color-scheme:dark;--ink:#e9e4d8;--gold:#d6b25e;--bg:#0c0d12}
@@ -157,7 +157,7 @@ void main(){
     float slope=0.;
     if(tt<.22)slope=2.4*cos(tt/.22*1.5708);          /* inner wall rising from the portrait */
     else if(tt>.78)slope=-2.2*sin((tt-.78)/.22*1.5708); /* outer edge falling away */
-    float reedN=floor(6.2832*outer/max(uB*.32,3.));
+    float reedN=floor(6.2832*outer/max(uB*.9,3.));
     float reed=tt>.8?sin(th*reedN):0.;
     vec3 nrm=normalize(vec3(-n*slope+vec2(-n.y,n.x)*reed*.55*smoothstep(.8,.9,tt),1.));
     vec3 L=normalize(vec3(-.45,.55,.75));
@@ -200,7 +200,7 @@ function geom(){
   /* coins keep their screen size; the portrait shrinks until its maze crown is just wider than the largest coin */
   const Rref=Math.min(H*.3,W*.26,380), amin=Math.max(24,Rref*.17), amax=Math.max(28,Rref*.235);
   const R=Math.min(Rref,1.12*2*amax/(2*IMG.hr/IMG.r));
-  const B=Math.max(12,R*.075);
+  const B=Math.max(4,R*.025);
   const Rc=R+B*.5, mg=Math.max(10,R*.06);
   const cx=Rc+mg, cy=H-Rc-mg, D=2*Rc, Re=+reIn.value;
   const St=.2175-5.1064/Re, Uv=Math.max(46,m*.07);
