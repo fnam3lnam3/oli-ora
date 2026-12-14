@@ -37,25 +37,25 @@ button.b:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline
 <canvas id="gl"></canvas>
 <canvas id="fx" aria-label="Flow study artwork. Gold maze coins drift past the portrait; the key at the bottom left explains the controls and the mathematics."></canvas>
 <div id="err"><p>This piece needs WebGL, which this browser has turned off.</p></div>
-<button id="key" type="button" aria-expanded="false" aria-controls="card" title="The key: the mathematics of the flow">
+<button id="key" type="button" aria-expanded="false" aria-controls="card" title="Key: the mathematics of the flow">
   <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="rgb(81,57,28)" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="16" r="5.2"/><path d="M15.2 16H27M22.5 16v4.2M26 16v3"/></g><circle cx="10" cy="16" r="1.6" fill="rgb(81,57,28)"/></svg>
 </button>
 <p id="hint" aria-live="polite"></p>
-<div id="card" role="region" aria-label="The key">
-  <h1>The key</h1>
+<div id="card" role="region" aria-label="Key">
+  <h1>Key</h1>
   <p>Each coin spells a word around its rim. Touch a coin to hold it still for seven seconds, trace its maze from the center to the one opening that truly gets out, and click that letter. A solved coin stays where it is. Touch the portrait to return home.</p>
   <p id="count"></p>
   <label for="re">Reynolds number <input id="re" type="range" min="50" max="189" step="1" value="180"> <output id="reOut">180</output></label>
   <div class="row"><button class="b" id="all" type="button">Show all solutions</button><button class="b" id="pause" type="button">Pause</button></div>
-  <h2>The current</h2>
+  <h2>Current</h2>
   <p>The lines are contours of a stream function <code>&psi;</code>, so they never cross, and they crowd together wherever the flow runs fast. <code>&psi;</code> sums a uniform stream turned around the portrait's rim by a doublet, <code>U y (1 &minus; R&sup2;/r&sup2;)</code>; a slow swell; and a K&aacute;rm&aacute;n vortex street shed behind the portrait.</p>
   <p>At Re 180 the wake sits just under about 190, where a cylinder's wake leaves two-dimensional periodic shedding and turns three-dimensional on the road to turbulence. Shedding follows the Strouhal fit of Fey, K&ouml;nig and Eckelmann (1998), <code>St = 0.2175 &minus; 5.1064/Re</code>. The street keeps von K&aacute;rm&aacute;n's stable spacing ratio, 0.281, its strength comes from his drift relation, and each core spreads by Lamb&ndash;Oseen diffusion, <code>r&sup2; = r&#8320;&sup2; + 4&nu;t</code>.</p>
-  <h2>The coins</h2>
+  <h2>Coins</h2>
   <p>A coin disturbs the stream in proportion to how fast the fluid slips past it: a doublet <code>&minus;a&sup2;(u&#8347; &times; r)/r&sup2;</code> built on the slip velocity <code>u&#8347;</code>. A coin carried along with the current barely parts it; a held coin parts it completely. Each coin has its own Reynolds number, <code>Re&#8342; = Re &middot; (2a/D) &middot; |u&#8347;|/U</code>. Above about 5, a pair of standing F&ouml;ppl eddies forms behind it, and the bubble grows as <code>L/2a &asymp; 0.05 Re&#8342;</code>. Above 47 the pair starts to rock and shed at the same Strouhal rate.</p>
   <p>Coins lag the current with a Stokes response time that grows with the square of their size, spin at half the local vorticity (Fax&eacute;n's law), and pitch at the shedding frequency. Each maze's ring count rises with the coin's Reynolds number, and its cell count doubles outward, an echo of the period-doubling road to chaos.</p>
-  <h2>The heat</h2>
+  <h2>Heat</h2>
   <p>The glow is a temperature field. By Bernoulli, static temperature rises where the flow slows, <code>T &minus; T&#8734; &prop; U&sup2; &minus; u&sup2;</code>, so stagnation points burn and the fast gaps between coins run cold. Viscous dissipation, <code>&Phi; &prop; &mu;&omega;&sup2;</code>, adds heat in vortex cores and wakes. The fine filaments in hot regions are a stylized stand-in for shear-layer roll-up, not a solved field.</p>
-  <h2>The mountains</h2>
+  <h2>Mountains</h2>
   <p>The corners hold real contours every 100 feet, from USGS 3DEP elevation by way of the AWS Terrain Tiles: the top 600 feet of Sugarloaf Mountain, Maryland (summit 1,282 feet), at the top right, and the top 1,000 feet of Sawnee Mountain, Georgia (summit 1,946 feet), at the bottom right. Touch a summit to open its trail on AllTrails. Each contour is a streamline: the terrain is added to the stream function, so the flow lines bend in and close around the summit. The swell makes them tremble; after 90 seconds of viewing, the current washes them away until the page is reloaded.</p>
   <p>This is a two-dimensional, incompressible model: it borrows a plasma's look, not magnetohydrodynamics.</p>
 </div>
@@ -70,7 +70,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RE_C=190, MAXD=12, HOLD=7, TOPO_LIFE=90, TOPO_WASH=22;
 let MAXV=40;
 let W=0,H=0,dprG=1,dprC=1,S={},vort=[],discs=[],t=0,paused=reduce,showAll=false,last=0,nextShed=0,shedSign=1,viewT=0,haloT={};
-const HOME=/\/lab\/flow-study\//.test(location.pathname)?'../../index.html':'https://claude.ai/artifact/G9HdRCbWHZL6eeaxpXBkuF';
+/* home: an optional <meta name="flow-home"> wins; served at lab/flow-study/ it is the site's own homepage; otherwise a same-site referrer, then the public site */
+const HOME=(document.querySelector('meta[name=flow-home]')||{}).content||(/\/lab\/flow-study\/?/.test(location.pathname)?'../../index.html':(document.referrer&&new URL(document.referrer).origin===location.origin?document.referrer:'https://juliananeelbauer.com/'));
 const PEAKS=[
   {key:'A',name:'Sugarloaf Mountain',elev:'1,282 ft',src:'topo-sugarloaf.png',levels:6,e0:.03,url:'https://www.alltrails.com/trail/us/maryland/am-thomas-trail-to-sugarloaf-mountain',corner:'tr'},
   {key:'B',name:'Sawnee Mountain',elev:'1,946 ft',src:'topo-sawnee.png',levels:10,e0:.3,url:'https://www.alltrails.com/poi/us/georgia/sawnee-mountain',corner:'br'}];
@@ -533,7 +534,7 @@ fx.addEventListener('pointermove',e=>{const p=pick(...pt(e));for(const d of disc
 fx.addEventListener('pointerleave',()=>{for(const d of discs)d.hover=false});
 fx.addEventListener('pointerdown',e=>{const p=pick(...pt(e));if(p&&p.d&&!p.d.solved){p.d.holdUntil=clock()+HOLD;p.d.vx=p.d.vy=0}});
 fx.addEventListener('click',e=>{const p=pick(...pt(e));if(!p)return;
-  if(p.home){if(HOME.startsWith('http'))window.open(HOME,'_blank','noopener');else location.href=HOME;return}
+  if(p.home){if(/^https?:/.test(HOME)&&new URL(HOME).origin!==location.origin)window.open(HOME,'_blank','noopener');else location.href=HOME;return}
   if(p.peak){window.open(p.peak.url,'_blank','noopener');return}
   if(!p.L||p.d.solved)return;
   if(p.L.ok){p.d.solved=true;const ch=LOVE[p.d.word];if(ch)haloT[ch]=clock();updateCount()}else{p.d.wrong=1;p.d.wrongL=p.L}});
