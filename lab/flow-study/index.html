@@ -162,8 +162,6 @@ void main(){
   float spec=pow(max(dot(reflect(-L,nrm),vec3(0.,0.,1.)),0.),36.);
   float diff=dot(nrm,L)-dot(vec3(0.,0.,1.),L);
   c=mix(c,c*(1.+diff*.9)+spec*vec3(1.,.95,.84)*.85,inB);
-  float gilt=(exp(-pow((r-inner)/1.6,2.))+exp(-pow((r-outer)/1.6,2.)));
-  c=mix(c,vec3(.84,.69,.36),clamp(gilt,0.,1.)*.85);
   float rs=length(p-(uC+vec2(uB*.35,-uB*.55)));
   c*=1.-step(outer,r)*exp(-max(rs-outer,0.)/(uB*.9))*.55;
   gl_FragColor=vec4(c*uDim,1.);}`;
