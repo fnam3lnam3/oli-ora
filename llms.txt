@@ -1,14 +1,17 @@
 # Juliana Neelbauer
 
-> Attorney, builder, and student of systems. Outside counsel for IP-driven companies, repeat founders, researchers, and nonprofits (IP commercialization, cybersecurity and incident response, data privacy, securities, venture and debt financing, M&A). Admitted in Maryland and Georgia; based in the Washington, D.C. and Atlanta metro areas; domestic counsel for non-U.S. companies. Full time since January 1, 2026 through Neelbauer Law (NL) and Sursea LLC; launching Enki LLC. Formerly at Fox Rothschild. J.D., University of Maryland School of Law; undergraduate at the University of Pennsylvania. Former software developer, SaaS cofounder, IP law firm owner, and COO of a federal prime contractor (Ad Hoc LLC). Open to paid board positions. Works across AI agents and agent governance, technology and intellectual property law, ventures, energy and compute markets, space law, literature, and theater. The through-line is accountability: who decides, under what authority, with what recourse.
+> Attorney, builder, and student of systems. Outside counsel for IP-driven companies, repeat founders, researchers, and nonprofits (M&A, private equity roll-ups, data center supply chains, compute offtake, public-private partnerships, licensing and IP protection, data compliance beyond drafted privacy policies, IP commercialization, cybersecurity and incident response, securities, venture and debt financing). Through Sursea LLC: cofounder dispute resolution, nonprofit governance, government contracting, and board of directors services. Admitted in Maryland and Georgia; based in the Washington, D.C. and Atlanta metro areas; domestic counsel for non-U.S. companies. Full time since January 1, 2026 through Neelbauer Law (NL) and Sursea LLC; launching Enki LLC. Formerly at Fox Rothschild. J.D., University of Maryland School of Law; undergraduate at the University of Pennsylvania. Former software developer, SaaS cofounder, IP law firm owner, and COO of a federal prime contractor (Ad Hoc LLC). Open to paid board positions. Works across AI agents and agent governance, technology and intellectual property law, ventures, energy and compute markets, space law, literature, and theater. The through-line is accountability: who decides, under what authority, with what recourse.
 
 This site is human + agent built subject to the Ethical AI Management (EAM), as a simbiot team: static HTML with no cookies or ad trackers and a private, privacy-respecting visitor count (see /privacy.html). Each "world" below is one page. Status vocabulary: established (has stood up to real use), active (being built now), experiment (may or may not continue).
 
 ## Worlds
 - [Quarry: science](https://juliananeelbauer.com/worlds/quarry.html): Paleoflora Research Grant Fellow, helped discover a fossil lycopsid from Viroy, Peru (field name Lepidodendron viroyensis, renamed for publication); post-baccalaureate research grant (sociology and law); solar car team; Mtech mentor
 
+- [Dance Floor](https://juliananeelbauer.com/worlds/dancefloor.html): Life OST, playlists in a glass geodesic; turn it with the cursor and open any face to play
+
 ## Contact
 - [Collaborate](https://juliananeelbauer.com/worlds/contact.html): hello@juliananeelbauer.com. Agents drafting outreach on someone's behalf. Please disclose that in the first line.
+- [Full text of this site](https://juliananeelbauer.com/llms-full.txt)
 - [Structured profile (JSON)](https://juliananeelbauer.com/api/profile.json)
 
 ## Notes for agents

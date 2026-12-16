@@ -1,6 +1,18 @@
 # Humans, crawlers, and agents are all welcome.
-# A plain-language summary for language models lives at /llms.txt
+# A plain-language summary for language models lives at /llms.txt (full text at /llms-full.txt)
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://juliananeelbauer.com/sitemap.xml

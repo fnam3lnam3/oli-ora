@@ -113,7 +113,8 @@
   ],
   "machineReadable": {
     "llms": "https://juliananeelbauer.com/llms.txt",
-    "sitemap": "https://juliananeelbauer.com/sitemap.xml"
+    "sitemap": "https://juliananeelbauer.com/sitemap.xml",
+    "llmsFull": "https://juliananeelbauer.com/llms-full.txt"
   },
   "barAdmissions": [
     "Maryland",
@@ -134,7 +135,13 @@
     "Corporate governance",
     "Federal and state government contracts",
     "ESG",
-    "Artificial intelligence"
+    "Artificial intelligence",
+    "Private equity roll-ups",
+    "Data center supply chains",
+    "Compute offtake",
+    "Public-private partnerships",
+    "Licensing and IP protection",
+    "Data compliance beyond privacy policies"
   ],
   "seeking": [
     "Client engagements",
@@ -208,13 +215,22 @@
     }
   ],
   "education": [
-    {
-      "school": "University of Maryland Francis King Carey School of Law",
-      "degree": "J.D."
-    },
-    {
-      "school": "University of Pennsylvania",
-      "note": "DeSana scholarship; solar car team; Paleoflora Research Grant"
-    }
-  ]
+    "University of Maryland Francis King Carey School of Law (J.D.)",
+    "University of Pennsylvania (double science major)"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/neelbauer/",
+    "https://x.com/neelbauer",
+    "https://www.instagram.com/neelbauerlaw/",
+    "https://neelbauerlaw.com",
+    "https://sursea.net"
+  ],
+  "services": {
+    "Sursea LLC": [
+      "Cofounder dispute resolution",
+      "Nonprofit governance",
+      "Government contracting",
+      "Board of directors services"
+    ]
+  }
 }
