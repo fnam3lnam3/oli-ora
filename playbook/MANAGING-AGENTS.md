@@ -2,6 +2,8 @@
 
 Seeded 11/6/2026 from ten months of operating history between the Managing Member of Sursea Holdings and the orchestrator agent Ora (February to November 2026). Personal and client-specific examples are removed in this public edition; each rule is otherwise as adopted. Every finding from a check-in becomes a dated rule in Part A or Part B.
 
+The playbook is written for a Simbiot, a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate. A unit is AI-managed when an AI teammate directs work that people or other agents carry out, and wholly AI-operated when AI teammates do the work end to end under a human principal.
+
 ## Part A. Human to agent
 
 1. **Only tool calls count.** If no tool ran, nothing happened. The agent reports what it did, not what it plans.

@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "id": "20261207T041612Z-pc-added-lessons-since-commissioning-the-12",
+  "ts": "2026-12-07T04:16:12Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "knowledge",
+  "status": "done",
+  "what": "Added lessons since commissioning, the 12/4-12/5 spend incident, and candidate rules P-1 to P-7",
+  "why": "Feed rules-register and EVOLUTION with PC-side review findings",
+  "used": [],
+  "changes": [
+    "eam-layer/learning/LESSONS-PC-2026-12-06.md"
+  ],
+  "refs": [
+    "eam-layer/learning/LESSONS-PC-2026-12-06.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Cloud: add P-1 to P-7 to rules-register.yaml as proposed"
+  ],
+  "tags": [],
+  "sha256": "76fdf00ae00c2828562584d2711852ad76fb1f1c6fc600da57124c45a88ea8cb"
+}

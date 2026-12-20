@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "20261207T042443Z-pc-chief-of-staff-spanning-all-companies-is",
+  "ts": "2026-12-07T04:24:43Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Chief of Staff spanning all companies is planned, not launching yet; eam-layer is written for a shareable public repo, so PC files were generalized (no vendor names, firm details, file paths or live pause state)",
+  "why": "Principal's direction 12/6",
+  "used": [],
+  "changes": [
+    "eam-layer/comms/LIVE-SETUP-PC-2026-12-06.md",
+    "eam-layer/learning/LESSONS-PC-2026-12-06.md"
+  ],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [
+    "Cloud: mark Chief of Staff as planned in org chart and comms; keep public-release standard in all eam-layer files"
+  ],
+  "tags": [],
+  "sha256": "ca187a3ff39c702c7e62fd84682cce3d559af8443dbc755641da98a9ee453d63"
+}

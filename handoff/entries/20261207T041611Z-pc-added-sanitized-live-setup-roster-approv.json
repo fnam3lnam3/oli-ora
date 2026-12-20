@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "20261207T041611Z-pc-added-sanitized-live-setup-roster-approv",
+  "ts": "2026-12-07T04:16:11Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "knowledge",
+  "status": "done",
+  "what": "Added sanitized live setup: roster, approvals and segmentation as practiced, cost rules, operator duties, metrics; gaps against baseline marked",
+  "why": "Cloud baseline needs the live team setup to reconcile comms files",
+  "used": [
+    "workstation roster and cost-rule files"
+  ],
+  "changes": [
+    "eam-layer/comms/LIVE-SETUP-PC-2026-12-06.md"
+  ],
+  "refs": [
+    "eam-layer/comms/LIVE-SETUP-PC-2026-12-06.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Cloud: reconcile approvals, communication and segmentation yaml against the Gap lines",
+    "Ask principal whether a money-movement window and SLA timeouts exist"
+  ],
+  "tags": [],
+  "sha256": "cc6fae76303751fcb9247bbaf3abdb22e656db352f7ddeba836ed2ac14afe9fb"
+}

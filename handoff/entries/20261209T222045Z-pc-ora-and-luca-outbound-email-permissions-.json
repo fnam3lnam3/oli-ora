@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "id": "20261209T222045Z-pc-ora-and-luca-outbound-email-permissions-",
+  "ts": "2026-12-09T22:20:45Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Ora and Luca outbound email permissions set",
+  "why": "Principal approves the exact draft for any outside address; invoice-delivery-only messages to clients with an approved batched invoice need no per-email approval; standard client-log and prospect messages get a lighter flow",
+  "used": [],
+  "changes": [],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "641c97f585d22c45a605acf1a3b92d46d91f2ce60661dbd82fc4044fd36e9f18"
+}

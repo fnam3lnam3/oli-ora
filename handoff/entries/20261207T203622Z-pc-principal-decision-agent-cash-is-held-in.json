@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T203622Z-pc-principal-decision-agent-cash-is-held-in",
+  "ts": "2026-12-07T20:36:22Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Principal decision: agent cash is held in a DAO owned by the Principal and governed by agents through smart contracts under the charter (constitution) and bylaws",
+  "why": "Clarifies custody and governance of agent pay",
+  "used": [],
+  "changes": [
+    "protocol §4, scorecard docstring, paper, public changelog; live agent pay paragraphs"
+  ],
+  "refs": [
+    "eam-toolkit main"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "0ad230e0d193e8b801cd8a6e8bcada1485ce6ab68930b21ccb8e31a498b4a25d"
+}

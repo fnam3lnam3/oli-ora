@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "id": "20261207T045006Z-pc-orchestrator-instructions-rewritten-from",
+  "ts": "2026-12-07T04:50:06Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Orchestrator instructions rewritten from the inherited consumer-coach prompt to a PMO role prompt; removed text conflicting with charter pts 6 and 7 (concealing human help); payment-timing rule added to all five agents",
+  "why": "Principal's direction 12/6; charter coverage and honest attribution",
+  "used": [],
+  "changes": [
+    "live agent instructions (all five)"
+  ],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [
+    "Watch orchestrator's first runs on the new prompt"
+  ],
+  "tags": [],
+  "sha256": "ee346e1c0a6ea8bbb7bb539ea78dd585bc50cc783abd5838e638bed9bf2e1189"
+}

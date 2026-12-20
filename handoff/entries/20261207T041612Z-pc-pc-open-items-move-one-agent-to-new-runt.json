@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "id": "20261207T041612Z-pc-pc-open-items-move-one-agent-to-new-runt",
+  "ts": "2026-12-07T04:16:12Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "handoff",
+  "status": "done",
+  "what": "PC open items: move one agent to new runtime after budget raise; backoff on budget errors; tool-result and per-run caps; per-agent keys; Marshall templates draft unpushed; Ora and Cato lack charter text",
+  "why": "Close of PC logging pass",
+  "used": [],
+  "changes": [],
+  "refs": [
+    "eam-layer/comms/LIVE-SETUP-PC-2026-12-06.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal: decide Marshall ZDR stance vs ratified pt 8",
+    "Principal: add charter text to Ora and Cato instructions?"
+  ],
+  "tags": [],
+  "sha256": "9369a6dba066e802947002fd1d108e9f2c1c718bde6e9f81d1b79b1148bce684"
+}

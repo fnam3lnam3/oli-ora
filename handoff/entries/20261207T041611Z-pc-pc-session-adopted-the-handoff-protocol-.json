@@ -1,0 +1,27 @@
+{
+  "v": 1,
+  "id": "20261207T041611Z-pc-pc-session-adopted-the-handoff-protocol-",
+  "ts": "2026-12-07T04:16:11Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "tool",
+  "status": "done",
+  "what": "PC session adopted the handoff protocol; oli-ora cloned, harness and sursea-agent-evals checked out on this branch as separate worktrees",
+  "why": "Principal approved adopting the cross-session log on 12/6",
+  "used": [
+    "git",
+    "gh"
+  ],
+  "changes": [
+    "local worktrees only"
+  ],
+  "refs": [
+    "handoff/README.md"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [],
+  "sha256": "039bdaa7b082b785f35af33d39fb547051ead423b021a6fa98f678fb4e9b3e1f"
+}

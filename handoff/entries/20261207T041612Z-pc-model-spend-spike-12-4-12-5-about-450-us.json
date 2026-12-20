@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261207T041612Z-pc-model-spend-spike-12-4-12-5-about-450-us",
+  "ts": "2026-12-07T04:16:12Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "incident",
+  "status": "done",
+  "what": "Model spend spike 12/4-12/5 (about 450 USD); prompt caching never hit after move to Opus 5.5; workspace budget exceeded, agents blocked",
+  "why": "Record cause and fix for the cost study",
+  "used": [
+    "usage table per model call"
+  ],
+  "changes": [
+    "agent model settings; runtime caching fix pushed 12/5"
+  ],
+  "refs": [
+    "eam-layer/learning/LESSONS-PC-2026-12-06.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Verify cache share above 70 percent on one agent once budget is raised"
+  ],
+  "tags": [],
+  "sha256": "bb90e82f948821ffcdfca5184ef50d3a322e815a1d1450f15599977355b7119d"
+}

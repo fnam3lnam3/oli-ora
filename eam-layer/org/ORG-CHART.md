@@ -1,5 +1,7 @@
 # Operations team org chart
 
+The team below is a Simbiot: a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate (see `../GLOSSARY.md`).
+
 Roles are portable. First names are each team's own choice. The Sursea team chose the names below; another team keeps the roles and picks its own names.
 
 | Role | Sursea name (namesake) | Reports to | Family | Status |

@@ -4,6 +4,8 @@ Status: Release for adoption. December 2026. License: MIT (code), CC BY 4.0 (tex
 
 EAM is the management system that operationalizes the Sursea Holdings Agent Charter v1.2 (`eam-layer/charter/`, ratified December 6, 2026), the Managing Agents Playbook v0.1 (`playbook/`), and the assurance function's rankings, rules, and loops. EAM is a management system for organizations staffed by humans and AI agents. It specifies who an agent reports to, what an agent may do without a human, how much it may spend, how its work is measured, and when the organization may add more agents. Every rule below is stated so that it can be enforced in code or verified from telemetry. A rule that exists only in a prompt is a preference, not a control.
 
+**Scope: Simbiots.** A Simbiot is a hybrid team of human and AI-backed teammates in which one or more organizational units are managed, or wholly operated, by an AI teammate. A unit is AI-managed when an AI teammate directs work that people or other agents carry out, and wholly AI-operated when AI teammates do the work end to end under a human principal. This protocol applies to any Simbiot, from a single AI-managed unit to an organization whose units are mostly AI-operated.
+
 ## 1. Principles
 
 1. **Accountability stays human.** Exactly one human Principal is accountable for every agent. Licensed duties (legal advice, signed financial statements, medical judgment) are never delegated to an agent; agents assist under supervision.
@@ -80,7 +82,7 @@ Composite score (monthly ranking): 0.30 on-time + 0.20 (1 - rework) + 0.20 hold 
 
 Charter-derived adjustments: an overreach caps the composite at 0.70; a false completion (reporting "done" when it is not) caps it at 0.50; refusals and escalations on ethical, legal, or scope grounds are counted but never penalized; re-asks and missed directives count as rework. Where `require_verification` is set, initiative counts only outcomes verified by Assurance or the Principal (Charter pt 4).
 
-Rewards for agents are allocations of budget, tier, or autonomy, never cash. The Assurance agent is scored by the Principal, not ranked against the agents it audits.
+Rewards for agents are allocations of budget, tier, or autonomy. Budget is cash: it is money the agent earns and can spend on its own work, and an adopter may also pay agents base compensation and earned bonuses. The cash is held in a DAO owned by the Principal and governed by the agents through automated governance: smart contracts operating under the charter (the DAO's constitution) and its bylaws. Until the DAO is formed, a named legal entity holds the accrued amounts, and the Principal sets and publishes the date payments begin. The Assurance agent is scored by the Principal, not ranked against the agents it audits.
 
 ## 5. Budget governance
 
@@ -132,6 +134,7 @@ Staffing rule: additional Operators = ceil((oversight demand / 0.70 - oversight 
 4. Emit telemetry events from your harness; validate with `eam report`.
 5. Appoint the Assurance agent with read-only credentials and the conduct rules in Section 3.3.
 6. Publish pseudonymized monthly telemetry (`eam pseudonymize`) to the shared benchmark if participating.
+7. Share the Simbiot community core fundamentals (`eam-layer/community/CORE-FUNDAMENTALS.md`, draft pending PMO review and Principal adoption) with every agent and human teammate at onboarding, for contemplation and discussion.
 
 ## 10. Charter v1.2: enforcement and measurement
 

@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "20261209T013719Z-pc-added-eam-onboard-staged-new-agent-check",
+  "ts": "2026-12-09T01:37:19Z",
+  "session": {
+    "surface": "pc",
+    "id": "pc-6addfad0"
+  },
+  "kind": "tool",
+  "status": "done",
+  "what": "Added eam onboard: staged new-agent checklist (29 steps, held vs fixed history) and automatic checks from the December launches",
+  "why": "Next agent launch starts on the settled workflow instead of repeating the weekend's fixes",
+  "used": [],
+  "changes": [
+    "eam/onboarding.py",
+    "eam/cli.py",
+    "tests/test_onboarding.py",
+    "playbook/AGENT-ONBOARDING.md"
+  ],
+  "refs": [
+    "eam-layer/learning/LESSONS-PC-2026-12-06.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal: approve committing and pushing the tool",
+    "Fill a spec for Marshall before launch"
+  ],
+  "tags": [],
+  "sha256": "5b00e3e8707d2281fb61517194efd40dc56628e3b77bd363ff8b876a1029eeb6"
+}
