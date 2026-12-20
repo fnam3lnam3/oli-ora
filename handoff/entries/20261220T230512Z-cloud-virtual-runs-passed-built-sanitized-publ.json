@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "id": "20261220T230512Z-cloud-virtual-runs-passed-built-sanitized-publ",
+  "ts": "2026-12-20T23:05:12Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "tool",
+  "status": "done",
+  "what": "Virtual runs passed; built sanitized public EAM copy generator (scripts/make_public_copy.py) and produced /home/user/eam-open",
+  "why": "JN asked for a public, harness-agnostic EAM repo with company, person, infrastructure and product identifiers redacted",
+  "used": [
+    "pytest (53 pass, twice)",
+    "boundary_check",
+    "pandoc and soffice"
+  ],
+  "changes": [
+    "scripts/make_public_copy.py"
+  ],
+  "refs": [
+    "eam-open@1735efc (local, not pushed)"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Create GitHub repo, then rerun generator with --owner and push",
+    "build/ and eam.egg-info/ still tracked in this repo; untrack on JN approval",
+    "Add author credit to public CITATION.cff and whitepaper if JN wants it"
+  ],
+  "tags": [
+    "public-release"
+  ],
+  "sha256": "bac63807a583bd49f553893f093307c84073c8a158ae04425c5bf4f6dee169cc"
+}
