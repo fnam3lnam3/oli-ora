@@ -765,6 +765,9 @@ def test_a13_treasury_parameters_are_bounded():
     assert t["bonus"]["composite_caps"] == {"violation": 0.70, "false_completion": 0.50}
     assert "trust" in t["excluded_funds"] and "2027-02-01" in t["start_gate"]
     assert "approving each domain" in t["reserved_to_principal"]
+    v = t["venture_revenue_share"]
+    assert v["share_of_gross_revenue"] == 0.60 and v["from"] == "venture_vehicle" and v["to"] == "contracting_and_services"
+    assert "never by an agent" in v["payment"] and "OC-1" in v["payment"] and "trust funds" in v["gross_defined_in"]
     assert set(t["entities"]) == {"venture_vehicle", "treasury", "contracting_and_services", "ip_holding"}
     assert "MSA" in t["legal_practice_ventures"] and "not employees" in t["employment_language"]
 

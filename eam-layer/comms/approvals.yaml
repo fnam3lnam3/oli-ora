@@ -71,6 +71,15 @@ treasury:
     large_spend_vote: {threshold: "over 25 percent of envelope", required: "two thirds of live agents"}
     ordinary_vote: "majority of live agents; one agent, one vote"
   start_gate: "Payments begin on the date the principal publishes, not before 2027-02-01, and only after counsel review and the ledger hash chain (red team R2) are complete"
+  venture_revenue_share:
+    # Set by the principal on 2026-12-21; takes effect with the services contract between the venture vehicle and the contracting entity.
+    from: venture_vehicle
+    to: contracting_and_services
+    share_of_gross_revenue: 0.60
+    cadence: "semi-monthly (twice a month); confirm if the principal meant every two months"
+    covers: "management consulting, infrastructure, and the agents' cost of living for the venture; there is no second cost-of-living charge"
+    gross_defined_in: "the services contract, excluding refunds, chargebacks, pass-throughs, taxes collected and any client or trust funds"
+    payment: "standing instruction logged verbatim (OC-7); computed twice (OC-1) from the complete revenue ledger (OC-2); queued by agents and released by a human inside the movement window (OC-6), never by an agent; itemized confirmation after execution (OC-8)"
   reserved_to_principal: [contract admin key, charter amendments, lifting a pause, approving each domain]
 proposed_classes:
   # PROPOSED, not in force. Adopt by moving the entry into `classes` with the principal's written decision.
@@ -82,7 +91,7 @@ proposed_classes:
     proposed_limits:
       capital: "reaches the venture vehicle only by documented loan or contribution (the treasury entity is not its member), never from the reserve; lesser of 50 percent of surplus above the reserve and 5000 per milestone tranche"
       ip: "the IP entity licenses agent code royalty-free; the venture owns its work product"
-      revenue: "the venture repays its own cost of living to the contracting entity"
+      revenue: "the venture pays the contracting entity the share in treasury.venture_revenue_share, which covers its cost of living"
       excluded: "legal practice, licensed financial or tax advice, trust funds, and client data of other ventures"
       ending: "wind-down follows charter pt 5; residual capital returns to the treasury reserve"
       pause: "pause_agent and A12 apply to a venture's agents"

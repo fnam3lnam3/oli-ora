@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "20261221T170309Z-cloud-recorded-enki-llc-revenue-share-60-perce",
+  "ts": "2026-12-21T17:03:09Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Recorded Enki LLC revenue share: 60 percent of gross revenue to Sursea LLC semi-monthly for management consulting and infrastructure",
+  "why": "JN set the venture's payment to Sursea LLC; it covers the agents' cost of living for the venture, so no second COL charge",
+  "used": [
+    "pytest"
+  ],
+  "changes": [
+    "eam-layer/comms/approvals.yaml (treasury.venture_revenue_share, A14 revenue)",
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.9)",
+    "tests/test_eam.py"
+  ],
+  "refs": [],
+  "decisions": [
+    "Interpreted bi-monthly as twice a month"
+  ],
+  "follow_ups": [
+    "JN: confirm semi-monthly versus every two months; decide whether Enki-sourced fees count toward Sursea LLC's net project contribution for the 20 percent DAO allocation (not applied)",
+    "MSA must define gross and consider a cash floor so a 60 percent gross share cannot starve Enki LLC"
+  ],
+  "tags": [
+    "dao"
+  ],
+  "sha256": "32538c7a075149605e61f6b0e87c8424741ec04fc4821d5a36c95deb4e19ea65"
+}
