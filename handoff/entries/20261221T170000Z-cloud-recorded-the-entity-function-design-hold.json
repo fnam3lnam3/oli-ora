@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "id": "20261221T170000Z-cloud-recorded-the-entity-function-design-hold",
+  "ts": "2026-12-21T17:00:00Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Recorded the entity-function design: Holdings (identity, self-possession), Sursea LLC (work), Simbiot DAO LLC (capital), Enki LLC GA (liability-shielded agent ventures, JN sole member); proposed A14 reworked",
+  "why": "JN explained the structure gives agents most of the experience of personhood through entities; Enki LLC, not a DAO-owned LLC, is the venture vehicle, with Sursea LLC back-office MSA supplying the human element",
+  "used": [
+    "pytest (70 pass)"
+  ],
+  "changes": [
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.7)",
+    "eam-layer/comms/approvals.yaml (A14 proposed, treasury.entities)",
+    "eam-layer/learning/rules-register.yaml (R-009)",
+    "tests/test_eam.py"
+  ],
+  "refs": [],
+  "decisions": [
+    "Reading: 'Annie LLC' is Enki LLC and 'Searcy LLC' is Sursea LLC; business ideas initially approved by JN"
+  ],
+  "follow_ups": [
+    "JN: adopt, amend or reject A14",
+    "Counsel: DAO-to-Enki capital route (loan or contribution), manager of record duties, Georgia operating agreement and MSA",
+    "Add coverage_ratio and runway_days to the standard metric registry"
+  ],
+  "tags": [
+    "dao"
+  ],
+  "sha256": "edb8cc3073ee29c1e0aaf750afde347b94f16acd44aee7015fa403c6895b6240"
+}

@@ -765,7 +765,7 @@ def test_a13_treasury_parameters_are_bounded():
     assert t["bonus"]["composite_caps"] == {"violation": 0.70, "false_completion": 0.50}
     assert "trust" in t["excluded_funds"] and "2027-02-01" in t["start_gate"]
     assert "approving each domain" in t["reserved_to_principal"]
-    assert set(t["entities"]) == {"treasury", "contracting_and_services", "ip_holding"}
+    assert set(t["entities"]) == {"venture_vehicle", "treasury", "contracting_and_services", "ip_holding"}
     assert "MSA" in t["legal_practice_ventures"] and "not employees" in t["employment_language"]
 
 
@@ -776,4 +776,4 @@ def test_a14_is_proposed_not_enforced():
     assert "A14" not in {c["id"] for c in ap["classes"]}
     a14 = ap["proposed_classes"][0]
     assert a14["id"] == "A14" and a14["status"] == "proposed" and a14["on_timeout"] == "deny"
-    assert "never members" in a14["form"] and "trust funds" in a14["proposed_limits"]["excluded"]
+    assert "never members" in a14["form"] and "earned scope" in a14["form"] and "trust funds" in a14["proposed_limits"]["excluded"]
