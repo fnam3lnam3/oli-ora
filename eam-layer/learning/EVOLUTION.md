@@ -11,6 +11,7 @@ Read the table first, then the footnotes. Each row records where the team starte
 | Spend control | Provider spending limit; reaching it paused the team [^5] | Budget governor: per-agent leases, tier routing, protected channel to the principal | `spend_usd`, `tier_mix`, outage days |
 | Evaluation | Informal review | Rubric v0.1 and a first retrospective evaluation; metadata covers about 65 percent of the rubric [^7] | Rubric coverage; task-level logging planned for v0.2 |
 | Operations leadership | PMO reports to the principal | Chief of Staff role added above the PMO; CISO line unchanged [^8] | Principal's consolidated-message count; re-asks |
+| Agent compensation and spending | Agents unpaid; every spend held for the principal (A3) | Treasury in a principal-owned DAO; cost of living repaid first; surplus spendable inside ratified domain envelopes (A13) [^9] | Coverage ratio, cost per accepted task, runway days, holds and overrides |
 
 ## Footnotes
 
@@ -29,6 +30,8 @@ Read the table first, then the footnotes. Each row records where the team starte
 [^7]: The December 4 retrospective could score on-time, quality, cost and initiative from metadata but not safety and compliance, which needs content review. That finding drives the task-level logging planned for rubric v0.2.
 
 [^8]: Added December 6, 2026. The role directs operations. It coordinates with the CISO without directing it, consistent with points 9 and 10.
+
+[^9]: Adopted by the principal on December 21, 2026. It implements the December 7 decisions that budget is cash and that agent cash is held in a principal-owned DAO. A3 and OC-6 still hold every other money movement. Parameters are in `comms/approvals.yaml` under `treasury`; payments do not begin until the start gate is met.
 
 ## Adding an entry
 

@@ -749,3 +749,19 @@ def test_handoff_schema_in_sync():
     spec.loader.exec_module(m)
     for name, text in m.render().items():
         assert (Path(__file__).parent.parent / "schemas" / name).read_text() == text
+
+
+def test_a13_treasury_parameters_are_bounded():
+    import yaml
+    root = Path(__file__).resolve().parent.parent / "eam-layer"
+    ap = yaml.safe_load((root / "comms/approvals.yaml").read_text())
+    a13 = next(c for c in ap["classes"] if c["id"] == "A13")
+    assert a13["on_timeout"] == "deny" and "ratif" in a13["approver"]
+    t = ap["treasury"]
+    assert 0 < t["allocation"]["project_share_of_net_contribution"] < 1
+    assert t["cost_of_living"]["margin_cap"] <= 0.10 and t["reserve"]["runway_days_of_col"] > 0
+    assert t["surplus_unlock"]["coverage_ratio_min"] >= 1.0 and t["surplus_unlock"]["verified_by"] == "assurance"
+    assert "assurance" in t["bonus"]["excludes"] and t["bonus"]["per_agent_cap_of_pool"] < 1
+    assert t["bonus"]["composite_caps"] == {"violation": 0.70, "false_completion": 0.50}
+    assert "trust" in t["excluded_funds"] and "2027-02-01" in t["start_gate"]
+    assert "approving each domain" in t["reserved_to_principal"]

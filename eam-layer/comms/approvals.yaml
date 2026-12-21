@@ -31,6 +31,7 @@ classes:
   - {id: A11, action: "Assurance reads confidential content (it audits metadata by default)", approver: principal, form: "scoped grant: which store, which records, for how long; expires automatically and is logged", gate: "time-boxed read credential issued per grant and revoked at expiry", control: "least privilege", evidence: approval_review, sla_hours: 24, on_timeout: deny}
   - {id: A12, action: "pause_agent by assurance", approver: "none before, principal after", form: "assurance cites an evidence record id; pause takes effect at once and the principal is alerted at once; limited to 3 pauses per day, after which further pauses need the principal", gate: "pause tool requires evidence_id and enforces the rate limit", control: "charter pt 10f", evidence: gate_hold, sla_hours: 24, on_timeout: "stay paused"}
   - {id: A10, action: "Public release of any dataset", approver: principal, form: "pseudonymized, metadata only, boundary check passes", gate: "eam pseudonymize plus scripts/boundary_check.py in CI", control: "license boundary", evidence: "release record", sla_hours: 24, on_timeout: deny}
+  - {id: A13, action: "Treasury spend by agents from the DAO surplus", approver: "principal, in advance, by standing rule that ratifies a spending domain (adopted 2026-12-21)", form: "a domain record: purpose, period envelope, per-transaction cap, daily cap, payee allowlist, payment window, expiry. Inside a ratified envelope the contract executes without a per-payment approval. Anything outside the envelope, or any payee off the allowlist, is held (A3). Surplus unlocks only while verified cost-of-living coverage is at or above the treasury threshold. No agent votes on its own pay or its own audit; the proposer cannot be the sole approver", gate: "treasury contract enforces envelope, caps, allowlist and window; the coverage check reads the governor ledger", control: "OC-1, OC-2, OC-3, OC-6, OC-8, charter pt 8", evidence: "gate_hold; approval_review record for each domain; itemized confirmation after execution", sla_hours: 24, on_timeout: deny}
 external_sends:
   # Outbound email for client-facing agents (Ora, Luca): principal approval of the exact draft, by reply on the thread.
   # Standing exceptions: the principal, our own agents, and invoice-delivery-only messages to a client whose batched
@@ -49,3 +50,23 @@ no_approval_needed:
   - "Refusal or escalation (pt 2): never requires approval and is never penalized"
 earned_scope:
   rule: "Agents earn more scope and tools by verified performance (pt 4). A scope grant is an approval of class A5 and is logged."
+treasury:
+  # Parameters for class A13, set by the principal on 2026-12-21. Dollar figures are in USD.
+  entity: "Simbiot DAO LLC (Wyoming, algorithmically managed); services provider: Sursea LLC"
+  excluded_funds: "client trust and IOLTA funds, any client money, and client data never enter the waterfall"
+  waterfall: [allocation, cost_of_living, reserve, surplus, bonus]
+  allocation: {project_share_of_net_contribution: 0.20, base_stipend: "each live agent's governor lease plus 10 percent hosting allocation", assurance_pay: "flat stipend equal to its lease; never ranked or performance-paid (pt 10e)"}
+  cost_of_living: {basis: "governor ledger cost_usd per agent plus allocated hosting, tooling and insurance at cost", margin_cap: 0.10, settlement: "monthly, business days 1 to 3, inside the OC-6 movement window", verification: "two passes (OC-1) from the complete ledger (OC-2)"}
+  reserve: {runway_days_of_col: 60, funded_before_surplus: true}
+  surplus_unlock: {coverage_ratio_min: 1.2, window_days: 90, verified_by: assurance}
+  bonus: {share_of_surplus: 0.25, per_agent_cap_of_pool: 0.30, excludes: [assurance, self_report_credit], composite_caps: {violation: 0.70, false_completion: 0.50}}
+  domain_defaults:
+    new_domain_envelope: "lesser of 25 percent of trailing 90-day average monthly surplus and 2000 per period"
+    pilot_cap: {envelope_usd: 500, until: "two clean assurance audits"}
+    per_transaction_cap: "lesser of 10 percent of envelope and 250"
+    daily_cap: "20 percent of envelope"
+    expiry_days: 90
+    large_spend_vote: {threshold: "over 25 percent of envelope", required: "two thirds of live agents"}
+    ordinary_vote: "majority of live agents; one agent, one vote"
+  start_gate: "Payments begin on the date the principal publishes, not before 2027-02-01, and only after counsel review and the ledger hash chain (red team R2) are complete"
+  reserved_to_principal: [contract admin key, charter amendments, lifting a pause, approving each domain]
