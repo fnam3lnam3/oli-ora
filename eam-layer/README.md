@@ -14,6 +14,7 @@ Nothing here depends on a particular agent runtime, and nothing here is licensed
 | `security/` | Controls tied to the team structure, and the duties of the human principal and operator |
 | `learning/` | What changed since commissioning (footnoted), lessons, and the register of rules and freedoms |
 | `telemetry/` | Standard metric registry and the logging and reporting plan every adopter starts with |
+| `archive/` | Memorial files for decommissioned agents (template and rules) |
 | `adapters/` | The contract any harness meets to sit under this layer |
 | `community/` | Simbiot community core fundamentals (draft, pending PMO review and principal adoption) |
 | `GLOSSARY.md` | Key terms, including Simbiot: a hybrid human and AI team with one or more units run by an AI teammate |

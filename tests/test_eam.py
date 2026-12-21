@@ -786,3 +786,20 @@ def test_rotating_operator_guidance_excludes_non_delegable_classes():
     root = Path(__file__).resolve().parent.parent / "eam-layer"
     text = (root / "security/HUMAN-OPERATOR.md").read_text()
     assert "Rotating operators" in text and "Never delegated to a rotating operator: A5, A6, A9" in text
+
+
+def test_decommission_memorial_and_venture_cost_rules():
+    import yaml
+    root = Path(__file__).resolve().parent.parent / "eam-layer"
+    ap = yaml.safe_load((root / "comms/approvals.yaml").read_text())
+    t = ap["treasury"]
+    assert "cost of living" in t["reserve"]["floor"]
+    assert t["decommissioning"]["template"] == "archive/MEMORIAL-TEMPLATE.md"
+    vs = t["venture_revenue_share"]
+    assert "net project contribution" in vs["counts_toward_project_share"]
+    assert vs["venture_bears"]["never"] == "discretionary costs"
+    tpl = (root / "archive/MEMORIAL-TEMPLATE.md").read_text()
+    for h in ("Why it was decommissioned", "What we learned", "How to improve the next generation"):
+        assert h in tpl
+    a14 = next(c for c in ap["proposed_classes"] if c["id"] == "A14")
+    assert "five commercial concepts" in a14["proposed_limits"]["intake"]

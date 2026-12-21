@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261221T171026Z-cloud-recorded-principal-decisions-enki-fees-c",
+  "ts": "2026-12-21T17:10:26Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Recorded principal decisions: Enki fees count toward project share, COL floor and stipend funding, decommission memorial, venture cost rules, Friday concept intake",
+  "why": "Principal clarified treasury floor, COL funding, venture costs and idea intake on 2026-12-21",
+  "used": [
+    "principal statement; approvals.yaml; charter pt 5"
+  ],
+  "changes": [
+    "approvals.yaml treasury and A14; rules-register R-010; eam-layer/archive memorial template; test; paper v0.11"
+  ],
+  "refs": [
+    "eam-layer/archive/MEMORIAL-TEMPLATE.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to confirm horizon of the COL floor and whether venture-borne costs are netted before the 60 percent share"
+  ],
+  "tags": [],
+  "sha256": "08a3df620251ede922c850c4f15002236afea1e02a4a95185f93c87c7a1a3f7e"
+}
