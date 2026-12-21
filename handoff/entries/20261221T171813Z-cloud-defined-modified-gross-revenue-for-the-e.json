@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261221T171813Z-cloud-defined-modified-gross-revenue-for-the-e",
+  "ts": "2026-12-21T17:18:13Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Defined modified gross revenue for the Enki share and separated COL under an independent contractor agreement",
+  "why": "Principal clarified on 2026-12-21",
+  "used": [
+    "principal statement; approvals.yaml venture_revenue_share and treasury.col_funding"
+  ],
+  "changes": [
+    "approvals.yaml, test, paper v0.12"
+  ],
+  "refs": [
+    "eam-layer/comms/approvals.yaml"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Draft the DAO to Sursea LLC independent contractor agreement and confirm its direction and rate"
+  ],
+  "tags": [],
+  "sha256": "306f6e7570d2db2cac8aedc066b38458b2f8a2e590b4e71b957721ed75ef5813"
+}

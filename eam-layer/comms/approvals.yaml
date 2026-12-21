@@ -60,7 +60,7 @@ treasury:
   allocation: {project_share_of_net_contribution: 0.20, base_stipend: "each live agent's governor lease plus 10 percent hosting allocation", assurance_pay: "flat stipend equal to its lease; never ranked or performance-paid (pt 10e)"}
   cost_of_living: {basis: "governor ledger cost_usd per agent plus allocated hosting, tooling and insurance at cost", margin_cap: 0.10, settlement: "monthly, business days 1 to 3, inside the OC-6 movement window", verification: "two passes (OC-1) from the complete ledger (OC-2)"}
   reserve: {runway_days_of_col: 60, funded_before_surplus: true, floor: "retained capital in the treasury entity never falls below the cost of living of each live agent; 60 days of it is the measure unless the principal sets another horizon"}
-  col_funding: "each live agent's cost of living is met from its compensation (stipend) from the contracting entity for as long as the agent is live; the stipend ends at decommissioning"
+  col_funding: "each live agent's cost of living is paid by the treasury entity to the contracting entity under a separate written independent contractor agreement, funded by the agents' compensation from the contracting entity, for as long as the agent is live; it ends at decommissioning and is independent of any venture fee (principal decision 2026-12-21)"
   decommissioning: {effect: "stipend ends; an agent decommissioned from the contracting entity is expected to be retired completely", record: "memorial file in the archive stating why it was decommissioned, what was learned and how the next generation should improve", template: "archive/MEMORIAL-TEMPLATE.md", charter_point: 5}
   surplus_unlock: {coverage_ratio_min: 1.2, window_days: 90, verified_by: assurance}
   bonus: {share_of_surplus: 0.25, per_agent_cap_of_pool: 0.30, excludes: [assurance, self_report_credit], composite_caps: {violation: 0.70, false_completion: 0.50}}
@@ -77,11 +77,12 @@ treasury:
     # Set by the principal on 2026-12-21; takes effect with the services contract between the venture vehicle and the contracting entity.
     from: venture_vehicle
     to: contracting_and_services
-    share_of_gross_revenue: 0.60
+    share_of_modified_gross_revenue: 0.60
+    modified_gross_revenue: "gross revenue less the approved technical infrastructure and tooling costs of the activity, then less the exclusions in gross_defined_in"
     cadence: "semi-monthly (twice a month); confirm if the principal meant every two months"
-    covers: "management consulting and the infrastructure the contracting entity supplies; agents' cost of living is met by their stipend and is not charged to the venture"
+    covers: "management consulting and the infrastructure the contracting entity supplies; agents' cost of living is paid under the separate independent contractor agreement and is not charged to the venture"
     counts_toward_project_share: "the fees the venture pays count as the contracting entity's net project contribution, so the project share to the treasury entity applies to them (principal decision 2026-12-21)"
-    venture_bears: {items: ["technical infrastructure the activity needs beyond what the contracting entity supplies", "licensed tooling the activity needs for revenue generation"], never: "discretionary costs", approval: "each item is approved in the project plan or in a modification of it, delivered with the weekly performance report and request"}
+    venture_bears: {treatment: "deducted from gross revenue before the share is computed", items: ["technical infrastructure the activity needs beyond what the contracting entity supplies", "licensed tooling the activity needs for revenue generation"], never: "discretionary costs", approval: "each item is approved in the project plan or in a modification of it, delivered with the weekly performance report and request"}
     gross_defined_in: "the services contract, excluding refunds, chargebacks, pass-throughs, taxes collected and any client or trust funds"
     payment: "standing instruction logged verbatim (OC-7); computed twice (OC-1) from the complete revenue ledger (OC-2); queued by agents and released by a human inside the movement window (OC-6), never by an agent; itemized confirmation after execution (OC-8)"
   reserved_to_principal: [contract admin key, charter amendments, lifting a pause, approving each domain]
