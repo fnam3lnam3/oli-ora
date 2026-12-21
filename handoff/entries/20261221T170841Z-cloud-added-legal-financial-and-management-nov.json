@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261221T170841Z-cloud-added-legal-financial-and-management-nov",
+  "ts": "2026-12-21T17:08:41Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Added legal, financial and management novelty section, open research questions and verified references to the DAO paper (v0.10)",
+  "why": "Principal asked for an academic grounding page with verified citations from recognized journals only",
+  "used": [
+    "web search verification of each citation; private-docs paper; build script"
+  ],
+  "changes": [
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md sections 7 to 9 and references"
+  ],
+  "refs": [
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Confirm Kolt Notre Dame Law Review final cite; counsel to review characterizations"
+  ],
+  "tags": [],
+  "sha256": "87011a03b0201d75c4f9730dfbdaf1fe8189428e6b79c46e45523d851e8ded40"
+}
