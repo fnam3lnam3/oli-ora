@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "id": "20261221T165116Z-cloud-principal-adopted-approval-class-a13-env",
+  "ts": "2026-12-21T16:51:16Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Principal adopted approval class A13 (envelope-bound agent treasury spend) and set treasury parameters",
+  "why": "JN directed adoption of A13 and parameters so agent pay and self-governed spending can proceed under the Simbiot DAO structure",
+  "used": [
+    "pytest (69 pass)",
+    "boundary_check"
+  ],
+  "changes": [
+    "eam-layer/comms/approvals.yaml (A13, treasury block)",
+    "eam-layer/learning/rules-register.yaml (R-008)",
+    "eam-layer/learning/EVOLUTION.md (row, footnote 9)",
+    "tests/test_eam.py",
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.2)"
+  ],
+  "refs": [],
+  "decisions": [
+    "Project share 20%; COL margin cap 10%; reserve 60 days; unlock at coverage 1.2 over 90 days; bonus 25% of surplus, 30% per-agent cap; pilot envelope 500; start not before 2027-02-01 after counsel review and ledger hash chain"
+  ],
+  "follow_ups": [
+    "Counsel review: WY DAO pinpoint cites, tax, MD/GA ethics, securities",
+    "Build ledger hash chain (R2) before first payment",
+    "Confirm entity names; file Simbiot DAO LLC",
+    "PC session: apply A13 to live approvals and brief agents"
+  ],
+  "tags": [
+    "dao",
+    "approvals"
+  ],
+  "sha256": "00783ad0af5aceb41907bb72f71dd1a211feeacdbf47d4fc0399776703712977"
+}
