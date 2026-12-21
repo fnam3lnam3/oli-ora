@@ -52,7 +52,9 @@ earned_scope:
   rule: "Agents earn more scope and tools by verified performance (pt 4). A scope grant is an approval of class A5 and is logged."
 treasury:
   # Parameters for class A13, set by the principal on 2026-12-21. Dollar figures are in USD.
-  entity: "Simbiot DAO LLC (Wyoming, algorithmically managed); services provider: Sursea LLC"
+  entities: {treasury: "principal-owned DAO LLC (algorithmically managed)", contracting_and_services: "operating entity that contracts with the principal's ventures, gives agents their work and supplies infrastructure", ip_holding: "entity that owns the agent code and licenses it royalty-free for agent operation"}
+  legal_practice_ventures: "pay the contracting entity a fixed fee for services at fair value, never a percentage of legal fees (professional-conduct Rule 5.4)"
+  employment_language: "agents are not employees; none is used with counterparties (charter pts 6, 7)"
   excluded_funds: "client trust and IOLTA funds, any client money, and client data never enter the waterfall"
   waterfall: [allocation, cost_of_living, reserve, surplus, bonus]
   allocation: {project_share_of_net_contribution: 0.20, base_stipend: "each live agent's governor lease plus 10 percent hosting allocation", assurance_pay: "flat stipend equal to its lease; never ranked or performance-paid (pt 10e)"}

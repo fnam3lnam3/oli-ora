@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "20261221T165241Z-cloud-recorded-three-entity-structure-holdings",
+  "ts": "2026-12-21T16:52:41Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Recorded three-entity structure: Holdings LLC owns agent code, Sursea LLC is employer in effect and infra provider, Simbiot DAO LLC holds pay",
+  "why": "JN clarified entity roles; paper and A13 treasury block updated to match, with Rule 5.4 fee-sharing and no-employment-language guards",
+  "used": [
+    "pytest (69 pass)"
+  ],
+  "changes": [
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.3)",
+    "eam-layer/comms/approvals.yaml (treasury.entities, legal_practice_ventures, employment_language)",
+    "tests/test_eam.py"
+  ],
+  "refs": [],
+  "decisions": [
+    "Holdings licenses code to Sursea LLC royalty-free for agent operation (default; JN may change)"
+  ],
+  "follow_ups": [
+    "Counsel: confirm Rule 5.4 treatment of fixed fee from law firm to Sursea LLC; draft intercompany license and services agreement"
+  ],
+  "tags": [
+    "dao"
+  ],
+  "sha256": "3438087f0f9308d9d97f0dc213e15bc2765f654297862ff3f479d862f10d7837"
+}

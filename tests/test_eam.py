@@ -765,3 +765,5 @@ def test_a13_treasury_parameters_are_bounded():
     assert t["bonus"]["composite_caps"] == {"violation": 0.70, "false_completion": 0.50}
     assert "trust" in t["excluded_funds"] and "2027-02-01" in t["start_gate"]
     assert "approving each domain" in t["reserved_to_principal"]
+    assert set(t["entities"]) == {"treasury", "contracting_and_services", "ip_holding"}
+    assert "5.4" in t["legal_practice_ventures"] and "not employees" in t["employment_language"]
