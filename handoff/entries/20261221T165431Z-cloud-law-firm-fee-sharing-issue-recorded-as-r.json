@@ -1,0 +1,30 @@
+{
+  "v": 1,
+  "id": "20261221T165431Z-cloud-law-firm-fee-sharing-issue-recorded-as-r",
+  "ts": "2026-12-21T16:54:31Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Law-firm fee-sharing issue recorded as resolved by the back-office MSA and consulting agreement between the law firm and Sursea LLC; removed as an open risk",
+  "why": "JN stated the issue was resolved fully; paper and treasury block now reference the executed agreements instead of a proposed fixed-fee rule",
+  "used": [
+    "pytest (70 pass)"
+  ],
+  "changes": [
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.5)",
+    "eam-layer/comms/approvals.yaml (treasury.legal_practice_ventures)",
+    "tests/test_eam.py"
+  ],
+  "refs": [
+    "back-office MSA and consulting agreement (principal's files; not reviewed by this session)"
+  ],
+  "decisions": [],
+  "follow_ups": [],
+  "tags": [
+    "dao"
+  ],
+  "sha256": "6fd75d484cabf63d3090f307b0e62ce61db01e54bb9dd7f7656174d89c42268e"
+}
