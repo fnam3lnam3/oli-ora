@@ -19,7 +19,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
 
-EXCLUDE_PREFIXES = ("build/", "eam.egg-info/", "handoff/entries/", "paper/dist/", "eam-layer/charter/SURSEA-",
+EXCLUDE_PREFIXES = ("private-docs/", "build/", "eam.egg-info/", "handoff/entries/", "paper/dist/", "eam-layer/charter/SURSEA-",
                     "examples/reports/", "examples/telemetry.synthetic.jsonl", "sim/results", "scripts/make_public_copy.py")
 TEXT_SUFFIXES = {".py", ".md", ".yaml", ".yml", ".json", ".jsonl", ".toml", ".txt", ".cff", ".cfg", ".csv", ".tsv", ".sh"}
 

@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "20261221T164841Z-cloud-drafted-2-page-eam-simbiot-dao-compensat",
+  "ts": "2026-12-21T16:48:41Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "knowledge",
+  "status": "done",
+  "what": "Drafted 2-page EAM-Simbiot DAO compensation whitepaper (private); excluded from public copy",
+  "why": "JN requested a rigorous, concise paper on agent pay via Simbiot DAO LLC (WY) with COL repaid to Sursea LLC, referencing charter and repo",
+  "used": [
+    "Wyoming DAO Supplement (secondary sources)"
+  ],
+  "changes": [
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md",
+    "scripts/make_public_copy.py"
+  ],
+  "refs": [
+    "protocols/EAM-PROTOCOL.md rewards",
+    "eam-layer/comms/approvals.yaml"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "JN: adopt proposed class A13 (envelope-bound treasury spend); counsel review (WY DAO pinpoint cites, tax, MD/GA Rule 1.15, securities)",
+    "Reconcile with PC session DAO bylaws if any"
+  ],
+  "tags": [
+    "dao"
+  ],
+  "sha256": "f1cbbd79ee4a1de5548845f1ec2b9d21eb83e7278e29ea0d9600d73844390c8d"
+}
