@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "20261221T165403Z-cloud-recorded-dao-as-governing-entity-for-age",
+  "ts": "2026-12-21T16:54:03Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Recorded DAO as governing entity for agent compensation; added PROPOSED class A14 for agent venture LLCs (not in force)",
+  "why": "JN may give agents the right to use the DAO to form and capitalize their own LLCs for projects approved by JN and the contracting entity; recorded as proposal pending her written adoption",
+  "used": [
+    "pytest (70 pass)"
+  ],
+  "changes": [
+    "eam-layer/comms/approvals.yaml (proposed_classes A14)",
+    "eam-layer/learning/rules-register.yaml (R-009 proposed)",
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.4)",
+    "tests/test_eam.py"
+  ],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [
+    "JN: adopt, amend or reject A14 and its limits",
+    "Counsel: DAO-as-sole-member WY LLC structure, manager and signer, IP sublicense, regulated-activity exclusions"
+  ],
+  "tags": [
+    "dao"
+  ],
+  "sha256": "54cd3041588a42a8b97fbb945a0a6c1963b4ae8417c9424297098e022dc868bb"
+}

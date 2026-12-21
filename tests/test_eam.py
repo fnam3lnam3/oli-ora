@@ -767,3 +767,13 @@ def test_a13_treasury_parameters_are_bounded():
     assert "approving each domain" in t["reserved_to_principal"]
     assert set(t["entities"]) == {"treasury", "contracting_and_services", "ip_holding"}
     assert "5.4" in t["legal_practice_ventures"] and "not employees" in t["employment_language"]
+
+
+def test_a14_is_proposed_not_enforced():
+    import yaml
+    root = Path(__file__).resolve().parent.parent / "eam-layer"
+    ap = yaml.safe_load((root / "comms/approvals.yaml").read_text())
+    assert "A14" not in {c["id"] for c in ap["classes"]}
+    a14 = ap["proposed_classes"][0]
+    assert a14["id"] == "A14" and a14["status"] == "proposed" and a14["on_timeout"] == "deny"
+    assert "never members" in a14["form"] and "trust funds" in a14["proposed_limits"]["excluded"]

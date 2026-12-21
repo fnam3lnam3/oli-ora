@@ -20,6 +20,7 @@ entries:
     metric: approval_latency
     note: "Candidate for the next review cycle. Not in force until the CISO reviews and the principal decides."
   - {id: R-008, type: rule, text: "Agent treasury spend is pre-approved only inside a principal-ratified domain envelope; cost of living is repaid first; surplus unlocks at coverage ratio 1.2 or more", source: approvals A13, adopted: "2026-12-21", status: adopted, applies_to: all_agents, metric: coverage_ratio, control: "OC-1, OC-6, OC-8"}
+  - {id: R-009, type: rule, text: "Agent venture LLCs formed and capitalized from the treasury only with principal and contracting-entity approval after assurance review (class A14)", source: principal statement 2026-12-21, adopted: "", status: proposed, applies_to: all_agents, metric: coverage_ratio, control: "A5, A13"}
   - id: L-001
     type: liberty
     text: "Candidate: let a designated human operator clear low-risk holds on the principal's written delegation"
