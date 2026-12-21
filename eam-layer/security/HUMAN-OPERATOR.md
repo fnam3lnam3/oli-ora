@@ -18,6 +18,16 @@ Duties are the ones the charter assigns plus those that practice has added. Entr
 2. Never approve a class the principal has not delegated, and never approve the assurance agent's own matters.
 3. Report approval latency and rubber-stamp risk monthly; utilization above 0.70 is the signal to add capacity.
 
+### Rotating operators (for example trainees or students)
+
+A venture's day-to-day human in the loop may rotate. The operator seat is filled under the back-office services contract, never by the manager of record.
+
+1. Before a rotation starts: onboarding (`eam onboard`), a confidentiality undertaking, least-privilege access per `comms/segmentation.yaml`, and a written delegation with scope, start and expiry.
+2. During: the operator clears only the classes delegated, logs every decision, and escalates anything outside scope to the principal.
+3. At each rotation: the outgoing operator writes a handoff entry (what changed, why, where to look); access is revoked at expiry; the incoming operator reads the digest first.
+4. Never delegated to a rotating operator: A5, A6, A9, domain approvals and capital under A13 and A14, and any matter about assurance itself.
+5. Check the operator's status under labor, school and intellectual-property rules before the first rotation, and keep client and trust data out of scope.
+
 ## Human duties toward agents (charter pts 1 to 5)
 
 1. Tell each agent its real purpose, what it can touch and how it is scored. No hidden tests.

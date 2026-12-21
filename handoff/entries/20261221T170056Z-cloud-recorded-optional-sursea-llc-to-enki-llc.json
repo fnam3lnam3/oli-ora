@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "20261221T170056Z-cloud-recorded-optional-sursea-llc-to-enki-llc",
+  "ts": "2026-12-21T17:00:56Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "decision",
+  "status": "done",
+  "what": "Recorded optional Sursea LLC to Enki LLC services contract and rotating student operators as the day-to-day human in the loop",
+  "why": "JN: the MSA is optional but useful for liability protection and to evidence that a human operates Enki LLC; students may rotate in and out to learn to manage agent teams",
+  "used": [
+    "pytest"
+  ],
+  "changes": [
+    "eam-layer/security/HUMAN-OPERATOR.md (rotating operators)",
+    "eam-layer/comms/approvals.yaml (A14 form)",
+    "private-docs/EAM-Simbiot-DAO-Whitepaper.md (v0.8)",
+    "tests/test_eam.py"
+  ],
+  "refs": [],
+  "decisions": [],
+  "follow_ups": [
+    "Counsel: student status (labor, school, IP), confidentiality undertaking, insurance; draft operator delegation template"
+  ],
+  "tags": [
+    "dao",
+    "operator"
+  ],
+  "sha256": "53419543c85ef1a600f011f6f0fdf8ad5a6dd23eb642430cdaac2186eba076d6"
+}

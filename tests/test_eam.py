@@ -776,4 +776,10 @@ def test_a14_is_proposed_not_enforced():
     assert "A14" not in {c["id"] for c in ap["classes"]}
     a14 = ap["proposed_classes"][0]
     assert a14["id"] == "A14" and a14["status"] == "proposed" and a14["on_timeout"] == "deny"
-    assert "never members" in a14["form"] and "earned scope" in a14["form"] and "trust funds" in a14["proposed_limits"]["excluded"]
+    assert "never members" in a14["form"] and "earned scope" in a14["form"] and "may rotate" in a14["form"] and "trust funds" in a14["proposed_limits"]["excluded"]
+
+
+def test_rotating_operator_guidance_excludes_non_delegable_classes():
+    root = Path(__file__).resolve().parent.parent / "eam-layer"
+    text = (root / "security/HUMAN-OPERATOR.md").read_text()
+    assert "Rotating operators" in text and "Never delegated to a rotating operator: A5, A6, A9" in text
