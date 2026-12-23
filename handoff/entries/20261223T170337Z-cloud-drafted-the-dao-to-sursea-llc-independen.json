@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261223T170337Z-cloud-drafted-the-dao-to-sursea-llc-independen",
+  "ts": "2026-12-23T17:03:37Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Drafted the DAO to Sursea LLC independent contractor agreement for agent cost of living; routed to Ora for signature affixing and copied to Cato",
+  "why": "Principal directed the draft, execution by Ora and a copy to Cato on 2026-12-23",
+  "used": [
+    "treasury and col_funding in approvals.yaml; charter pts 5, 6, 7, 9, 10e; OC-1 to OC-8"
+  ],
+  "changes": [
+    "private-docs/ICA-Simbiot-DAO-Sursea-LLC-Agent-COL-Services.md (v0.1, unsigned, effective only on Section 11 conditions)"
+  ],
+  "refs": [
+    "private-docs/ICA-Simbiot-DAO-Sursea-LLC-Agent-COL-Services.md"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Ora to affix the principal signatures only via the principal-controlled e-signature process and log each affixing; Cato read-only review, recused as to its own COL terms; counsel review; confirm governing law, entity good standing and DAO formation"
+  ],
+  "tags": [],
+  "sha256": "de1f9b7289d3af1b269d86dc68d3fa690f14d73f820cfc971163ec1a48bd3d01"
+}
