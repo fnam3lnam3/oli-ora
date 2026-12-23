@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261223T210306Z-cloud-added-owner-only-approved-outside-corres",
+  "ts": "2026-12-23T21:03:06Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Added owner-only approved outside correspondent list to the Ora email gate in bedrock (two-way clearance, held mail release, full log); seeded the principal's first address",
+  "why": "Principal instruction 2026-12-23: mail from approved outside correspondents reaches the agent without a hold and agent mail to them sends without per-draft approval when other recipients are the owner or own agents",
+  "used": [
+    "bedrock api/defaults/safety (gate, models, admin, correspondents, tests); migrations 0051 and 0052; correspondents command; local Postgres test run"
+  ],
+  "changes": [
+    "bedrock commit d007528 on branch claude/zen-einstein-ds7j1j; not merged or deployed"
+  ],
+  "refs": [
+    "bedrock:api/defaults/safety/correspondents.py"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to review, merge and deploy; then run a live message each way; confirm the address spelling; PC session to note the gate change"
+  ],
+  "tags": [],
+  "sha256": "001211a2beb6fbd908549dc67a5b4545571a646a217e705fc8d74e69559af79f"
+}
