@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261224T020526Z-cloud-built-the-bedrock-approval-changes-that-",
+  "ts": "2026-12-24T02:05:26Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Built the bedrock approval changes that remove Render from every approval step; not merged or deployed",
+  "why": "Principal is locked out of Render and asked for approvals by verified email or text, 72 hour holds, no holds on internal mail, and release of Luca's internal-only held emails",
+  "used": [
+    "bedrock branch claude/zen-einstein-ds7j1j; 599 tests pass locally; new tests for instructed outside send, forged sender, agent-claimed approval"
+  ],
+  "changes": [
+    "bedrock gate, agentmail webhook, signals, invoice gate, migration 0060, release_internal_holds command; money and trust controls unchanged"
+  ],
+  "refs": [
+    "bedrock PR 12"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to approve the plan before merge; verify a real inbound message carries authentication_results; CI harness token still needed"
+  ],
+  "tags": [],
+  "sha256": "fd3b6aaaec572015845cde0f0e808b26554978444b5ca1a6ea38fe8363d42342"
+}
