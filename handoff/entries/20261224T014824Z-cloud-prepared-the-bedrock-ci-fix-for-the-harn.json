@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261224T014824Z-cloud-prepared-the-bedrock-ci-fix-for-the-harn",
+  "ts": "2026-12-24T01:48:24Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Prepared the bedrock CI fix for the harness checkout (PR 12) and fixed the sqlite test; recorded that the principal is locked out of Render",
+  "why": "CI red on main for two unrelated reasons; principal asked to solve and red team",
+  "used": [
+    "bedrock PR 12; local runs of the harness contract tests (4 pass); fake-curl red team of the preflight step"
+  ],
+  "changes": [
+    "bedrock .github/workflows/tests.yml and one test; needs repository secret HARNESS_READ_TOKEN created by the principal"
+  ],
+  "refs": [
+    "bedrock PR 12"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to create the read-only token secret and regain Render access; then merge PR 12; confirm the correspondent list deploy"
+  ],
+  "tags": [],
+  "sha256": "bb8f6456f26d3b2bbfbc94740d2c83b56be764771c47bf7227dabe374aa51977"
+}
