@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261224T023200Z-cloud-merged-bedrock-pr-12-into-main-on-the-pr",
+  "ts": "2026-12-24T02:32:00Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Merged bedrock PR 12 into main on the principal's instruction (merge 387ccc1)",
+  "why": "Principal approved the plan and said go",
+  "used": [
+    "Unit Tests passed; Integration Tests failed only at the harness checkout, secret not yet created"
+  ],
+  "changes": [
+    "bedrock main now has the approval changes, the CI harness token step and the sqlite test fix"
+  ],
+  "refs": [
+    "bedrock PR 12"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to create HARNESS_READ_TOKEN; confirm deploy and migration 0060 once access to the host is back; verify authentication_results on a real inbound email"
+  ],
+  "tags": [],
+  "sha256": "197b1a4bb733e7924dc6eec94f0fcd46b92cc1901fdb26da7a41a7a3874c2dc6"
+}
