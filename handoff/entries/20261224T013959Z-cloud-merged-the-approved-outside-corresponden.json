@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261224T013959Z-cloud-merged-the-approved-outside-corresponden",
+  "ts": "2026-12-24T01:39:59Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Merged the approved outside correspondent list into bedrock main (PR 11, merge 9746016)",
+  "why": "Principal said make it happen on 2026-12-24",
+  "used": [
+    "gh api; local Postgres tests 337 pass; CI red on main before and after for unrelated reasons"
+  ],
+  "changes": [
+    "bedrock main; migrations 0058 and 0059; seeded address on migrate"
+  ],
+  "refs": [
+    "bedrock PR 11"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Confirm Render deployed and migrated; confirm SENDER_GATE_ENABLED and SENSITIVE_ACTION_GATE_ENABLED are 1 in production; run a live message each way; fix CI harness checkout token and test_pg_dump_refuses_sqlite"
+  ],
+  "tags": [],
+  "sha256": "d7142e9529b770b4cf9574c79b380a9b75c3abf09ba0b35fa2c18836222ade88"
+}
