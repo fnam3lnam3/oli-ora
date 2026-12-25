@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261225T002702Z-cloud-built-inbound-sender-approval-by-the-pri",
+  "ts": "2026-12-25T00:27:02Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Built inbound sender approval by the principal's reply or text, no link or login; asked Cato to review; not merged",
+  "why": "Held senders could only be released through a hosted link the principal cannot use; George Lee's 12/24 reply was held",
+  "used": [
+    "bedrock branch claude/zen-einstein-ds7j1j; 613 tests pass locally"
+  ],
+  "changes": [
+    "bedrock gate, migration 0061 (grandfather verified contacts, approve George), release sweep"
+  ],
+  "refs": [
+    "bedrock branch commit on claude/zen-einstein-ds7j1j"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Cato read-only review; principal to say merge; confirm deploy and migration 0061"
+  ],
+  "tags": [],
+  "sha256": "99f1c49b9e502634102b5210db46237002fa0f86e0ecf85d390b356bc2387448"
+}
