@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261226T044430Z-cloud-built-not-deployed-drive-consent-default",
+  "ts": "2026-12-26T04:44:30Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Built, not deployed: Drive consent default drive.file (scope A) and read-only per-viewer cost and usage report in bedrock",
+  "why": "Principal approved the plan: Ora needs Drive folders and Docs; report for JN, Ora and Cato without edit or provider access",
+  "used": [
+    "bedrock tests 400 pass; makemigrations check clean"
+  ],
+  "changes": [
+    "bedrock branch claude/zen-einstein-ds7j1j commits 3c925e3 and follow-up; migration tracing 0008; no merge, deploy or restart done"
+  ],
+  "refs": [
+    "bedrock tracing/report*.py; defaults/drive"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to approve merge; deploy; enable Drive adapter on Ora and approve Google consent; create viewers jn, ora, cato; restart Ora"
+  ],
+  "tags": [],
+  "sha256": "1ffb32af646aace6f170f68b5f64ac905b2dac7714122ef8f9026001fc6c6527"
+}
