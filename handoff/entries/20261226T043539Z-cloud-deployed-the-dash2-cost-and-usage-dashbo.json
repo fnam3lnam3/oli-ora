@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "id": "20261226T043539Z-cloud-deployed-the-dash2-cost-and-usage-dashbo",
+  "ts": "2026-12-26T04:35:39Z",
+  "session": {
+    "surface": "cloud",
+    "id": "session_012abH9L4D13aRcxbQ9svb1d"
+  },
+  "kind": "change",
+  "status": "done",
+  "what": "Deployed the dash2 cost and usage dashboard to Vercel (project dash2, team sursea); attached dash2.juliananeelbauer.com; overnight scan reminder could not be scheduled",
+  "why": "Principal asked for a cost, usage and subscription dashboard with one shared login and a scan of bugs and unresolved updates",
+  "used": [
+    "Vercel API; local tests with sample data; live check shows login required (401)"
+  ],
+  "changes": [
+    "private-docs/dash2 holds the source; credentials are Vercel environment variables only"
+  ],
+  "refs": [
+    "Vercel project dash2"
+  ],
+  "decisions": [],
+  "follow_ups": [
+    "Principal to add one DNS record at the DNS host; confirm real subscription amounts and usage feeds; scan to be run on request"
+  ],
+  "tags": [],
+  "sha256": "12deaefcd5fea92fb29389b0595aad3c5d03ccb16f18509b7b2e7735c21b98e2"
+}

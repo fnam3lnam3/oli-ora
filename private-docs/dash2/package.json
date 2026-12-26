@@ -1,0 +1,7 @@
+{
+  "name": "dash2",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "dependencies": { "chart.js": "4.4.7" }
+}

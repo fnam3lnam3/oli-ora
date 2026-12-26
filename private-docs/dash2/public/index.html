@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>dash2 | Costs and usage</title>
+<style>
+body{font:11pt "Times New Roman",Times,serif;color:#000;margin:0;background:#fff}
+header{padding:14px 24px;border-bottom:1px solid #000}
+h1{font-size:16pt;margin:0}h2{font-size:13pt;margin:22px 0 8px}
+nav{padding:8px 24px;border-bottom:1px solid #999}
+nav button{font:inherit;color:#000;background:#fff;border:1px solid #000;padding:4px 12px;margin-right:6px;cursor:pointer}
+nav button.on{background:#000;color:#fff}
+main{padding:8px 24px 40px;max-width:1200px}
+table{border-collapse:collapse;width:100%;margin:6px 0 14px}
+th,td{border:1px solid #999;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#eee}td.n,th.n{text-align:right}
+.kpis{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.kpi{border:1px solid #000;padding:8px 14px;min-width:170px}.kpi b{display:block;font-size:15pt}
+.note{border-left:3px solid #000;padding:4px 10px;margin:10px 0;background:#f5f5f5}
+canvas{max-height:300px;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+a{color:#000}select{font:inherit}
+.flag{font-weight:bold}
+</style></head><body>
+<header><h1>dash2: integration and tool costs</h1><div id="gen"></div></header>
+<nav id="tabs"></nav>
+<main id="main">Loading.</main>
+<script src="/chart.js"></script>
+<script>
+const TABS=["Overview","Subscriptions","Usage","Statements view","DevOps view","Downloads"];
+const PAL=["#000000","#555555","#8a8a8a","#b5b5b5","#1f4e79","#7f3f00","#2e6b2e","#6b2e6b","#a33","#999900"];
+let D=null,tab="Overview",period="monthly",charts=[];
+const usd=v=>v===null||v===undefined||v===""?"n/a":"$"+Number(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function table(cols,rows,num=[]){return `<table><tr>${cols.map(c=>`<th class="${num.includes(c[0])?"n":""}">${esc(c[1])}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${num.includes(c[0])?"n":""}">${c[2]?c[2](r[c[0]],r):esc(r[c[0]])}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${cols.length}">No rows.</td></tr>`}</table>`}
+function chart(id,cfg){charts.push(new Chart(document.getElementById(id),cfg))}
+function empty(){return D.kpis.usage_rows===0?`<div class="note">No usage rows have been loaded yet, so usage charts and tables are empty. Static costs marked to_confirm have no amount. Load usage by adding rows to data/usage.csv (date, vendor, service, metric, units, cost_usd, source) and redeploy.</div>`:""}
+function render(){
+  charts.forEach(c=>c.destroy());charts=[];
+  document.getElementById("tabs").innerHTML=TABS.map(t=>`<button class="${t===tab?"on":""}" onclick="tab='${t}';render()">${t}</button>`).join("");
+  document.getElementById("gen").textContent="Generated "+D.generated_at+" | Current month "+D.this_month;
+  const m=document.getElementById("main");const k=D.kpis;
+  if(tab==="Overview"){
+    m.innerHTML=empty()+`<div class="kpis"><div class="kpi">Static cost per month<b>${usd(k.static_monthly_usd)}</b></div><div class="kpi">Static cost per year<b>${usd(k.static_annual_usd)}</b></div><div class="kpi">Usage cost this month<b>${usd(k.month_usage_usd)}</b></div><div class="kpi">Subscriptions to confirm<b>${k.unconfirmed_count}</b></div></div>
+    <div class="grid"><div><h2>Cost by month</h2><canvas id="c1"></canvas></div><div><h2>Cost by category (current month)</h2><canvas id="c2"></canvas></div></div>`;
+    const months=[...new Set(D.statement.map(r=>r.month))].sort();
+    chart("c1",{type:"bar",data:{labels:months,datasets:[{label:"Static (monthly equivalent)",data:months.map(x=>sum(D.statement.filter(r=>r.month===x&&r.type==="static"),"expense")),backgroundColor:"#555"},{label:"Usage",data:months.map(x=>sum(D.statement.filter(r=>r.month===x&&r.type==="usage"),"expense")),backgroundColor:"#000"}]},options:{scales:{x:{stacked:true},y:{stacked:true}}}});
+    const cm=D.statement.filter(r=>r.month===D.this_month);const cats=[...new Set(cm.map(r=>r.category))];
+    chart("c2",{type:"doughnut",data:{labels:cats,datasets:[{data:cats.map(c=>sum(cm.filter(r=>r.category===c),"expense")),backgroundColor:PAL}]}});
+  }
+  if(tab==="Subscriptions"){
+    m.innerHTML=`<h2>Static costs and plan levels</h2>${table([["vendor","Vendor"],["service","Service"],["category","Category"],["plan_level","Plan level"],["billing_period","Billing"],["amount_usd","Amount",v=>usd(v===""?null:v)],["quota","Included"],["quota_unit","Unit"],["renewal_date","Renews"],["status","Status",(v)=>v==="confirmed"?"confirmed":`<span class="flag">${esc(v)}</span>`],["notes","Notes"]],D.subscriptions,["amount_usd","quota"])}
+    <h2>Prepaid annual plans</h2>${table([["vendor","Vendor"],["amount","Paid",usd],["months_left","Months left"],["prepaid_remaining_usd","Prepaid remaining",usd]],D.prepaid,["amount","months_left","prepaid_remaining_usd"])}`;
+  }
+  if(tab==="Usage"){
+    m.innerHTML=empty()+`<h2>Usage by period</h2><label>Period <select onchange="period=this.value;render()">${["daily","weekly","monthly","quarterly","annual"].map(p=>`<option ${p===period?"selected":""}>${p}</option>`).join("")}</select></label> <a href="/csv/usage-${period}.csv">Download ${period} CSV</a>
+    <canvas id="c3"></canvas>${table([["period","Period"],["vendor","Vendor"],["metric","Metric"],["units","Units"],["cost_usd","Cost",usd]],D.usage[period],["units","cost_usd"])}`;
+    const rows=D.usage[period];const ps=[...new Set(rows.map(r=>r.period))].sort();const vs=[...new Set(rows.map(r=>r.vendor))];
+    chart("c3",{type:"bar",data:{labels:ps,datasets:vs.map((v,i)=>({label:v,data:ps.map(p=>sum(rows.filter(r=>r.period===p&&r.vendor===v),"cost_usd")),backgroundColor:PAL[i%PAL.length]}))},options:{scales:{x:{stacked:true},y:{stacked:true}}}});
+  }
+  if(tab==="Statements view"){
+    const months=[...new Set(D.statement.map(r=>r.month))].sort();const cats=[...new Set(D.statement.map(r=>r.category))];
+    m.innerHTML=empty()+`<h2>Income statement view: operating expense by category (accrual)</h2>
+    ${table([["category","Category"]].concat(months.map(x=>[x,x,(v)=>usd(v)])),cats.map(c=>Object.assign({category:c},...months.map(x=>({[x]:sum(D.statement.filter(r=>r.month===x&&r.category===c),"expense")})))).concat([Object.assign({category:"Total"},...months.map(x=>({[x]:sum(D.statement.filter(r=>r.month===x),"expense")})))]),months)}
+    <h2>Cash flow view: cash out by month</h2><canvas id="c4"></canvas>
+    <h2>Balance sheet view: prepaid expenses and committed run rate</h2>
+    ${table([["a","Item"],["b","Amount",usd]],[{a:"Prepaid annual plans remaining",b:D.prepaid.reduce((a,r)=>a+r.prepaid_remaining_usd,0)},{a:"Committed static cost, next 12 months",b:D.kpis.static_annual_usd}],["b"])}
+    <div class="note">Annual plans are expensed in twelfths and paid in the renewal month, so accrual and cash differ. Amounts marked to_confirm are excluded until they are filled in.</div>`;
+    chart("c4",{type:"line",data:{labels:months,datasets:[{label:"Cash out",data:months.map(x=>sum(D.statement.filter(r=>r.month===x),"cash")),borderColor:"#000"},{label:"Expense (accrual)",data:months.map(x=>sum(D.statement.filter(r=>r.month===x),"expense")),borderColor:"#777",borderDash:[5,4]}]}});
+  }
+  if(tab==="DevOps view"){
+    m.innerHTML=empty()+`<h2>Integration cost and utilization, ${esc(D.this_month)}</h2>${table([["vendor","Integration"],["plan_level","Plan level"],["status","Status"],["static_monthly_usd","Static per month",usd],["month_units","Units"],["month_usage_cost_usd","Usage cost",usd],["cost_per_unit","Cost per unit",(v)=>v===null?"n/a":"$"+v],["quota","Quota",(v,r)=>v===null?"n/a":esc(v+" "+r.quota_unit)],["utilization_pct","Utilization",(v)=>v===null?"n/a":(v>=80?`<span class="flag">${v}%</span>`:v+"%")]],D.devops,["static_monthly_usd","month_units","month_usage_cost_usd","cost_per_unit"])}<canvas id="c5"></canvas>
+    <div class="note">Utilization of 80 percent or more of an included quota is flagged.</div>`;
+    chart("c5",{type:"bar",data:{labels:D.devops.map(r=>r.vendor),datasets:[{label:"Static per month",data:D.devops.map(r=>r.static_monthly_usd||0),backgroundColor:"#555"},{label:"Usage this month",data:D.devops.map(r=>r.month_usage_cost_usd),backgroundColor:"#000"}]},options:{scales:{x:{stacked:true},y:{stacked:true}}}});
+  }
+  if(tab==="Downloads"){
+    m.innerHTML=`<h2>CSV downloads</h2><ul><li><a href="/csv/subscriptions.csv">Subscriptions and plan levels</a></li><li><a href="/csv/statement.csv">Statement view by month, vendor and category</a></li><li><a href="/csv/usage-raw.csv">Usage, raw rows</a></li>${["daily","weekly","monthly","quarterly","annual"].map(p=>`<li><a href="/csv/usage-${p}.csv">Usage, ${p}</a></li>`).join("")}</ul>`;
+  }
+}
+function sum(rows,k){return Math.round(rows.reduce((a,r)=>a+(Number(r[k])||0),0)*100)/100}
+fetch("/summary.json").then(r=>r.json()).then(d=>{D=d;render()}).catch(e=>{document.getElementById("main").textContent="Could not load data: "+e});
+</script></body></html>

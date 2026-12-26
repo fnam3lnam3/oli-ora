@@ -1,0 +1,11 @@
+vendor,service,category,plan_level,billing_period,amount_usd,included_quota,quota_unit,renewal_date,status,owner,notes
+Vercel,Hosting (team sursea),Infrastructure,Hobby,none,0,,,,confirmed,JN,Hobby plan per Vercel API on 2026-12-26
+Render,Application hosting and Postgres,Infrastructure,,monthly,,,,,to_confirm,JN,Plan level and amount not visible to the agents
+OpenRouter,Model routing,AI and models,Pay as you go,usage,,,,,to_confirm,JN,Usage billed per token
+Anthropic,Claude plan,AI and models,,monthly,,,,,to_confirm,JN,
+AgentMail,Agent email inboxes,Communications,,monthly,,,,,to_confirm,JN,
+Twilio,SMS and numbers,Communications,Pay as you go,usage,,,,,to_confirm,JN,
+Linq,MMS and messaging,Communications,,monthly,,,,,to_confirm,JN,
+GitHub,Source hosting and Actions,Software,,monthly,,,,,to_confirm,JN,
+Google,Workspace and APIs,Software,,monthly,,,,,to_confirm,JN,
+Domains,juliananeelbauer.com and nationbuild.org,Domains,,annual,,,,,to_confirm,JN,Registrar and renewal dates to confirm
